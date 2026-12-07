@@ -1,5 +1,28 @@
 # Clase 06: Rutas, Build y Despliegue Profesional (con publicación responsable)
 
+## Ficha rápida
+
+- **Duración:** sesión sugerida de 120 a 150 minutos o dos sesiones.
+- **Conocimientos previos:** catálogo con JSON, filtros, formularios y estado (Clase 05); uso básico de Git y GitHub.
+- **Punto de partida:** proyecto nuevo creado con Vite; no reutilices archivos ni datos de otras clases.
+- **Herramientas:** React, Vite, React Router, Git, GitHub, Vercel y una segunda plataforma de despliegue.
+- **Resultado esperado:** aplicación multipágina con build verificado, configuración por entorno, despliegue continuo y documentación de publicación responsable.
+
+## Tabla de contenidos
+
+- [Objetivo](#objetivo)
+- [Tarea](#tarea-aplicación-multipágina-publicada-con-flujo-profesional)
+- [Fundamentos UX/UI](#fundamentos-uxui)
+- [Rúbrica de evaluación](#rúbrica-de-evaluación-nota-máxima-de-50)
+- [Dinámica de clase](#dinámica-de-clase-de-git-push-a-la-url-pública-paso-a-paso)
+- [Fundamentos teóricos](#fundamentos-teóricos-de-la-semana)
+- [Guía paso a paso](#guía-paso-a-paso)
+- [Alternativas y retos opcionales](#otras-alternativas-técnicas-y-retos-opcionales)
+- [Checklist y solución de errores](#checklist-de-verificación-y-solución-rápida-de-errores)
+- [Recursos y documentación](#recursos-y-documentación)
+- [Ejemplos en la industria](#ejemplos-en-la-industria)
+- [Reflexión final](#reflexión-final)
+
 ## Objetivo
 
 Cerrar el primer corte con una **aplicación completa, navegable y publicada**, y entender qué ocurre detrás de la URL pública. Se trabaja la navegación entre páginas con **React Router**, la generación y revisión del **build de producción** con Vite, las **variables de entorno**, el **despliegue continuo** con ramas y vistas previas, un **comparativo de plataformas de hosting** más allá de Vercel y las **implicaciones técnicas, de seguridad, legales y éticas** de publicar algo en Internet.
@@ -10,11 +33,28 @@ En la Clase 01 ya publicaste una página en Vercel: allí el objetivo era ver el
 
 ## Tarea: Aplicación Multipágina Publicada con Flujo Profesional
 
-Para esta entrega partirás del **catálogo de la Clase 05 (misma temática)** y lo convertirás en una aplicación de varias páginas (inicio, detalle y favoritos), con build revisado, configuración por entorno, flujo de trabajo con ramas y vistas previas, una segunda plataforma de despliegue a modo de comparación y un `README.md` propio. Esta vez el proyecto lleva un **nombre propio** (por ejemplo `catalogo-peliculas`), no "clase06", porque es tu primera aplicación completa y puede formar parte de tu portafolio.
+Para esta entrega crearás desde cero una **guía multipágina de cafeterías locales**, con sus propios datos, componentes, estilos y estados. Es un proyecto independiente y su temática es distinta al catálogo de películas de la Clase 05. Implementarás inicio, detalle, favoritos y 404, además de revisar el build, configurar entornos, practicar ramas y vistas previas, desplegar en dos plataformas y documentar el proceso en un `README.md` propio.
+
+> **Desde cero:** crea una aplicación y un repositorio nuevos. No copies el proyecto, componentes, datos ni estilos de otras clases. Puedes aplicar las técnicas aprendidas, pero vuelve a escribir la solución para la guía de cafeterías.
+
+## Fundamentos UX/UI
+
+En una aplicación multipágina, la experiencia también depende de que la navegación conserve orientación, contexto y continuidad.
+
+- **UX:** el usuario debe entender dónde está, cómo volver y qué ocurrió cuando una ruta no existe o el detalle no puede encontrarse.
+- **UI:** el menú, la página actual, los botones de salida y los estados de error deben presentarse con patrones consistentes.
+- **Jerarquía:** conserva un encabezado compartido, un área principal clara y acciones secundarias separadas del contenido.
+- **Tamaño tipográfico:** el título de cada página debe ser mayor que los subtítulos y el texto principal debe mantener una medida cómoda.
+- **Navegación visible:** la página activa debe distinguirse además del color, por ejemplo mediante texto adicional, subrayado o `aria-current`.
+- **Estados de ruta:** carga, detalle encontrado, detalle inexistente y 404 necesitan mensajes específicos y una acción de salida.
+- **Accesibilidad:** incluye un enlace para saltar al contenido, navegación operable con teclado y títulos diferentes en cada página.
+- **Responsabilidad visual:** mantén consistencia al cambiar de ruta sin perder el estado compartido ni recargar la aplicación.
+
+Una URL no es solo una dirección técnica: representa una ubicación y una experiencia dentro del producto.
 
 ### Requisitos obligatorios del entregable
 
-1. **Aplicación multipágina con React Router:** Rutas `/` (inicio con el catálogo), `/item/:id` (detalle), `/favoritos` y una ruta `*` con una página 404 útil. Un `Layout` compartido con `Outlet`, navegación con `NavLink` que indique la página actual, un enlace para saltar al contenido y un título de pestaña distinto en cada página. El detalle debe manejar un `id` que no existe. Los favoritos y las valoraciones se comparten entre páginas. Ninguna navegación interna usa `<a href>`.
+1. **Aplicación multipágina con React Router:** crea desde cero una colección JSON propia de al menos 10 cafeterías locales ficticias y las rutas `/` (guía de cafeterías), `/item/:id` (detalle), `/favoritos` y `*` (404 útil). Usa un `Layout` compartido con `Outlet`, navegación con `NavLink` que indique la página actual, enlace para saltar al contenido y título de pestaña distinto por página. El detalle debe manejar un `id` inexistente. Los favoritos y las valoraciones se comparten entre páginas. Ninguna navegación interna usa `<a href>`.
 2. **Build y variables de entorno:** `npm run build` sin errores y `npm run preview` probado. Revisar la carpeta `dist/` y documentar su contenido (archivos con hash, tamaños). Usar variables `VITE_*` a través de un archivo `src/config.js`, con un `.env.example` versionado y los archivos `.env` reales ignorados por Git. Comprobar con una prueba que una variable sin prefijo `VITE_` no llega al build. La variable de entorno debe tener un valor distinto en Production y en Preview.
 3. **Flujo de despliegue profesional:** Repositorio nuevo con `main` como rama de producción. Mínimo **2 Pull Requests fusionados**, cada uno desde una rama `feature/*` y con su URL de vista previa registrada en el README (o en una captura). Un `vercel.json` (o equivalente) para que **recargar** `/favoritos` y `/item/3` funcione en producción. Un error provocado a propósito y revertido con `git revert`, que debe quedar visible en el historial.
 4. **Comparativo y publicación responsable:** Desplegar **el mismo repositorio en una segunda plataforma** (Netlify, Cloudflare Pages u otra) y documentar en el README una tabla comparativa propia (mínimo 5 criterios, con datos reales de tu experiencia) y la decisión justificada. Incluir una sección de **publicación responsable**: licencias y créditos de imágenes y fuentes, un archivo `LICENSE` en el repositorio, una declaración de qué datos recoge la aplicación y un análisis breve de qué normas aplicarían si el sitio fuera real (datos personales, derechos de autor, accesibilidad, delitos informáticos).
@@ -22,7 +62,21 @@ Para esta entrega partirás del **catálogo de la Clase 05 (misma temática)** y
 
 ---
 
+### Entregable de la tarea
+
+El entregable es una guía de cafeterías nueva y multipágina que demuestra el ciclo profesional de desarrollo: construcción desde cero, diseño de rutas, generación del build, configuración por entorno, despliegue por ramas y publicación responsable.
+
+Debe incluir:
+
+1. Repositorio público y URL de producción reflejando el último cambio.
+2. Navegación entre inicio, detalle y favoritos, con diseño de 404 y estado compartido.
+3. Build revisado, variables de entorno documentadas y segunda plataforma de despliegue.
+4. Pull Requests con vistas previas, reescritura SPA y evidencia de `git revert`.
+5. README propio, capturas, Lighthouse, licencia, créditos y declaración de publicación responsable.
+
 ## Rúbrica de Evaluación (nota máxima: 5.0)
+
+La rúbrica evalúa las rutas, el build y las variables, el flujo de despliegue, la comparación de plataformas y la publicación responsable. Cada criterio representa 1.0 punto.
 
 | Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | No entrega (0.0) | Puntaje |
 | :--- | :--- | :--- | :--- | :--- | :---: |
@@ -138,7 +192,7 @@ Cuando escribes `https://mi-sitio.app/favoritos` en el navegador y presionas Ent
 * **Una página 404 útil:** explica qué pasó y ofrece una salida (volver al inicio), no un callejón sin salida.
 * **Estados "no encontrado" dentro de una ruta válida:** `/item/999` es una ruta válida con un dato inexistente, y necesita su propio mensaje.
 * **Cambio de página y lectores de pantalla:** como la página no se recarga, un lector de pantalla no anuncia que hubo navegación. La documentación de React Router describe prácticas de accesibilidad (por ejemplo, mover el foco al encabezado de la nueva página).
-* **Enlaces y botones tienen funciones distintas:** un enlace **navega**, un botón **ejecuta una acción**. Un enlace con apariencia de botón (para "Volver al catálogo") sigue siendo un `Link`.
+* **Enlaces y botones tienen funciones distintas:** un enlace **navega**, un botón **ejecuta una acción**. Un enlace con apariencia de botón (para "Volver a la guía") sigue siendo un `Link`.
 
 ---
 
@@ -459,13 +513,25 @@ Además de las normas jurídicas, el desarrollo de software ha generado reglas e
 
 ## Guía paso a paso
 
-### Paso 1: Proyecto nuevo con la base de la Clase 05
+### Puntos de control
 
-Crea una copia del proyecto de la Clase 05 con un nombre propio (por ejemplo `catalogo-peliculas`), **sin** `node_modules` ni `.git`. Verifica tus versiones antes de instalar nada:
+| Momento | Comprueba que... |
+| :--- | :--- |
+| Después de crear las rutas | Navegas entre inicio, detalle, favoritos y 404 sin recarga completa; el estado compartido se conserva. |
+| Después de configurar el build y el entorno | `npm run build` y `npm run preview` funcionan; la variable privada no aparece en el bundle. |
+| Después del primer despliegue | Las rutas internas funcionan al recargar y los valores de entorno corresponden al entorno desplegado. |
+| Antes de cerrar la entrega | Los PR, vistas previas, `git revert`, segundo hosting, README y Lighthouse están documentados. |
+
+### Paso 1: Crear la aplicación nueva
+
+Inicia una aplicación Vite nueva con el tema de cafeterías locales. No copies archivos ni el repositorio de ninguna clase anterior:
 
 ```bash
-node -v        # React Router v8 requiere 22.22 o superior
+npm create vite@latest cafes-del-barrio -- --template react
+cd cafes-del-barrio
 npm install
+git init
+node -v        # React Router v8 requiere 22.22 o superior
 ```
 
 Abre `package.json` y revisa la versión de `react` y `react-dom`. Si es anterior a 19.2.7 y quieres usar la v8 del enrutador, actualízalas (`npm i react@latest react-dom@latest`). Si prefieres no cambiar nada, usa `react-router@7` en el siguiente paso.
@@ -504,7 +570,7 @@ createRoot(document.getElementById('root')).render(
 ### Paso 3: Estructura del proyecto
 
 ```text
-catalogo-peliculas/
+cafes-del-barrio/
 ├── docs/                       # Capturas y documentación
 ├── public/
 │   ├── img/
@@ -516,13 +582,13 @@ catalogo-peliculas/
 │   │   ├── Header.jsx          # Barra de navegación
 │   │   ├── ListaCards.jsx      # Cuadrícula reutilizable (inicio y favoritos)
 │   │   ├── EnlaceBoton.jsx     # Enlace con apariencia de botón
-│   │   └── ...                 # Card, Boton, Filtros, Estrellas, etc. (Clase 05)
+│   │   └── ...                 # componentes propios de la guía de cafeterías
 │   ├── pages/
 │   │   ├── Inicio.jsx
 │   │   ├── Detalle.jsx
 │   │   ├── Favoritos.jsx
 │   │   └── NoEncontrada.jsx
-│   ├── data/items.json
+│   ├── data/cafeterias.json
 │   ├── styles/
 │   ├── config.js               # Lectura centralizada de variables de entorno
 │   ├── App.jsx                 # Solo declara las rutas
@@ -534,6 +600,8 @@ catalogo-peliculas/
 ├── vercel.json
 └── package.json
 ```
+
+Crea `src/data/cafeterias.json` con al menos 10 cafeterías ficticias y los campos consistentes `id`, `nombre`, `tipo`, `barrio`, `imagen` y `descripcion`. Usa imágenes propias o con licencia adecuada y evita incluir direcciones o datos personales reales.
 
 ---
 
@@ -688,7 +756,7 @@ export default App
 
 ### Paso 6: `Header` con `NavLink`
 
-**`src/components/Header.jsx`** (reemplaza el de la Clase 05: el título de cada página pasa a ser el `h1` de la propia página):
+**`src/components/Header.jsx`** (crea este componente para la nueva aplicación; el título de cada página pasa a ser el `h1` de la propia página):
 
 ```jsx
 import { Link, NavLink } from 'react-router'
@@ -803,9 +871,9 @@ function ListaCards({
         <Card
           key={item.id}
           id={item.id}
-          titulo={item.titulo}
-          genero={item.genero}
-          anio={item.anio}
+          titulo={item.nombre}
+          categoria={item.tipo}
+          barrio={item.barrio}
           imagen={item.imagen}
           descripcion={item.descripcion}
           esFavorito={favoritos.includes(item.id)}
@@ -877,20 +945,20 @@ En **`Boton.module.css`**, agrega estas líneas dentro de `.boton` para que tamb
   text-decoration: none;
 ```
 
-**`Card.jsx`**: dos cambios mínimos respecto a la Clase 05. Recibe `id` y el título pasa a ser un enlace al detalle.
+**`Card.jsx`**: crea una tarjeta propia para cada cafetería. Recibe `id` y el nombre pasa a ser un enlace al detalle.
 
 ```jsx
 import { Link } from 'react-router'
 // ... resto de imports sin cambios
 
-function Card({ id, titulo, genero, anio, imagen, descripcion, /* ... */ }) {
+function Card({ id, titulo, categoria, barrio, imagen, descripcion, /* ... */ }) {
   // ... estado y funciones sin cambios
 
   return (
     <article className={styles.card}>
       <img className={styles.image} src={imagen} alt={`Imagen de ${titulo}`} />
       <div className={styles.body}>
-        <span className={styles.tag}>{genero}</span>
+        <span className={styles.tag}>{categoria} · {barrio}</span>
         <h3 className={styles.title}>
           <Link to={`/item/${id}`} className={styles.enlace}>
             {titulo}
@@ -922,12 +990,12 @@ Agrega a `Card.module.css`:
 
 ### Paso 8: Las cuatro páginas
 
-**`src/pages/Inicio.jsx`**: contiene lo que antes estaba en `App.jsx` (búsqueda, filtros y estados vacíos de la Clase 05), con dos diferencias: toma favoritos y valoraciones del `Outlet` y declara su propio `<title>`.
+**`src/pages/Inicio.jsx`**: crea la página de inicio de la guía. Implementa la búsqueda, los filtros y los estados vacíos para las cafeterías; toma favoritos y valoraciones del `Outlet` y declara su propio `<title>`.
 
 ```jsx
 import { useState } from 'react'
 import { useOutletContext } from 'react-router'
-import items from '../data/items.json'
+import cafes from '../data/cafeterias.json'
 import SearchBar from '../components/SearchBar'
 import Filtros from '../components/Filtros'
 import EstadoVacio from '../components/EstadoVacio'
@@ -936,44 +1004,46 @@ import ListaCards from '../components/ListaCards'
 import { config } from '../config'
 import styles from './Inicio.module.css'
 
-const generos = [...new Set(items.map((item) => item.genero))].sort((a, b) =>
+const tipos = [...new Set(cafes.map((cafe) => cafe.tipo))].sort((a, b) =>
   a.localeCompare(b, 'es')
 )
-const anios = [...new Set(items.map((item) => item.anio))].sort((a, b) => b - a)
+const barrios = [...new Set(cafes.map((cafe) => cafe.barrio))].sort((a, b) =>
+  a.localeCompare(b, 'es')
+)
 
 function Inicio() {
   const { favoritos, valoraciones, alternarFavorito, guardarValoracion } =
     useOutletContext()
 
   const [busqueda, setBusqueda] = useState('')
-  const [genero, setGenero] = useState('todos')
-  const [anio, setAnio] = useState('todos')
+  const [tipo, setTipo] = useState('todos')
+  const [barrio, setBarrio] = useState('todos')
 
   function limpiarFiltros() {
     setBusqueda('')
-    setGenero('todos')
-    setAnio('todos')
+    setTipo('todos')
+    setBarrio('todos')
   }
 
-  const hayFiltros = busqueda !== '' || genero !== 'todos' || anio !== 'todos'
+  const hayFiltros = busqueda !== '' || tipo !== 'todos' || barrio !== 'todos'
   const texto = busqueda.trim().toLowerCase()
 
-  const itemsFiltrados = items.filter((item) => {
-    const coincideTexto = item.titulo.toLowerCase().includes(texto)
-    const coincideGenero = genero === 'todos' || item.genero === genero
-    const coincideAnio = anio === 'todos' || item.anio === Number(anio)
-    return coincideTexto && coincideGenero && coincideAnio
+  const cafesFiltrados = cafes.filter((cafe) => {
+    const coincideTexto = cafe.nombre.toLowerCase().includes(texto)
+    const coincideTipo = tipo === 'todos' || cafe.tipo === tipo
+    const coincideBarrio = barrio === 'todos' || cafe.barrio === barrio
+    return coincideTexto && coincideTipo && coincideBarrio
   })
 
   let contenido
-  if (items.length === 0) {
+  if (cafes.length === 0) {
     contenido = (
       <EstadoVacio
         titulo="Todavía no hay elementos"
-        mensaje="El catálogo no tiene datos para mostrar por ahora."
+        mensaje="La guía no tiene cafeterías para mostrar por ahora."
       />
     )
-  } else if (itemsFiltrados.length === 0) {
+  } else if (cafesFiltrados.length === 0) {
     contenido = (
       <EstadoVacio
         titulo="No encontramos resultados"
@@ -987,7 +1057,7 @@ function Inicio() {
   } else {
     contenido = (
       <ListaCards
-        items={itemsFiltrados}
+        items={cafesFiltrados}
         favoritos={favoritos}
         valoraciones={valoraciones}
         onToggleFavorito={alternarFavorito}
@@ -1001,29 +1071,29 @@ function Inicio() {
       <title>{`Inicio | ${config.nombre}`}</title>
 
       <section className={styles.intro}>
-        <h1>Título de tu catálogo</h1>
-        <p>Frase corta sobre la temática</p>
+        <h1>Cafeterías del barrio</h1>
+        <p>Encuentra un lugar para tu próxima pausa.</p>
       </section>
 
       <SearchBar
         valor={busqueda}
         onCambio={setBusqueda}
-        placeholder="Buscar en el catálogo..."
+        placeholder="Buscar cafeterías..."
       />
 
       <Filtros
-        generos={generos}
-        anios={anios}
-        genero={genero}
-        anio={anio}
-        onGenero={setGenero}
-        onAnio={setAnio}
+        tipos={tipos}
+        barrios={barrios}
+        tipo={tipo}
+        barrio={barrio}
+        onTipo={setTipo}
+        onBarrio={setBarrio}
         onLimpiar={limpiarFiltros}
         hayFiltros={hayFiltros}
       />
 
       <p className={styles.resultados} aria-live="polite">
-        Mostrando {itemsFiltrados.length} de {items.length} elementos
+        Mostrando {cafesFiltrados.length} de {cafes.length} cafeterías
       </p>
 
       {contenido}
@@ -1066,7 +1136,7 @@ export default Inicio
 
 ```jsx
 import { Link, useOutletContext, useParams } from 'react-router'
-import items from '../data/items.json'
+import cafes from '../data/cafeterias.json'
 import Estrellas from '../components/Estrellas'
 import Boton from '../components/Boton'
 import EstadoVacio from '../components/EstadoVacio'
@@ -1078,17 +1148,17 @@ function Detalle() {
   const { id } = useParams()   // los parámetros de la URL siempre son texto
   const { favoritos, valoraciones, alternarFavorito } = useOutletContext()
 
-  const item = items.find((elemento) => elemento.id === Number(id))
+  const item = cafes.find((cafeteria) => cafeteria.id === Number(id))
 
   if (!item) {
     return (
       <>
-        <title>{`Elemento no encontrado | ${config.nombre}`}</title>
+        <title>{`Cafetería no encontrada | ${config.nombre}`}</title>
         <EstadoVacio
-          titulo="No encontramos este elemento"
-          mensaje="El enlace puede estar incompleto o el elemento ya no existe."
+          titulo="No encontramos esta cafetería"
+          mensaje="El enlace puede estar incompleto o la cafetería ya no existe."
         >
-          <EnlaceBoton to="/">Volver al catálogo</EnlaceBoton>
+          <EnlaceBoton to="/">Volver a la guía</EnlaceBoton>
         </EstadoVacio>
       </>
     )
@@ -1099,19 +1169,19 @@ function Detalle() {
 
   return (
     <article className={styles.detalle}>
-      <title>{`${item.titulo} | ${config.nombre}`}</title>
+      <title>{`${item.nombre} | ${config.nombre}`}</title>
 
       <Link to="/" className={styles.volver}>
-        Volver al catálogo
+        Volver a la guía
       </Link>
 
-      <img className={styles.imagen} src={item.imagen} alt={`Imagen de ${item.titulo}`} />
+      <img className={styles.imagen} src={item.imagen} alt={`Imagen de ${item.nombre}`} />
 
       <div className={styles.info}>
         <p className={styles.meta}>
-          {item.genero} | {item.anio}
+          {item.tipo} | {item.barrio}
         </p>
-        <h1 className={styles.titulo}>{item.titulo}</h1>
+        <h1 className={styles.titulo}>{item.nombre}</h1>
         <p className={styles.descripcion}>{item.descripcion}</p>
 
         {valoracion ? (
@@ -1190,7 +1260,7 @@ export default Detalle
 
 ```jsx
 import { useOutletContext } from 'react-router'
-import items from '../data/items.json'
+import cafes from '../data/cafeterias.json'
 import ListaCards from '../components/ListaCards'
 import EstadoVacio from '../components/EstadoVacio'
 import EnlaceBoton from '../components/EnlaceBoton'
@@ -1200,7 +1270,7 @@ function Favoritos() {
   const { favoritos, valoraciones, alternarFavorito, guardarValoracion } =
     useOutletContext()
 
-  const marcados = items.filter((item) => favoritos.includes(item.id))
+  const marcados = cafes.filter((cafeteria) => favoritos.includes(cafeteria.id))
 
   return (
     <>
@@ -1210,9 +1280,9 @@ function Favoritos() {
       {marcados.length === 0 ? (
         <EstadoVacio
           titulo="Aún no tienes favoritos"
-          mensaje="Marca elementos del catálogo con el botón de favorito y aparecerán aquí."
+          mensaje="Marca cafeterías con el botón de favorito y aparecerán aquí."
         >
-          <EnlaceBoton to="/">Explorar el catálogo</EnlaceBoton>
+          <EnlaceBoton to="/">Explorar cafeterías</EnlaceBoton>
         </EstadoVacio>
       ) : (
         <ListaCards
@@ -1341,7 +1411,7 @@ Documenta en el README: el tamaño total de `dist/`, los nombres de los archivos
 git init
 git status            # No deben aparecer node_modules, dist ni .env.local
 git add .
-git commit -m "chore: base del catalogo multipagina"
+git commit -m "chore: crear base de la guia multipagina"
 git branch -M main
 git remote add origin https://github.com/TU_USUARIO/NOMBRE_DE_TU_REPO.git
 git push -u origin main
@@ -1583,7 +1653,7 @@ También crea el archivo **`LICENSE`** (por ejemplo, el texto de la licencia MIT
    ```
 
 2. **Protección de la rama `main`:** en GitHub (*Settings > Branches*), exige Pull Request y que el CI pase antes de fusionar.
-3. **Filtros en la URL con `useSearchParams`:** que `/?genero=Drama&anio=2024` conserve los filtros al compartir el enlace, recargar o volver desde un detalle.
+3. **Filtros en la URL con `useSearchParams`:** que `/?tipo=especialidad&barrio=Centro` conserve los filtros al compartir el enlace, recargar o volver desde un detalle.
 4. **Carga diferida de rutas:** que cada página se descargue solo cuando se visita.
 
    ```jsx
@@ -1644,6 +1714,14 @@ También crea el archivo **`LICENSE`** (por ejemplo, el texto de la licencia MIT
 - [ ] Metadatos (`description` y Open Graph) y `robots.txt`.
 - [ ] Lighthouse en producción: Accesibilidad y Buenas prácticas de 90 o más; Rendimiento y SEO reportados.
 
+### Prueba de aceptación antes de entregar
+
+1. Abre inicio, detalle, favoritos y una ruta inexistente; cada ruta debe mostrar contenido adecuado.
+2. Recarga directamente `/favoritos` y `/item/3` en producción y verifica que no haya 404.
+3. Comprueba navegación con teclado, enlace de salto, página activa y título de pestaña por ruta.
+4. Ejecuta build y preview; revisa `dist/` y confirma que no se expongan secretos.
+5. Verifica los PR y sus vistas previas, el despliegue en la segunda plataforma y el `git revert` registrado.
+
 ### Errores frecuentes
 
 * **404 al recargar una ruta interna en producción (pero funciona al navegar con los enlaces):** falta la regla de reescritura. En Vercel, agrega `vercel.json` con `rewrites`; en Netlify, `public/_redirects`. Si ya lo tienes y no funciona, revisa que esté en la **raíz** del proyecto, que esté commiteado y que no haya opciones como `cleanUrls` que alteren el destino.
@@ -1670,7 +1748,7 @@ También crea el archivo **`LICENSE`** (por ejemplo, el texto de la licencia MIT
 
 ---
 
-## Fuentes oficiales para consultar
+## Recursos y documentación
 
 Los planes, términos y normas cambian. Para decisiones reales, consulta siempre la versión vigente en:
 
@@ -1681,4 +1759,21 @@ Los planes, términos y normas cambian. Para decisiones reales, consulta siempre
 * **Cloudflare Pages:** developers.cloudflare.com/pages/configuration/serving-pages y sus términos específicos de servicio.
 * **GitHub Pages:** docs.github.com, sección de límites de GitHub Pages.
 * **Normativa colombiana:** Gestor Normativo de la Función Pública (funcionpublica.gov.co/eva/gestornormativo), SUIN-Juriscol (suin-juriscol.gov.co), Superintendencia de Industria y Comercio (sic.gov.co, protección de datos personales y RNBD) y Dirección Nacional de Derecho de Autor.
-* **Accesibilidad:** W3C WAI (w3.org/WAI), con la página de políticas de accesibilidad de Colombia, y la Resolución 1519 de 2020 del MinTIC.
+* **Accesibilidad:** W3C WAI (w3.org/WAI) y la Resolución 1519 de 2020 del MinTIC.
+
+## Ejemplos en la industria
+
+- Plataformas de streaming: usan rutas de catálogo y detalle sin recargar toda la aplicación.
+- Tiendas en línea: mantienen carrito y navegación entre categorías y fichas de producto.
+- Herramientas SaaS: combinan rutas protegidas, vistas previas y despliegues por entorno.
+- Servicios públicos: requieren accesibilidad, metadatos claros y manejo responsable de datos.
+
+## Reflexión final
+
+Responde:
+
+1. ¿Qué diferencia existe entre navegar con recarga completa y navegar mediante React Router?
+2. ¿Qué pasos ejecuta una plataforma al generar una URL pública?
+3. ¿Qué información puede exponer accidentalmente una variable mal configurada?
+4. ¿Qué criterios utilizaste para elegir una segunda plataforma de despliegue?
+5. ¿Qué responsabilidad técnica y legal asumimos al publicar una aplicación en Internet?

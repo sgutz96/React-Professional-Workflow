@@ -1,23 +1,62 @@
-# Clase 01 — Entorno de desarrollo, Vite, JSX y primer despliegue
+# Clase 01: Entorno de desarrollo, Vite, JSX y primer despliegue
 
-## 1. TAREA SEMANAL: Mi primera experiencia digital con React
+## Ficha rápida
+
+- **Duración:** sesión de 3 a 4 horas; trabajo autónomo estimado de 2 a 3 horas.
+- **Conocimientos previos:** uso básico del computador y navegación web; no se requiere experiencia previa con React.
+- **Punto de partida:** proyecto nuevo creado con Vite.
+- **Herramientas:** Node.js, npm, Visual Studio Code, Git, GitHub y cuenta de Vercel.
+- **Resultado esperado:** una página personalizada con React, adaptable a móvil y escritorio, publicada y accesible mediante una URL.
+
+## Tabla de contenidos
+
+- [Objetivo](#objetivo)
+- [Tarea](#tarea)
+- [Fundamentos UX/UI](#fundamentos-uxui)
+- [Rúbrica de evaluación](#rúbrica-de-evaluación-nota-máxima-de-50)
+- [Dinámica de clase](#dinámica-de-clase-mi-primera-experiencia-digital-con-react)
+- [Fundamentos teóricos](#fundamentos-teóricos-de-la-semana)
+- [Guía paso a paso](#guía-paso-a-paso)
+- [Alternativas y retos opcionales](#otras-alternativas-técnicas-y-retos-opcionales)
+- [Checklist y solución de errores](#checklist-de-verificación-y-solución-rápida-de-errores)
+- [Recursos y documentación](#recursos-y-documentación)
+- [Ejemplos en la industria](#ejemplos-en-la-industria)
+- [Reflexión final](#reflexión-final)
+
+## Objetivo
+
+Construir y publicar una primera experiencia web utilizando React y Vite, aplicando fundamentos de diseño visual, jerarquía de información, semántica HTML y experiencia de usuario.
+
+## Tarea
+
+### Perfil digital personal con React
 
 > **Entrega individual · Trabajo autónomo fuera de clase**
->
-> **Objetivo:** construir y publicar una primera experiencia web utilizando React y Vite, aplicando fundamentos de diseño visual, jerarquía de información, semántica HTML y experiencia de usuario.
 >
 > **Tiempo estimado:** 2 a 3 horas de trabajo autónomo.
 
 ### ¿Qué vas a desarrollar?
 
-Construirás una landing page o tarjeta de presentación digital basada en una de las temáticas seleccionadas durante la clase:
+Construirás desde cero una landing page de presentación personal o portafolio inicial. Este será un proyecto independiente; las demás clases tendrán proyectos nuevos con temáticas distintas.
 
-- Perfil profesional o portafolio.
-- Cafetería de especialidad.
-- Festival de cine o cartelera audiovisual.
-- Ficha de personaje de videojuego o anime.
+La página debe presentar quién eres, qué estás aprendiendo y una forma segura de conocer más sobre tu trabajo. No uses datos personales sensibles.
 
 No se trata únicamente de diseñar una tarjeta visualmente atractiva. Debes construir una interfaz que comunique información de manera clara y que responda a las necesidades de un usuario específico.
+
+## Fundamentos UX/UI
+
+Antes de escribir código o elegir colores, debes comprender cómo una persona percibe y usa la interfaz.
+
+- **UX (experiencia de usuario):** estudia cómo una persona encuentra información, comprende el contenido y completa una acción. Una interfaz puede verse bien y, aun así, ser confusa si obliga a adivinar qué hacer.
+- **UI (interfaz de usuario):** define cómo se presentan visualmente los elementos: jerarquía, tipografía, color, iconos, botones y espaciado.
+- **Jerarquía visual:** indica qué elemento debe verse primero, cuál contiene la información principal y cuál corresponde a una acción secundaria.
+- **Tamaño y escala tipográfica:** el tamaño de la letra comunica importancia. El título principal debe destacar, los subtítulos deben organizar secciones y el texto de lectura debe mantener una medida cómoda.
+- **Contraste:** diferencia claramente el texto de su fondo y ayuda a identificar bordes, enlaces y controles. Un contenido con poco contraste puede ser difícil de leer.
+- **Espaciado:** separa elementos relacionados y evita que la interfaz parezca saturada. El espacio también sirve para agrupar información sin necesidad de líneas o cajas adicionales.
+- **Diseño responsive:** la interfaz se adapta a teléfonos, tablets y escritorio. Una versión móvil no debe perder contenido ni obligar al usuario a desplazarse horizontalmente.
+- **Accesibilidad:** permite que personas con diferentes capacidades naveguen y comprendan la interfaz mediante texto alternativo, buen contraste, etiquetas, teclado y tamaños táctiles adecuados.
+
+Estas decisiones deben justificarse: no se elige un tamaño, color o separación solo por gusto. Cada elección ayuda a organizar la información y mejorar la comprensión.
 
 ### Antes de programar: piensa en la experiencia
 
@@ -29,7 +68,7 @@ Responde estas preguntas y registra tus decisiones antes de empezar a codificar:
 4. ¿Qué acción o información debería identificar primero?
 5. ¿Cómo garantizarás que la interfaz sea legible en dispositivos móviles?
 
-### Requisitos de desarrollo
+### Requisitos obligatorios del entregable
 
 #### A. Estructura y contenido
 - Crear una aplicación con React y Vite.
@@ -70,9 +109,11 @@ Responde estas preguntas y registra tus decisiones antes de empezar a codificar:
 - Verificar que las imágenes y el favicon carguen correctamente.
 - Entregar la URL pública.
 
-### Entregables
+### Entregable de la tarea
 
-Al finalizar debes presentar:
+El entregable es una primera aplicación React completa y publicada. Su objetivo es demostrar que puedes configurar el entorno, construir una interfaz comprensible, organizar el código básico y publicar una versión accesible desde GitHub y Vercel.
+
+Debe incluir:
 
 1. Enlace al repositorio de GitHub.
 2. Enlace a la aplicación publicada en Vercel.
@@ -80,9 +121,11 @@ Al finalizar debes presentar:
 4. Captura de pantalla de la interfaz en móvil.
 5. Breve justificación de las decisiones de diseño y del usuario al que está dirigida.
 
-### Rúbrica de evaluación
+## Rúbrica de Evaluación (nota máxima: 5.0)
 
 **Nota máxima: 5.0**
+
+La rúbrica evalúa por separado la estructura React, el diseño visual, la experiencia de usuario, el uso de Git y la publicación. Cada criterio representa 1.0 punto; el resultado final se obtiene al sumar los cinco criterios.
 
 | Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | Puntaje |
 | :--- | :--- | :--- | :--- | :---: |
@@ -97,7 +140,7 @@ Al finalizar debes presentar:
 
 ---
 
-## 2. Objetivos de aprendizaje
+### Fundamentos de aprendizaje
 
 Al finalizar esta clase, el estudiante estará en capacidad de:
 
@@ -110,7 +153,9 @@ Al finalizar esta clase, el estudiante estará en capacidad de:
 
 ---
 
-## 3. Desarrollo de la sesión presencial
+## Dinámica de clase: "Mi Primera Experiencia Digital con React"
+
+### Cronograma de la sesión
 
 - **Duración:** 3 a 4 horas.
 
@@ -126,7 +171,9 @@ Al finalizar esta clase, el estudiante estará en capacidad de:
 
 ---
 
-## 4. Introducción: del diseño al desarrollo web
+## Fundamentos teóricos de la semana
+
+### Del diseño al desarrollo web
 
 ### ¿Qué es el desarrollo frontend?
 
@@ -156,7 +203,7 @@ Vite es una herramienta de desarrollo frontend que permite iniciar proyectos, ej
 
 ---
 
-## 5. Fundamentos de diseño y experiencia de usuario
+### Fundamentos de diseño y experiencia de usuario
 
 Antes de escribir código debemos comprender qué estamos construyendo.
 
@@ -182,7 +229,17 @@ Antes de comenzar la implementación, analiza dos interfaces web y responde:
 
 ---
 
-## 6. Laboratorio técnico: construyendo la primera aplicación
+## Guía paso a paso
+
+### Puntos de control
+
+| Momento | Comprueba que... |
+| :--- | :--- |
+| Después de crear el proyecto | Vite inicia y puedes abrir la aplicación en el navegador. |
+| Después de construir la interfaz | El contenido propio aparece, la imagen tiene `alt` y el diseño se adapta a móvil. |
+| Antes de publicar | El título, favicon, idioma, repositorio y despliegue están configurados. |
+
+### Construyendo la primera aplicación
 
 ### Paso 1. Verificar las herramientas
 
@@ -278,7 +335,7 @@ function App() {
     <main className="card">
       <span className="badge">Mi proyecto</span>
 
-      <h1>Nombre de tu temática</h1>
+      <h1>Tu nombre o nombre de tu perfil</h1>
 
       <p className="subtitle">
         Categoría o frase representativa
@@ -341,7 +398,7 @@ Conecta el repositorio a Vercel y comprueba el resultado.
 
 ---
 
-## 7. Fundamentos de visibilidad web: SEO y GEO
+### Fundamentos de visibilidad web: SEO y GEO
 
 ### SEO — Search Engine Optimization
 
@@ -360,7 +417,7 @@ Concepto relacionado con la estructuración y claridad de los contenidos para fa
 
 ---
 
-## 8. Recursos y documentación
+## Otras alternativas técnicas y retos opcionales
 
 ### Herramientas
 - Node.js
@@ -379,9 +436,9 @@ Concepto relacionado con la estructuración y claridad de los contenidos para fa
 - GitHub — Git Handbook
 - WCAG — W3C
 
----
+## Checklist de verificación y solución rápida de errores
 
-## 9. Checklist de entrega
+### Checklist antes de entregar
 
 Antes de enviar tu trabajo, verifica:
 
@@ -413,19 +470,48 @@ Antes de enviar tu trabajo, verifica:
 - [ ] Captura móvil.
 - [ ] Justificación de diseño y usuario.
 
+### Prueba de aceptación antes de entregar
+
+1. Ejecuta `npm run dev` y comprueba que la página carga sin errores.
+2. Revisa la interfaz en una ventana móvil y otra de escritorio; no debe aparecer desplazamiento horizontal involuntario.
+3. Comprueba que el contenido, la imagen, el título de pestaña y el favicon sean propios del proyecto.
+4. Abre la URL de Vercel y verifica que muestre la misma versión que el repositorio.
+
+### Errores frecuentes
+
+| Error | Posible causa | Solución |
+| :--- | :--- | :--- |
+| `npm run dev` no inicia | Node.js o npm no están instalados o configurados | Ejecutar `node -v`, `npm -v` y volver a instalar las dependencias con `npm install`. |
+| Aparece la plantilla de Vite | No se reemplazó `App.jsx` o no se guardaron los cambios | Personalizar el componente y eliminar los archivos o textos de demostración. |
+| La imagen no carga | La ruta no coincide con `public/` o `src/assets/` | Verificar la ubicación del archivo y usar una ruta compatible con Vite. |
+| El título o favicon no cambian | Los metadatos no se actualizaron en `index.html` | Modificar `<title>`, `<link rel="icon">` y limpiar la caché del navegador. |
+| El despliegue muestra una versión antigua | Vercel no recibió el último `git push` | Confirmar el commit en GitHub y volver a desplegar o esperar el despliegue automático. |
+| `node_modules/` aparece en Git | Falta o está mal configurado `.gitignore` | Agregar `node_modules/` y retirar archivos rastreados con los comandos de Git correspondientes. |
+
 ---
 
-## 10. Reflexión final
+## Recursos y documentación
 
-Antes de finalizar, responde:
+- React: https://react.dev/
+- Vite: https://vite.dev/
+- MDN Web Docs: https://developer.mozilla.org/
+- Git: https://git-scm.com/doc
+- GitHub Docs: https://docs.github.com/
+- Vercel Docs: https://vercel.com/docs
+- WCAG: https://www.w3.org/WAI/standards-guidelines/wcag/
 
-1. ¿Qué aprendiste sobre la estructura de una aplicación React?
-2. ¿Qué decisión de diseño consideras más importante en tu interfaz?
-3. ¿Qué problema encontraste durante el desarrollo y cómo lo solucionaste?
-4. ¿Qué mejorarías después de recibir retroalimentación de otro usuario?
+## Ejemplos en la industria
 
-> **Pregunta de cierre:**
->
-> ¿Tu interfaz solamente se ve bien o realmente facilita que una persona comprenda y utilice la información?
->
-> Esta pregunta será el punto de partida para las siguientes clases, donde comenzaremos a construir interfaces mediante componentes reutilizables y comportamiento interactivo.
+- Portafolios profesionales: comunican identidad y trabajos mediante una jerarquía sencilla.
+- Sitios de cafés o restaurantes: destacan información esencial como nombre, ubicación y menú.
+- Plataformas audiovisuales: usan categorías y tarjetas visuales para facilitar la exploración.
+- Perfil de personaje o producto: presenta una imagen principal, datos clave y una descripción breve.
+
+## Reflexión final
+
+Responde:
+
+1. ¿Qué aprendiste sobre el flujo completo desde el código hasta una URL pública?
+2. ¿Qué decisión de diseño mejora más la comprensión de tu interfaz?
+3. ¿Qué parte del proyecto fue más difícil de configurar?
+4. ¿Qué cambiarías después de probar la aplicación en móvil y escritorio?

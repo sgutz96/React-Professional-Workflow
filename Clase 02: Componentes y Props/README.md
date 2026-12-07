@@ -1,25 +1,60 @@
-# Clase 02 — Componentes y Props: del diseño de Figma a React
+# Clase 02: Componentes y Props: del diseño de Figma a React
 
-## 1. TAREA SEMANAL: Construcción de un catálogo con componentes reutilizables
+## Ficha rápida
+
+- **Duración:** sesión de 3 a 4 horas; trabajo autónomo estimado de 2 a 3 horas.
+- **Conocimientos previos:** estructura básica de un proyecto React y JSX (Clase 01).
+- **Punto de partida:** proyecto nuevo creado con Vite; no reutilices archivos del proyecto de la Clase 01.
+- **Herramientas:** React, Vite, Visual Studio Code, Figma, Git, GitHub y Vercel.
+- **Resultado esperado:** directorio de al menos seis plantas de interior, renderizado con componentes reutilizables, `props` y `.map()`.
+
+## Tabla de contenidos
+
+- [Objetivo](#objetivo)
+- [Tarea](#tarea)
+- [Fundamentos UX/UI](#fundamentos-uxui)
+- [Rúbrica de evaluación](#rúbrica-de-evaluación-nota-máxima-de-50)
+- [Dinámica de clase](#dinámica-de-clase-del-diseño-de-figma-a-componentes-reutilizables)
+- [Fundamentos teóricos](#fundamentos-teóricos-de-la-semana)
+- [Guía paso a paso](#guía-paso-a-paso)
+- [Alternativas y retos opcionales](#otras-alternativas-técnicas-y-retos-opcionales)
+- [Checklist y solución de errores](#checklist-de-verificación-y-solución-rápida-de-errores)
+- [Recursos y documentación](#recursos-y-documentación)
+- [Ejemplos en la industria](#ejemplos-en-la-industria)
+- [Reflexión final](#reflexión-final)
+
+## Objetivo
+
+Construir un directorio digital de plantas en React mediante componentes reutilizables, utilizando `props` para presentar diferentes plantas a partir de una estructura común.
+
+## Tarea
+
+### Directorio de plantas de interior con componentes reutilizables
 
 > **Entrega individual · Trabajo autónomo fuera de clase**
->
-> **Objetivo:** construir un catálogo digital en React mediante componentes reutilizables, utilizando `props` para presentar diferentes contenidos a partir de una estructura común.
 >
 > **Tiempo estimado:** 2 a 3 horas de trabajo autónomo.
 
 ### ¿Qué vas a desarrollar?
 
-Construirás un catálogo digital basado en la temática que seleccionaste en la clase anterior o en una nueva propuesta:
+Crearás desde cero un directorio digital de plantas de interior. Es un proyecto nuevo, con una temática distinta al perfil personal de la Clase 01; no copies sus archivos ni continúes ese repositorio.
 
-- Cartelera de películas o series.
-- Fichas de personajes de videojuegos o anime.
-- Catálogo de una cafetería de especialidad.
-- Discografía de un artista o agrupación musical.
-- Portafolio de proyectos creativos.
-- Catálogo de productos o servicios.
+La interfaz debe presentar al menos seis plantas con una estructura visual consistente. En lugar de construir cada tarjeta por separado, desarrollarás un componente que pueda recibir diferentes datos y representar cada planta.
 
-La interfaz debe presentar varios elementos con una estructura visual consistente. En lugar de construir cada tarjeta por separado, desarrollarás un componente que pueda recibir diferentes datos y representar cada elemento del catálogo.
+## Fundamentos UX/UI
+
+Antes de descomponer la pantalla en componentes, observa cómo debe organizarse la información para que el usuario la pueda explorar.
+
+- **UX:** identifica qué información busca la persona, qué elementos compara y cuáles acciones necesita realizar.
+- **UI:** representa cada parte repetida con un lenguaje visual consistente: imágenes con proporciones similares, títulos alineados y categorías con el mismo tratamiento.
+- **Composición:** distribuye la información en una estructura clara. En un catálogo, cada tarjeta debe seguir un patrón reconocible.
+- **Jerarquía:** decide qué se muestra primero. Por ejemplo, el título puede destacar sobre la categoría y esta sobre la descripción.
+- **Tamaño tipográfico:** utiliza tamaños distintos para comunicar niveles de importancia. Evita usar tamaños cercanos entre sí cuando los contenidos cumplen funciones diferentes.
+- **Espaciado:** crea separación entre tarjetas y mantiene distancias interiores consistentes. El espacio ayuda a reconocer cuándo dos textos pertenecen al mismo elemento.
+- **Reutilización visual:** mantener el mismo patrón reduce la carga cognitiva y permite reconocer rápidamente todas las tarjetas.
+- **Consistencia móvil y escritorio:** adapta la cuadrícula sin cambiar el significado ni el orden de la información.
+
+La descomposición de una interfaz debe respetar tanto su estructura visual como su experiencia de uso.
 
 ### Antes de programar: piensa en la experiencia
 
@@ -32,7 +67,7 @@ Responde estas preguntas y registra tus decisiones antes de comenzar:
 5. ¿Cómo organizarías el contenido para facilitar su exploración?
 6. ¿Qué información debería tener mayor jerarquía visual?
 
-### Requisitos de desarrollo
+### Requisitos obligatorios del entregable
 
 #### A. Diseño y descomposición en Figma
 - Diseñar o adaptar una pantalla de catálogo.
@@ -93,9 +128,11 @@ Condiciones:
 
 > **Alcance de esta clase:** la barra de búsqueda es únicamente visual. No debe filtrar los elementos todavía. La interacción y el filtrado mediante estado se trabajarán en la **Clase 03** con `useState`.
 
-### Entregables
+### Entregable de la tarea
 
-Al finalizar debes presentar:
+El entregable es un directorio de plantas construido desde cero con componentes reutilizables y datos separados de la presentación. Debe demostrar que puedes descomponer una interfaz, comunicar información mediante `props` y mostrar una colección con `.map()` sin escribir cada tarjeta manualmente.
+
+Debe incluir:
 
 1. Enlace al repositorio público de GitHub.
 2. Enlace a la aplicación publicada en Vercel.
@@ -104,9 +141,11 @@ Al finalizar debes presentar:
 5. Captura de la aplicación en móvil.
 6. Breve explicación del árbol de componentes y de las `props` utilizadas.
 
-### Rúbrica de evaluación
+## Rúbrica de Evaluación (nota máxima: 5.0)
 
 **Nota máxima: 5.0**
+
+La rúbrica evalúa el diseño descompuesto, la organización de componentes, el uso de `props`, el renderizado de datos y el proceso de publicación. Cada criterio representa 1.0 punto.
 
 | Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | Puntaje |
 | :--- | :--- | :--- | :--- | :---: |
@@ -121,7 +160,7 @@ Al finalizar debes presentar:
 
 ---
 
-## 2. Objetivos de aprendizaje
+### Fundamentos de aprendizaje
 
 Al finalizar esta clase, el estudiante estará en capacidad de:
 
@@ -136,7 +175,9 @@ Al finalizar esta clase, el estudiante estará en capacidad de:
 
 ---
 
-## 3. Desarrollo de la sesión presencial
+## Dinámica de clase: "Del Diseño de Figma a Componentes Reutilizables"
+
+### Cronograma de la sesión
 
 - **Duración:** 3 a 4 horas.
 
@@ -153,11 +194,13 @@ Al finalizar esta clase, el estudiante estará en capacidad de:
 
 ### Resultado esperado de la sesión
 
-Al terminar la clase, cada estudiante debe tener una primera versión funcional de un catálogo construido con componentes reutilizables y datos estáticos.
+Al terminar la clase, cada estudiante debe tener una primera versión funcional de un directorio de plantas construido con componentes reutilizables y datos estáticos.
 
 ---
 
-## 4. Introducción: ¿por qué trabajar con componentes?
+## Fundamentos teóricos de la semana
+
+### ¿Por qué trabajar con componentes?
 
 En la clase anterior construimos nuestra primera interfaz con React. Ahora vamos a cambiar la manera de pensar el desarrollo.
 
@@ -214,7 +257,7 @@ Podemos identificar oportunidades de crear componentes cuando:
 
 ---
 
-## 5. Fundamentos: Props y composición
+### Props y composición
 
 ### ¿Qué son las Props?
 
@@ -316,7 +359,7 @@ Todo el contenido escrito entre las etiquetas de apertura y cierre se recibe aut
 
 ---
 
-## 6. De Figma a React: pensar en componentes
+### De Figma a React: pensar en componentes
 
 Una de las habilidades clave de un diseñador que trabaja con desarrollo frontend es identificar cómo se construye técnicamente una interfaz. En Figma trabajamos con frames, componentes, instancias, propiedades y capas; en React encontramos equivalencias directas:
 
@@ -363,27 +406,36 @@ App
 
 ---
 
-## 7. Laboratorio técnico: construyendo el catálogo
+## Guía paso a paso
+
+### Puntos de control
+
+| Momento | Comprueba que... |
+| :--- | :--- |
+| Después de organizar los archivos | Los componentes están en archivos propios y los datos están separados en `src/data/`. |
+| Después de crear `Card` | La tarjeta recibe información mediante `props` y no contiene textos específicos fijos. |
+| Después de renderizar la lista | Aparecen al menos seis elementos con `key` basada en un `id` único. |
+| Antes de publicar | El diseño se adapta a móvil y escritorio, y GitHub/Vercel muestran la versión final. |
+
+### Construyendo el directorio de plantas
 
 ### Paso 1. Crear el proyecto
 
-Repite el flujo de la clase anterior:
+Inicia un repositorio y una aplicación nuevos para esta tarea. No copies el proyecto anterior ni sus archivos:
 
 ```bash
-npm create vite@latest clase02-react -- --template react
-cd clase02-react
+npm create vite@latest plantas-interior -- --template react
+cd plantas-interior
 npm install
 npm run dev
 ```
-
-> Si continúas sobre el proyecto de la clase anterior, crea una nueva rama o una copia de trabajo para mantener organizada la evolución de cada entrega.
 
 ### Paso 2. Organizar la estructura de carpetas
 
 La organización del proyecto debe facilitar encontrar los componentes, los datos y los recursos:
 
 ```text
-clase02-react/
+plantas-interior/
 ├── docs/
 │   └── diseno-figma.png
 ├── public/
@@ -431,51 +483,51 @@ Antes de construir las tarjetas, vamos a separar la información de la presentac
 export const items = [
   {
     id: 1,
-    titulo: "Elemento 1",
-    categoria: "Categoría A",
-    anio: 2024,
-    imagen: "/img/item-1.jpg",
-    descripcion: "Descripción del primer elemento."
+    titulo: "Monstera deliciosa",
+    categoria: "Luz indirecta",
+    luz: "Media",
+    imagen: "/img/monstera.jpg",
+    descripcion: "Planta tropical de hojas grandes; evitar el sol directo."
   },
   {
     id: 2,
-    titulo: "Elemento 2",
-    categoria: "Categoría B",
-    anio: 2023,
-    imagen: "/img/item-2.jpg",
-    descripcion: "Descripción del segundo elemento."
+    titulo: "Zamioculca",
+    categoria: "Poca luz",
+    luz: "Baja",
+    imagen: "/img/zamioculca.jpg",
+    descripcion: "Resistente y adecuada para espacios con poca luz."
   },
   {
     id: 3,
-    titulo: "Elemento 3",
-    categoria: "Categoría A",
-    anio: 2022,
-    imagen: "/img/item-3.jpg",
-    descripcion: "Descripción del tercer elemento."
+    titulo: "Pothos",
+    categoria: "Luz indirecta",
+    luz: "Media",
+    imagen: "/img/pothos.jpg",
+    descripcion: "Planta colgante de fácil cuidado."
   },
   {
     id: 4,
-    titulo: "Elemento 4",
-    categoria: "Categoría C",
-    anio: 2024,
-    imagen: "/img/item-4.jpg",
-    descripcion: "Descripción del cuarto elemento."
+    titulo: "Sansevieria",
+    categoria: "Poca luz",
+    luz: "Baja",
+    imagen: "/img/sansevieria.jpg",
+    descripcion: "Tolera distintos ambientes y requiere poco riego."
   },
   {
     id: 5,
-    titulo: "Elemento 5",
-    categoria: "Categoría B",
-    anio: 2021,
-    imagen: "/img/item-5.jpg",
-    descripcion: "Descripción del quinto elemento."
+    titulo: "Calathea",
+    categoria: "Luz indirecta",
+    luz: "Media",
+    imagen: "/img/calathea.jpg",
+    descripcion: "Prefiere humedad y luz filtrada."
   },
   {
     id: 6,
-    titulo: "Elemento 6",
-    categoria: "Categoría A",
-    anio: 2020,
-    imagen: "/img/item-6.jpg",
-    descripcion: "Descripción del sexto elemento."
+    titulo: "Cactus de interior",
+    categoria: "Luz brillante",
+    luz: "Alta",
+    imagen: "/img/cactus.jpg",
+    descripcion: "Necesita abundante luz y riegos poco frecuentes."
   }
 ]
 ```
@@ -491,7 +543,7 @@ Crea `src/components/Card.jsx`:
 ```jsx
 import './Card.css'
 
-function Card({ titulo, categoria, anio, imagen, descripcion }) {
+function Card({ titulo, categoria, luz, imagen, descripcion }) {
   return (
     <article className="card">
       <img
@@ -505,7 +557,7 @@ function Card({ titulo, categoria, anio, imagen, descripcion }) {
 
         <h3 className="card__title">{titulo}</h3>
 
-        <p className="card__meta">{anio}</p>
+        <p className="card__meta">Luz: {luz}</p>
 
         <p className="card__text">{descripcion}</p>
       </div>
@@ -594,7 +646,7 @@ function App() {
   return (
     <>
       <Header
-        titulo="Mi catálogo digital"
+        titulo="Plantas para tu espacio"
         subtitulo="Explora y descubre nuestra colección"
       />
 
@@ -607,7 +659,7 @@ function App() {
               key={item.id}
               titulo={item.titulo}
               categoria={item.categoria}
-              anio={item.anio}
+              luz={item.luz}
               imagen={item.imagen}
               descripcion={item.descripcion}
             />
@@ -635,7 +687,7 @@ En JavaScript, `.map()` recorre un arreglo y construye un nuevo arreglo a partir
     key={item.id}
     titulo={item.titulo}
     categoria={item.categoria}
-    anio={item.anio}
+    luz={item.luz}
     imagen={item.imagen}
     descripcion={item.descripcion}
   />
@@ -820,7 +872,7 @@ Importa el repositorio en Vercel:
 
 ---
 
-## 8. Conceptos complementarios
+## Otras alternativas técnicas y retos opcionales
 
 ### Organización y responsabilidad de componentes
 
@@ -871,9 +923,10 @@ Además de la desestructuración explícita, existen otras alternativas en React
 
 Estas variantes son útiles en proyectos reales, pero primero conviene dominar el paso explícito de cada prop.
 
----
 
-## 9. Checklist de verificación
+## Checklist de verificación y solución rápida de errores
+
+### Checklist antes de entregar
 
 ### Diseño y experiencia de usuario
 - [ ] Tengo un diseño de Figma.
@@ -911,9 +964,16 @@ Estas variantes son útiles en proyectos reales, pero primero conviene dominar e
 - [ ] Captura móvil.
 - [ ] Explicación del árbol de componentes y las `props`.
 
+### Prueba de aceptación antes de entregar
+
+1. Cambia los datos de un elemento y verifica que se actualice su tarjeta sin editar `Card`.
+2. Confirma que las tarjetas se generan con `.map()` y que cada una tiene una `key` única.
+3. Revisa que `Header`, `Card` y `Footer` reciban el contenido mediante `props` o `children`.
+4. Abre la aplicación publicada y prueba su adaptación a móvil y escritorio.
+
 ---
 
-## 10. Errores frecuentes y solución
+### Errores frecuentes
 
 | Error | Posible causa | Solución |
 | :--- | :--- | :--- |
@@ -927,18 +987,28 @@ Estas variantes son útiles en proyectos reales, pero primero conviene dominar e
 
 ---
 
-## 11. Reflexión final
 
-Antes de finalizar, responde:
+## Recursos y documentación
 
-1. ¿Qué diferencias encuentras entre construir una interfaz en un solo archivo y dividirla en componentes?
-2. ¿Qué ventajas tiene separar los datos de la presentación?
-3. ¿Qué información necesita recibir el componente `Card` para ser reutilizable?
-4. ¿Cómo se relaciona un componente de Figma con uno de React?
-5. ¿Qué parte de tu interfaz podría reutilizarse en otro proyecto?
+- React Components: https://react.dev/learn/your-first-component
+- Importar y exportar componentes: https://react.dev/learn/importing-and-exporting-components
+- Props: https://react.dev/learn/passing-props-to-a-component
+- Renderizado de listas: https://react.dev/learn/rendering-lists
+- MDN: estructura y semántica HTML: https://developer.mozilla.org/docs/Web/HTML
+- Figma: componentes y variantes: https://help.figma.com/hc/es/articles/360056440594
 
-> **Pregunta de cierre:**
->
-> Si mañana tuvieras que cambiar el diseño de todas las tarjetas del catálogo, ¿preferirías modificar seis elementos por separado o actualizar un único componente?
->
-> En la siguiente clase trabajaremos con estado y eventos mediante `useState`. El catálogo dejará de ser una interfaz estática y comenzará a responder a las acciones del usuario, incluyendo la búsqueda y el filtrado de información.
+## Ejemplos en la industria
+
+- Netflix y Spotify: reutilizan tarjetas y componentes para representar colecciones.
+- Catálogos de comercio electrónico: separan datos, presentación y componentes de interacción.
+- Dashboards: reutilizan paneles, tablas y tarjetas con diferentes conjuntos de datos.
+- Sistemas de diseño: usan componentes nombrados y documentados para mantener consistencia.
+
+## Reflexión final
+
+Responde:
+
+1. ¿Qué ventajas encontró tu proyecto al dividir la interfaz en componentes?
+2. ¿Qué información de la tarjeta se convierte correctamente en `props`?
+3. ¿Cómo ayuda `.map()` a evitar contenido duplicado manualmente?
+4. ¿Qué componente podría reutilizarse en otra aplicación sin modificaciones significativas?

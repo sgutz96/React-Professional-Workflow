@@ -1,30 +1,83 @@
 # Clase 05: Listas, Renderizado Condicional y Formularios (con JSON y fundamentos de UX/UI)
 
+## Ficha rápida
+
+- **Duración:** sesión sugerida de 90 a 120 minutos; completa la práctica guiada y luego desarrolla la entrega a tu ritmo.
+- **Conocimientos previos:** sistema de diseño, CSS Modules, estado y eventos (Clases 03–04).
+- **Punto de partida:** proyecto nuevo creado con Vite; no reutilices archivos ni datos de otras clases.
+- **Herramientas:** React, Vite, JSON, CSS Modules, Visual Studio Code, Git, GitHub y Vercel.
+- **Resultado esperado:** catálogo con al menos 10 datos JSON, filtros combinados, estados vacíos y valoración accesible por elemento.
+
+## Tabla de contenidos
+
+- [Objetivo](#objetivo)
+- [Tarea](#tarea-catálogo-con-filtros-estados-vacíos-y-valoración-con-estrellas)
+- [Fundamentos UX/UI](#fundamentos-uxui)
+- [Rúbrica de evaluación](#rúbrica-de-evaluación-nota-máxima-de-50)
+- [Dinámica de clase](#dinámica-de-clase-de-un-archivo-json-a-una-interfaz-viva)
+- [Fundamentos teóricos](#fundamentos-teóricos-de-la-semana)
+- [Guía paso a paso](#guía-paso-a-paso)
+- [Alternativas y retos opcionales](#otras-alternativas-técnicas-y-retos-opcionales)
+- [Checklist y solución de errores](#checklist-de-verificación-y-solución-rápida-de-errores)
+- [Recursos y documentación](#recursos-y-documentación)
+- [Ejemplos en la industria](#ejemplos-en-la-industria)
+- [Reflexión final](#reflexión-final)
+
 ## Objetivo
 
 Aprender a **generar una interfaz a partir de una colección de datos en formato JSON** (listas con `map` y `key`), a decidir qué mostrar según el estado (**renderizado condicional**, filtros y estados vacíos) y a recibir información del usuario mediante **formularios con componentes controlados**. Casi toda aplicación muestra colecciones de datos y recibe información del usuario: esta clase cubre ambos casos con las prácticas correctas.
 
-El catálogo se genera ahora desde un archivo JSON, incorpora filtros por género y año, comunica con claridad cuándo no hay datos o resultados, y permite valorar cada elemento con estrellas mediante un formulario. Todo bajo criterios de **UX/UI** para listas, filtros, estados vacíos y formularios.
+En esta clase crearás desde cero un catálogo de películas de ciencia ficción. Se genera desde un archivo JSON, incorpora filtros por género y año, comunica con claridad cuándo no hay datos o resultados y permite valorar cada película con estrellas mediante un formulario. Todo bajo criterios de **UX/UI** para listas, filtros, estados vacíos y formularios.
 
 ---
 
 ## Tarea: Catálogo con Filtros, Estados Vacíos y Valoración con Estrellas
 
-Para esta entrega semanal, partirás del **catálogo de la Clase 04 (misma temática)** y lo convertirás en un catálogo alimentado por un archivo JSON, con filtros combinados, estados vacíos bien diseñados y un formulario de valoración.
+Para esta entrega semanal, crearás un **proyecto nuevo: un catálogo de películas de ciencia ficción**, con identidad visual propia, datos JSON, filtros combinados, estados vacíos bien diseñados y un formulario de valoración. La temática es distinta a la agenda cultural de la Clase 04.
 
-> **Reglas heredadas:** el proyecto mantiene el sistema de diseño de la Clase 04 (tokens, CSS Modules y diseño responsivo). Los componentes nuevos deben respetarlo: sin colores ni espaciados sueltos, y sin desbordes en móvil.
+> **Desde cero:** crea una aplicación y un repositorio nuevos. No copies componentes, estilos, datos ni archivos de las clases anteriores. Aplica nuevamente los conocimientos de React, diseño responsive y accesibilidad.
+
+## Fundamentos UX/UI
+
+Las listas y los formularios son momentos en los que la interfaz debe reducir la incertidumbre y ayudar al usuario a tomar decisiones.
+
+- **UX:** las personas necesitan saber cuántos elementos existen, cuándo un filtro cambió los resultados y qué hacer cuando no aparece información.
+- **UI:** combina títulos, controles, contador, estados vacíos y mensajes de confirmación con una estructura visual consistente.
+- **Jerarquía:** coloca primero el buscador y los filtros más relevantes, luego el contador y finalmente la colección.
+- **Tamaño tipográfico:** usa tamaños mayores para títulos y estados vacíos, tamaños legibles para etiquetas y opciones, y tamaños menores solo para información secundaria.
+- **Espaciado:** separa los controles del área de resultados y agrupa los campos que pertenecen a una misma acción.
+- **Estados vacíos:** explica qué pasó y ofrece una acción clara. No basta con mostrar una cuadrícula vacía.
+- **Formularios:** cada campo necesita una etiqueta visible, una relación explícita con su mensaje de error y una confirmación comprensible.
+- **Accesibilidad:** usa mensajes anunciables, navegación con teclado, radios operables y objetivos táctiles de al menos 44 px.
+- **Prevención de errores:** valida antes de guardar, conserva los valores ingresados y muestra qué dato debe corregirse.
+
+UX/UI debe ser parte de la decisión técnica: el estado vacío, el filtro y el formulario no son solo datos, también son respuestas visuales.
 
 ### Requisitos obligatorios del entregable
 
 1. **Datos en JSON y renderizado de la lista:** Guardar la colección en `src/data/items.json` con **mínimo 10 elementos**, un esquema consistente (mismos campos, `id` único, tipos correctos) e importarla en `App.jsx`. Renderizar la lista con `.map()` y `key={item.id}`. Si tu temática no usa "género", reemplázalo por la categoría que corresponda.
-2. **Filtros combinados:** Filtro por **género** y por **año** que funcionen junto con el buscador de la Clase 03. Las opciones de cada filtro se generan a partir de los datos (no se escriben a mano), incluyen la opción "Todos", y la interfaz muestra un contador de resultados ("Mostrando X de Y") y un botón para limpiar los filtros.
+2. **Filtros combinados:** Filtro por **género** y por **año** que funcionen junto con un buscador controlado implementado en este proyecto. Las opciones de cada filtro se generan a partir de los datos (no se escriben a mano), incluyen la opción "Todos", y la interfaz muestra un contador de resultados ("Mostrando X de Y") y un botón para limpiar los filtros.
 3. **Estados vacíos y renderizado condicional:** Distinguir el caso "el catálogo no tiene datos" del caso "ningún elemento coincide con los filtros". El mensaje debe explicar qué pasó y ofrecer una acción (limpiar filtros). Cada tarjeta muestra "Sin valoración todavía" cuando aún no fue valorada.
 4. **Formulario de valoración con estrellas:** Cada tarjeta permite abrir un formulario controlado con puntaje de 1 a 5 estrellas y un comentario opcional (máximo 140 caracteres). Debe validar (el puntaje es obligatorio), mostrar el mensaje de error junto al campo, confirmar cuando se guarda y mostrar la valoración en la tarjeta. Las valoraciones se guardan en el estado de `App`. Debe ser operable con teclado, con etiquetas visibles y objetivos táctiles de **mínimo 44 px**. El informe de accesibilidad de Lighthouse debe ser de **90 o más**.
 5. **Git y despliegue:** Repositorio público con **mínimo 4 commits descriptivos** hechos desde terminal, sin `node_modules`, y despliegue en Vercel con la URL pública funcional reflejando el último commit.
 
 ---
 
+### Entregable de la tarea
+
+El entregable es un proyecto independiente: un catálogo de películas alimentado por JSON, con filtros combinados, estados vacíos y formularios de valoración. Debe demostrar que puedes construir desde cero una interfaz dinámica, validable y accesible.
+
+Debe incluir:
+
+1. El proyecto publicado en Vercel y el enlace al repositorio público.
+2. Una colección JSON válida con al menos 10 elementos y tipos de datos consistentes.
+3. Buscador y filtros combinados con contador y acción para limpiar resultados.
+4. Estados vacíos diferenciados y formularios de valoración controlados y accesibles.
+5. Evidencias de Lighthouse, capturas de la interfaz y documentación del proceso.
+
 ## Rúbrica de Evaluación (nota máxima: 5.0)
+
+La rúbrica evalúa los datos JSON, los filtros combinados, los estados vacíos, el formulario de valoración y el proceso de Git y despliegue. Cada criterio representa 1.0 punto.
 
 | Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | No entrega (0.0) | Puntaje |
 | :--- | :--- | :--- | :--- | :--- | :---: |
@@ -47,7 +100,7 @@ Para esta entrega semanal, partirás del **catálogo de la Clase 04 (misma temá
    * Revisión de un JSON de ejemplo: ¿qué campos tiene?, ¿hay `id` repetidos?, ¿el año es número o texto?
    * Crítica en parejas de listas y filtros de aplicaciones conocidas: ¿qué hacen bien cuando no hay resultados?
 2. **Bloque 2: Laboratorio guiado, JSON, `map` y `key` (20 min)**
-   * Migración de los datos a `items.json` y renderizado con `key={item.id}`.
+   * Creación de `items.json` y renderizado con `key={item.id}`.
    * Demostración del error clásico: cambiar la `key` por el índice, abrir un formulario en una tarjeta y filtrar la lista.
 3. **Bloque 3: Reto práctico, filtros y estados vacíos (30 min)**
    * Opciones de filtro generadas desde los datos, filtrado combinado y componente de estado vacío.
@@ -272,45 +325,55 @@ Cuida el **tono** (amable, concreto, sin culpar al usuario) y evita mensajes gen
 
 ## Guía paso a paso
 
-### Paso 1: Preparar el proyecto a partir de la Clase 04
+### Puntos de control
 
-Crea una copia del proyecto de la Clase 04 con el nombre `clase05-react`, **sin** las carpetas `node_modules` ni `.git`, y repite el arranque:
+| Momento | Comprueba que... |
+| :--- | :--- |
+| Después de preparar el JSON | Los datos son válidos, comparten el mismo esquema y tienen IDs únicos. |
+| Después de implementar los filtros | Género, año y búsqueda se combinan; el contador y la acción para limpiar son correctos. |
+| Después de integrar valoración | La validación, el mensaje, la confirmación y la valoración guardada corresponden a la tarjeta correcta. |
+| Antes de publicar | Los estados vacíos se distinguen y se verificó accesibilidad, teclado y Lighthouse. |
+
+### Paso 1: Crear un proyecto nuevo
+
+Inicia una aplicación y un repositorio nuevos para el catálogo de películas. No copies los archivos ni el repositorio de otras clases:
 
 ```bash
-cd clase05-react
+npm create vite@latest cine-ciencia-ficcion -- --template react
+cd cine-ciencia-ficcion
 npm install
-npm run dev
 git init
+npm run dev
 ```
 
 ---
 
 ### Paso 2: Datos en JSON (`src/data/items.json`)
 
-Convierte tu archivo `items.js` en `items.json` (ten presente las reglas del formato: comillas dobles, sin coma final, sin comentarios) y completa **mínimo 10 elementos**. Ahora el campo se llama `genero` (o la categoría de tu temática) y el año es un **número**. Repite los géneros y los años entre varios elementos, para que los filtros tengan sentido.
+Crea `src/data/items.json` (ten presente las reglas del formato: comillas dobles, sin coma final, sin comentarios) y completa **mínimo 10 películas de ciencia ficción**. Incluye `genero` y un `anio` de tipo **número**. Repite los géneros y los años entre varios elementos, para que los filtros tengan sentido.
 
 ```json
 [
   {
     "id": 1,
-    "titulo": "Nombre del elemento 1",
+    "titulo": "Órbita de ceniza",
     "genero": "Drama",
     "anio": 2024,
-    "imagen": "/img/item-1.jpg",
-    "descripcion": "Descripción corta y coherente con la temática de la clase."
+    "imagen": "/img/orbita-ceniza.jpg",
+    "descripcion": "Una tripulación investiga una señal en los límites del sistema solar."
   },
   {
     "id": 2,
-    "titulo": "Nombre del elemento 2",
-    "genero": "Comedia",
+    "titulo": "Los jardines de Marte",
+    "genero": "Aventura",
     "anio": 2023,
-    "imagen": "/img/item-2.jpg",
-    "descripcion": "Descripción corta y coherente con la temática de la clase."
+    "imagen": "/img/jardines-marte.jpg",
+    "descripcion": "Una comunidad intenta cultivar alimentos en una colonia marciana."
   }
 ]
 ```
 
-Elimina `items.js` y valida el JSON con el comando de los fundamentos. Los dos números impresos deben ser iguales.
+Como este proyecto inicia limpio, no necesitas crear `items.js`. Valida `items.json` con el comando de los fundamentos; los dos números impresos deben ser iguales.
 
 ---
 
@@ -1112,13 +1175,13 @@ En `App.module.css` elimina la clase `.empty` (ahora el estado vacío es un comp
 Haz un commit por cada etapa:
 
 ```bash
-# 1. Base copiada de la Clase 04
+# 1. Proyecto nuevo de películas
 git add .
-git commit -m "chore: copiar base del catalogo de la clase 04"
+git commit -m "chore: crear base del catalogo de peliculas"
 
 # 2. Datos en JSON
 git add .
-git commit -m "feat: migrar datos a JSON y renderizar la lista con key por id"
+git commit -m "feat: crear datos JSON y renderizar la lista con key por id"
 
 # 3. Filtros y estados vacíos
 git add .
@@ -1171,6 +1234,14 @@ Luego importa el repositorio en [vercel.com](https://vercel.com/) (*Add New... >
 - [ ] Repositorio público con mínimo 4 commits desde terminal y sin `node_modules`.
 - [ ] URL de Vercel activa reflejando el último commit.
 
+### Prueba de aceptación antes de entregar
+
+1. Verifica el JSON: mínimo 10 elementos, IDs únicos y año con tipo consistente.
+2. Prueba cada filtro por separado y en combinación; limpia los filtros y confirma que regresen todos los elementos.
+3. Prueba tanto el catálogo sin datos como una búsqueda sin coincidencias; cada caso debe mostrar el mensaje apropiado y una acción útil.
+4. Envía una valoración válida y otra incompleta; debe guardarse la primera y mostrarse el error asociado al campo en la segunda.
+5. Opera filtros y estrellas con teclado y revisa la puntuación de Lighthouse exigida.
+
 ### Errores frecuentes
 
 * **`Unexpected token` o la aplicación no compila al importar el JSON:** el archivo tiene un error de sintaxis, como una coma final, comillas simples o un comentario. Revisa con el editor o con el comando de validación.
@@ -1186,3 +1257,30 @@ Luego importa el repositorio en [vercel.com](https://vercel.com/) (*Add New... >
 * **La lista original cambia de orden después de ordenar:** `sort` modifica el arreglo. Ordena una copia: `[...lista].sort(...)`.
 * **El mensaje de guardado o de error no se anuncia:** el elemento con `role="status"` aparece junto con su contenido. Deja el contenedor siempre presente y cambia solo su texto.
 * **Las estrellas no muestran foco:** el estilo del foco debe aplicarse al elemento visible (`.radio:focus-visible + .icono`), porque el `input` está oculto.
+
+---
+
+## Recursos y documentación
+
+- JSON: https://developer.mozilla.org/docs/Learn_web_development/Core/Scripting/JSON
+- React: renderizado de listas: https://react.dev/learn/rendering-lists
+- React: renderizado condicional: https://react.dev/learn/conditional-rendering
+- React: formularios controlados: https://react.dev/reference/react-dom/components/input
+- MDN: validación de formularios: https://developer.mozilla.org/docs/Learn_web_development/Extensions/Forms/Form_validation
+- WCAG: errores y etiquetas: https://www.w3.org/WAI/WCAG21/Understanding/error-identification.html
+
+## Ejemplos en la industria
+
+- Catálogos de alojamiento: combinan búsqueda, ubicación, fechas y filtros.
+- Tiendas en línea: muestran contador de resultados y estados vacíos con acciones claras.
+- Plataformas de series y películas: permiten filtros por género y año.
+- Aplicaciones de reseñas: usan formularios de estrellas con validación y confirmación.
+
+## Reflexión final
+
+Responde:
+
+1. ¿Qué diferencia encontraste entre un estado vacío por falta de datos y un estado sin coincidencias?
+2. ¿Cómo evita el código que los formularios controlados pierdan su valor?
+3. ¿Por qué el usuario necesita feedback cuando ocurre un error o se guarda una valoración?
+4. ¿Qué criterio utilizaste para priorizar claridad frente a cantidad de opciones en los filtros?

@@ -1,16 +1,43 @@
-# Clase 03 — Estado y eventos: interfaces interactivas con `useState`
+# Clase 03: Estado y eventos: interfaces interactivas con `useState`
 
-## 1. TAREA SEMANAL: Transformar el catálogo en una experiencia interactiva
+## Ficha rápida
+
+- **Duración:** sesión de 3 a 4 horas; trabajo autónomo estimado de 2 a 3 horas.
+- **Conocimientos previos:** componentes, `props`, listas y datos estáticos (Clase 02).
+- **Punto de partida:** proyecto nuevo creado con Vite; no reutilices archivos ni el repositorio de la Clase 02.
+- **Herramientas:** React, Vite, Visual Studio Code, Git, GitHub y Vercel.
+- **Resultado esperado:** guía de senderos con favoritos, contador sincronizado y búsqueda controlada; los cambios se reflejan sin recargar la página.
+
+## Tabla de contenidos
+
+- [Objetivo](#objetivo)
+- [Tarea](#tarea)
+- [Fundamentos UX/UI](#fundamentos-uxui)
+- [Rúbrica de evaluación](#rúbrica-de-evaluación-nota-máxima-de-50)
+- [Dinámica de clase](#dinámica-de-clase-interfaces-interactivas-con-usestate)
+- [Fundamentos teóricos](#fundamentos-teóricos-de-la-semana)
+- [Guía paso a paso](#guía-paso-a-paso)
+- [Alternativas y retos opcionales](#otras-alternativas-técnicas-y-retos-opcionales)
+- [Checklist y solución de errores](#checklist-de-verificación-y-solución-rápida-de-errores)
+- [Recursos y documentación](#recursos-y-documentación)
+- [Ejemplos en la industria](#ejemplos-en-la-industria)
+- [Reflexión final](#reflexión-final)
+
+## Objetivo
+
+Construir desde cero una guía interactiva de senderos locales utilizando `useState`, eventos y comunicación entre componentes mediante `props`.
+
+## Tarea
+
+### Crear una guía interactiva de senderos locales
 
 > **Entrega individual · Trabajo autónomo fuera de clase**
->
-> **Objetivo:** convertir el catálogo desarrollado en la clase 2 en una interfaz interactiva utilizando `useState`, eventos y comunicación entre componentes mediante `props`.
 >
 > **Tiempo estimado:** 2 a 3 horas de trabajo autónomo.
 
 ### ¿Qué vas a desarrollar?
 
-Partiendo del catálogo de la clase 2 y conservando la misma temática, construirás una experiencia en la que el usuario pueda:
+Crearás un proyecto nuevo e independiente, con una temática distinta al directorio de plantas de la Clase 02. La guía presentará al menos seis senderos locales y permitirá que el usuario pueda:
 
 - Marcar elementos como favoritos.
 - Quitar elementos de favoritos.
@@ -20,6 +47,22 @@ Partiendo del catálogo de la clase 2 y conservando la misma temática, construi
 - Recibir retroalimentación visual cuando interactúa con la interfaz.
 
 La finalidad no es solamente agregar botones y campos de texto. Debes lograr que la interfaz responda de manera clara y consistente a las acciones del usuario.
+
+## Fundamentos UX/UI
+
+Una interfaz interactiva debe explicar qué cambió después de cada acción del usuario.
+
+- **UX:** anticipa las necesidades de la persona, como saber si un elemento quedó marcado como favorito, dónde leer el total y qué ocurrió al buscar.
+- **UI:** utiliza cambios visuales comprensibles: texto, color, bordes o iconos pueden indicar estados diferentes.
+- **Retroalimentación:** cada interacción necesita una respuesta visible o audible. Un botón que cambia sin explicar su significado puede generar incertidumbre.
+- **Estados de la interfaz:** el estado inicial, activo, actualizado y sin resultados deben reconocerse sin ambigüedad.
+- **Tamaño de controles:** botones y campos deben tener objetivos táctiles cómodos y texto legible. Un control demasiado pequeño dificulta la interacción.
+- **Jerarquía:** el contador, el buscador y los estados vacíos deben ubicarse donde el usuario espera encontrarlos.
+- **Consistencia:** una acción similar debe producir una respuesta similar en todas las tarjetas.
+- **Accesibilidad:** el estado no puede depender solo del color. Conviene combinar estilo con texto, iconos o atributos como `aria-live`.
+- **Prevención de errores:** evita mensajes ambiguos y permite recuperar fácilmente la búsqueda o quitar una selección.
+
+El estado técnico y la comunicación visual deben representar exactamente lo mismo.
 
 ### Antes de programar: piensa en la experiencia
 
@@ -32,7 +75,7 @@ Responde estas preguntas y registra tus decisiones:
 5. ¿Qué debería mostrar la interfaz cuando no encuentra resultados?
 6. ¿Cómo evitarás que el contador y las tarjetas muestren información diferente?
 
-### Requisitos obligatorios
+### Requisitos obligatorios del entregable
 
 #### A. Estado con `useState`
 - Declarar como mínimo dos estados en `App.jsx`.
@@ -55,7 +98,7 @@ Responde estas preguntas y registra tus decisiones:
 - Filtrar los elementos en tiempo real por título.
 - Ignorar diferencias entre mayúsculas y minúsculas.
 - Mostrar un mensaje cuando no existan resultados.
-- Permitir borrar el texto de búsqueda para recuperar el catálogo completo.
+- Permitir borrar el texto de búsqueda para recuperar todos los senderos.
 
 #### D. Organización del estado y comunicación entre componentes
 - Mantener el estado compartido en `App.jsx`.
@@ -67,7 +110,7 @@ Responde estas preguntas y registra tus decisiones:
 - No guardar la lista filtrada en otro `useState`.
 
 #### E. Diseño y experiencia de usuario
-- Mantener la identidad visual del catálogo de la clase anterior.
+- Definir una identidad visual propia para la guía, sin reutilizar estilos ni archivos de otros proyectos.
 - Diferenciar claramente los estados activo e inactivo del favorito.
 - Utilizar mensajes comprensibles.
 - Garantizar que los botones tengan etiquetas claras.
@@ -84,18 +127,24 @@ Responde estas preguntas y registra tus decisiones:
 
 > **Alcance de esta actividad:** los favoritos se mantienen mientras la aplicación está abierta. No se requiere conservarlos después de recargar la página. La persistencia con `localStorage` se abordará posteriormente.
 
-### Entregables
+### Entregable de la tarea
+
+El entregable es una guía de senderos interactiva cuyo estado compartido permite gestionar favoritos y buscar rutas. Debe demostrar que la interfaz refleja correctamente las acciones del usuario y que el contador, el buscador y las tarjetas permanecen sincronizados.
+
+Debe incluir:
 
 1. Enlace al repositorio público de GitHub.
 2. Enlace a la aplicación publicada en Vercel.
-3. Captura del catálogo con elementos marcados como favoritos.
+3. Captura de la guía con senderos marcados como favoritos.
 4. Captura del buscador mostrando resultados.
 5. Captura del mensaje cuando no existen resultados.
 6. Breve explicación de cómo utilizaste `useState` y cómo se comunican los componentes mediante `props`.
 
-### Rúbrica de evaluación
+## Rúbrica de Evaluación (nota máxima: 5.0)
 
 **Nota máxima: 5.0**
+
+La rúbrica evalúa el uso de `useState`, los eventos y favoritos, el buscador controlado, la organización del estado y el despliegue. Cada criterio representa 1.0 punto.
 
 | Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | No entrega (0.0) | Puntaje |
 | :--- | :--- | :--- | :--- | :--- | :---: |
@@ -110,7 +159,7 @@ Responde estas preguntas y registra tus decisiones:
 
 ---
 
-## 2. Objetivos de aprendizaje
+### Fundamentos de aprendizaje
 
 Al finalizar esta clase, el estudiante estará en capacidad de:
 
@@ -126,7 +175,9 @@ Al finalizar esta clase, el estudiante estará en capacidad de:
 
 ---
 
-## 3. Desarrollo de la sesión presencial
+## Dinámica de clase: "Interfaces Interactivas con `useState`"
+
+### Cronograma de la sesión
 
 - **Duración:** 3 a 4 horas.
 
@@ -144,11 +195,13 @@ Al finalizar esta clase, el estudiante estará en capacidad de:
 
 ### Resultado esperado de la sesión
 
-Al terminar, cada estudiante tendrá un catálogo en el que podrá buscar elementos, marcar favoritos y consultar el total de selecciones sin recargar la página.
+Al terminar, cada estudiante tendrá una guía de senderos en la que podrá buscar rutas, marcar favoritos y consultar el total de selecciones sin recargar la página.
 
 ---
 
-## 4. Introducción: de interfaces estáticas a interfaces interactivas
+## Fundamentos teóricos de la semana
+
+### De interfaces estáticas a interfaces interactivas
 
 En las clases anteriores construimos una interfaz y aprendimos a organizarla mediante componentes reutilizables. Sin embargo, hasta ahora la aplicación presentaba información principalmente estática.
 
@@ -182,7 +235,7 @@ En React buscamos que la interfaz sea una consecuencia del estado, en lugar de m
 
 ---
 
-## 5. Fundamentos: `useState` y eventos
+### Fundamentos de `useState` y eventos
 
 ### ¿Qué es `useState`?
 
@@ -269,7 +322,7 @@ Esta forma permite trabajar con el valor anterior más reciente.
 
 ---
 
-## 6. Eventos en React
+### Eventos en React
 
 Los eventos permiten que una interfaz responda a las acciones del usuario. Los más importantes para esta clase son:
 
@@ -336,7 +389,7 @@ function CampoTexto() {
 
 ---
 
-## 7. Inmutabilidad: cómo actualizar arreglos y objetos
+### Inmutabilidad: cómo actualizar arreglos y objetos
 
 En React no debemos modificar directamente los arreglos u objetos que representan el estado. Debemos construir una nueva versión de la información y entregarla al *setter*.
 
@@ -373,9 +426,9 @@ La inmutabilidad facilita que React detecte los cambios y permite mantener una l
 
 ---
 
-## 8. Estado compartido: *lifting state up*
+### Estado compartido: *lifting state up*
 
-En nuestro catálogo tenemos diferentes componentes:
+En nuestra guía de senderos tenemos diferentes componentes:
 
 - `Header` necesita conocer el total de favoritos.
 - `Card` necesita saber si un elemento está marcado.
@@ -402,24 +455,49 @@ La información fluye desde el componente padre hacia los hijos mediante `props`
 
 ---
 
-## 9. Laboratorio técnico: construyendo el catálogo interactivo
+## Guía paso a paso
 
-### Paso 1. Preparar el proyecto de la clase 2
+### Puntos de control
 
-Vamos a continuar el proyecto anterior, pero creando una copia para no modificar la entrega de la clase 2. Copia el proyecto `clase02-react` con el nombre `clase03-react` (**no copies las carpetas `node_modules` ni `.git`**). Después, abre la terminal:
+| Momento | Comprueba que... |
+| :--- | :--- |
+| Después de declarar el estado | El contador aislado se actualiza al usar su botón. |
+| Después de implementar favoritos | Cada tarjeta alterna su favorito y el contador coincide con los elementos marcados. |
+| Después de conectar el buscador | El valor del campo se controla con React y la búsqueda filtra sin mutar los datos. |
+| Antes de publicar | Búsqueda, favoritos y estados vacíos funcionan juntos y la versión de Vercel está actualizada. |
+
+### Construyendo la guía interactiva de senderos
+
+### Paso 1. Crear un proyecto nuevo
+
+Inicia una aplicación y un repositorio nuevos para esta tarea. No copies el directorio de plantas ni ningún otro proyecto:
 
 ```bash
-cd clase03-react
+npm create vite@latest rutas-senderismo -- --template react
+cd rutas-senderismo
 npm install
-npm run dev
 git init
+npm run dev
 ```
 
-Comprueba que el catálogo original funciona correctamente antes de comenzar.
+Antes de conectar el estado, crea el archivo `src/data/items.js` con seis senderos ficticios y los componentes `Card`, `SearchBar`, `Header` y `Footer`. Por ejemplo:
+
+```js
+export const items = [
+  { id: 1, titulo: 'Sendero del Río', categoria: 'Fácil', distancia: 3.2, imagen: '/img/rio.jpg', descripcion: 'Recorrido junto al río.' },
+  { id: 2, titulo: 'Mirador del Roble', categoria: 'Moderado', distancia: 5.4, imagen: '/img/roble.jpg', descripcion: 'Subida hasta un mirador boscoso.' },
+  { id: 3, titulo: 'Camino de la Cascada', categoria: 'Moderado', distancia: 4.1, imagen: '/img/cascada.jpg', descripcion: 'Ruta con una cascada al final.' },
+  { id: 4, titulo: 'Travesía de la Montaña', categoria: 'Difícil', distancia: 9.8, imagen: '/img/montana.jpg', descripcion: 'Travesía de alta exigencia.' },
+  { id: 5, titulo: 'Bosque de los Pinos', categoria: 'Fácil', distancia: 2.7, imagen: '/img/pinos.jpg', descripcion: 'Paseo corto entre pinos.' },
+  { id: 6, titulo: 'Ruta del Lago', categoria: 'Moderado', distancia: 6.3, imagen: '/img/lago.jpg', descripcion: 'Vuelta panorámica alrededor del lago.' },
+]
+```
+
+Guarda imágenes propias o con licencia adecuada en `public/img/`, o reemplaza las rutas por recursos autorizados.
 
 ### Paso 2. Crear un contador aislado
 
-Antes de modificar todo el catálogo, vamos a comprender el estado mediante un ejercicio sencillo. Reemplaza temporalmente el contenido de `App.jsx`:
+Antes de conectar la guía, vamos a comprender el estado mediante un ejercicio sencillo. Reemplaza temporalmente el contenido de `App.jsx`:
 
 ```jsx
 import { useState } from 'react'
@@ -453,7 +531,7 @@ Realiza las siguientes pruebas:
 
 > **Pregunta:** ¿por qué React actualiza la interfaz cuando utilizamos `useState`, pero no cuando cambiamos una variable normal?
 
-Cuando termines, restaura el catálogo de la clase 2 para continuar.
+Cuando termines, vuelve a implementar la lista de senderos de este proyecto para continuar; no restaures ni copies archivos de otras clases.
 
 ### Paso 3. Declarar los estados en `App.jsx`
 
@@ -512,7 +590,7 @@ import './Card.css'
 function Card({
   titulo,
   categoria,
-  anio,
+  distancia,
   imagen,
   descripcion,
   esFavorito,
@@ -531,7 +609,7 @@ function Card({
 
         <h3 className="card__title">{titulo}</h3>
 
-        <p className="card__meta">{anio}</p>
+        <p className="card__meta">{distancia} km · {categoria}</p>
 
         <p className="card__text">{descripcion}</p>
 
@@ -655,8 +733,8 @@ function App() {
   return (
     <>
       <Header
-        titulo="Mi catálogo digital"
-        subtitulo="Explora y descubre nuestra colección"
+        titulo="Senderos locales"
+        subtitulo="Encuentra tu próxima ruta"
         totalFavoritos={favoritos.length}
       />
 
@@ -664,7 +742,7 @@ function App() {
         <SearchBar
           valor={busqueda}
           onCambio={setBusqueda}
-          placeholder="Buscar en el catálogo..."
+          placeholder="Buscar senderos..."
         />
 
         {itemsFiltrados.length === 0 ? (
@@ -674,14 +752,14 @@ function App() {
         ) : (
           <section
             className="grid"
-            aria-label="Catálogo de elementos"
+            aria-label="Senderos disponibles"
           >
             {itemsFiltrados.map((item) => (
               <Card
                 key={item.id}
                 titulo={item.titulo}
                 categoria={item.categoria}
-                anio={item.anio}
+                distancia={item.distancia}
                 imagen={item.imagen}
                 descripcion={item.descripcion}
                 esFavorito={favoritos.includes(item.id)}
@@ -778,11 +856,11 @@ Adapta estos estilos a la identidad visual que hayas construido en las clases an
 
 ---
 
-## 10. Diseño UX: retroalimentación y estados de interfaz
+### Diseño UX: retroalimentación y estados de interfaz
 
 Una interfaz interactiva no debe limitarse a ejecutar acciones. También debe comunicar qué está sucediendo. En UX trabajamos con diferentes estados de una interfaz:
 
-| Estado | Ejemplo en el catálogo | Respuesta visual |
+| Estado | Ejemplo en la guía de senderos | Respuesta visual |
 | :--- | :--- | :--- |
 | **Inicial** | No hay favoritos seleccionados. | Contador en cero. |
 | **Activo** | Un elemento está marcado. | Botón cambia de texto y estilo. |
@@ -792,14 +870,14 @@ Una interfaz interactiva no debe limitarse a ejecutar acciones. También debe co
 
 ### Actividad de evaluación entre compañeros
 
-Intercambia tu catálogo con otro estudiante y pídele que realice estas acciones sin recibir instrucciones:
+Intercambia tu guía con otro estudiante y pídele que realice estas acciones sin recibir instrucciones:
 
 1. Encuentra un elemento específico.
 2. Agrégalo a favoritos.
 3. Marca otros dos elementos.
 4. Quita uno de los favoritos.
 5. Busca un elemento que no exista.
-6. Borra la búsqueda y recupera el catálogo.
+6. Borra la búsqueda y recupera todos los senderos.
 
 Observa:
 
@@ -813,14 +891,14 @@ Registra al menos dos observaciones y una mejora que implementarías.
 
 ---
 
-## 11. Git y publicación
+### Paso 10. Git y publicación
 
 Para mantener un historial claro, registra los avances mediante commits:
 
 ```bash
-# 1. Base del catálogo de la clase 2
+# 1. Proyecto nuevo de la guía de senderos
 git add .
-git commit -m "chore: preparar base del catalogo interactivo"
+git commit -m "chore: crear base de la guia de senderos"
 
 # 2. Después de implementar los favoritos
 git add .
@@ -847,25 +925,7 @@ Después:
 4. Verifica la configuración de Vite.
 5. Despliega y comprueba que favoritos, contador y búsqueda funcionen en producción.
 
----
-
-## 12. Errores frecuentes y solución
-
-| Error | Causa probable | Solución |
-| :--- | :--- | :--- |
-| `useState is not defined` | Falta importar el *hook*. | Agregar `import { useState } from 'react'`. |
-| La interfaz no cambia | Se utiliza una variable normal o se muta el estado. | Actualizar mediante el *setter* y crear un nuevo arreglo. |
-| `Too many re-renders` | Se ejecuta el *setter* durante el render. | Pasar una función al evento. |
-| El favorito marca todas las tarjetas | No se identifica cada elemento individualmente. | Utilizar `item.id`. |
-| El contador no coincide | Se guarda el contador en otro estado. | Calcularlo con `favoritos.length`. |
-| No puedo escribir en el buscador | Existe `value`, pero no se actualiza mediante `onChange`. | Conectar el evento con `setBusqueda`. |
-| No aparecen resultados | Los nombres de las propiedades no coinciden. | Revisar `items.js` y la propiedad `titulo`. |
-| El botón se ejecuta automáticamente | Se invoca la función durante el render. | Utilizar `onClick={() => alternarFavorito(item.id)}`. |
-| El estado no se comparte | Cada componente tiene su propio estado independiente. | Elevar el estado a `App.jsx`. |
-
----
-
-## 13. Retos opcionales
+## Otras alternativas técnicas y retos opcionales
 
 Estos ejercicios permiten profundizar sin modificar los requisitos obligatorios:
 
@@ -885,7 +945,9 @@ Estos ejercicios permiten profundizar sin modificar los requisitos obligatorios:
 
 ---
 
-## 14. Checklist de verificación
+## Checklist de verificación y solución rápida de errores
+
+### Checklist antes de entregar
 
 ### Desarrollo
 - [ ] Declaré dos estados con `useState` en `App.jsx`.
@@ -924,20 +986,51 @@ Estos ejercicios permiten profundizar sin modificar los requisitos obligatorios:
 - [ ] Captura de resultados vacíos.
 - [ ] Explicación del funcionamiento del estado.
 
+### Prueba de aceptación antes de entregar
+
+1. Marca dos elementos y quita uno; el botón de cada tarjeta y el contador deben coincidir.
+2. Busca un título existente y otro que no exista; los resultados y el estado vacío deben ser correctos.
+3. Borra la búsqueda y confirma que se restaure la colección completa.
+4. Usa el buscador y los favoritos con teclado y verifica que la aplicación publicada funcione igual que localmente.
+
 ---
 
-## 15. Reflexión final
+### Errores frecuentes
+
+| Error | Causa probable | Solución |
+| :--- | :--- | :--- |
+| `useState is not defined` | Falta importar el *hook*. | Agregar `import { useState } from 'react'`. |
+| La interfaz no cambia | Se utiliza una variable normal o se muta el estado. | Actualizar mediante el *setter* y crear un nuevo arreglo. |
+| `Too many re-renders` | Se ejecuta el *setter* durante el render. | Pasar una función al evento. |
+| El favorito marca todas las tarjetas | No se identifica cada elemento individualmente. | Utilizar `item.id`. |
+| El contador no coincide | Se guarda el contador en otro estado. | Calcularlo con `favoritos.length`. |
+| No puedo escribir en el buscador | Existe `value`, pero no se actualiza mediante `onChange`. | Conectar el evento con `setBusqueda`. |
+| No aparecen resultados | Los nombres de las propiedades no coinciden. | Revisar `items.js` y la propiedad `titulo`. |
+| El botón se ejecuta automáticamente | Se invoca la función durante el render. | Utilizar `onClick={() => alternarFavorito(item.id)}`. |
+| El estado no se comparte | Cada componente tiene su propio estado independiente. | Elevar el estado a `App.jsx`. |
+
+
+## Recursos y documentación
+
+- React: estado y eventos: https://react.dev/learn/state-a-components-memory
+- React: responder a eventos: https://react.dev/learn/responding-to-events
+- React: listas y claves: https://react.dev/learn/rendering-lists
+- React: compartir estado: https://react.dev/learn/sharing-state-between-components
+- MDN: eventos DOM: https://developer.mozilla.org/docs/Web/API/Event
+- Guía de usabilidad: https://www.nngroup.com/articles/
+
+## Ejemplos en la industria
+
+- Redes sociales: indican si una publicación fue guardada o marcada como favorita.
+- Tiendas: actualizan contadores de carrito y muestran confirmaciones.
+- Plataformas de streaming: permiten buscar y filtrar resultados sin salir de la página.
+- Aplicaciones financieras: muestran cambios de estado y resumen inmediato tras una acción.
+
+## Reflexión final
 
 Responde:
 
-1. ¿Qué diferencia existe entre una variable normal y un estado de React?
-2. ¿Por qué el estado de favoritos debe estar en `App.jsx` y no en cada `Card`?
-3. ¿Qué ventajas tiene calcular el contador a partir del arreglo de favoritos?
-4. ¿Qué problemas pueden aparecer cuando modificamos directamente un arreglo?
-5. ¿Cómo influye la retroalimentación visual en la experiencia de usuario?
-
-> **Pregunta de cierre:**
->
-> ¿Una interfaz es realmente interactiva cuando ejecuta una acción, pero no comunica al usuario que esa acción ocurrió?
->
-> Esta reflexión nos permitirá avanzar hacia la siguiente etapa: construir interfaces con formularios, validación, datos y estructuras de información más complejas.
+1. ¿Qué diferencia práctica existe entre estado y una variable normal?
+2. ¿Por qué conviene elevar el estado compartido al componente `App`?
+3. ¿Qué información necesita comunicar el sistema después de marcar o quitar un favorito?
+4. ¿Qué riesgos aparecen si el contador y la lista se calculan por separado?
