@@ -1,233 +1,320 @@
-# Clase 04: Estilos y Sistema de Diseño en React (con fundamentos de UX/UI)
+# Clase 04 — Estilos y sistema de diseño en React (con fundamentos de UX/UI)
 
-## Objetivo
+## 1. TAREA SEMANAL: Rediseñar el catálogo con un sistema de diseño propio
 
-Aprender las formas de aplicar estilos en un proyecto React (CSS global, CSS Modules y variables CSS), organizar los estilos de manera escalable y **definir un sistema de diseño propio** con colores, tipografías y espaciados tomados de Figma. Además, aplicar principios de **UX/UI** (jerarquía visual, contraste, estados de interacción, accesibilidad y diseño móvil) para que la interfaz no solo se vea bien, sino que sea clara, usable y coherente.
+> **Entrega individual · Trabajo autónomo fuera de clase**
+>
+> **Punto de partida:** proyecto interactivo de la Clase 03 (`clase03-react`, conservando la misma temática).
+>
+> **Objetivo:** transformar el catálogo interactivo desarrollado en la Clase 03 en una experiencia visual coherente, accesible y responsiva mediante un sistema de diseño propio, definido en Figma y trasladado a React con variables CSS y CSS Modules.
+>
+> **Tiempo estimado de trabajo autónomo:** 3 a 4 horas.
 
-El estudiante traduce sus decisiones de diseño a variables y estilos reutilizables, y hace la interfaz **responsiva** para móvil y escritorio. Así se garantiza coherencia visual, se evitan estilos repetidos y se aprovechan los conceptos de diseño que ya domina, un aspecto clave en el perfil de Multimedia.
+### ¿Qué vas a desarrollar?
 
----
+Partiendo de la lógica de búsqueda, favoritos y contador ya construida en la Clase 03 —sin modificar su comportamiento funcional—, rediseñarás la interfaz estableciendo reglas visuales compartidas.
 
-## Tarea: Catálogo con Sistema de Diseño Propio y Responsivo
+No se trata solamente de cambiar colores o mejorar la apariencia. Definirás una guía de estilo en Figma, traducirás esas reglas a design tokens (`src/styles/tokens.css`), migrarás los componentes a CSS Modules (`*.module.css`) consumiendo variables, aplicarás una estrategia *mobile-first* y auditarás la accesibilidad y experiencia de usuario.
 
-Para esta entrega semanal, partirás del **catálogo interactivo de la Clase 03 (misma temática)** y lo rediseñarás con un sistema de diseño propio: primero lo defines en Figma, luego lo conviertes en variables CSS y finalmente reorganizas todos los estilos del proyecto con CSS Modules.
+### Requisitos obligatorios
 
-### Requisitos obligatorios del entregable
+#### 1. Sistema de diseño en Figma
 
-1. **Sistema de diseño en Figma y en código:** Crear una guía de estilo en Figma (paleta de colores con nombres, tipografía y escala de tamaños, espaciado, radios y sombras). Adjuntar la captura en `docs/` o el enlace público en el `README.md` del proyecto. Trasladar esas decisiones a `src/styles/tokens.css` como variables CSS con nombres equivalentes a los de Figma. Documentar el sistema en una sección "Sistema de diseño" del `README.md` del proyecto.
-2. **CSS Modules y cero valores sueltos:** Cada componente debe tener su archivo `*.module.css` importado como `styles`. Los estilos globales se limitan a un reset y a la tipografía base. Fuera de `tokens.css` **no debe haber colores hexadecimales ni medidas repetidas**: todo se consume con `var(--...)`.
-3. **Diseño responsivo (mobile-first):** La interfaz debe verse y funcionar bien en 360 px (móvil), 768 px (tablet) y 1280 px (escritorio), sin scroll horizontal. Los estilos se escriben primero para móvil y se amplían con `@media (min-width: ...)`. La cuadrícula cambia de columnas según el ancho.
-4. **UX/UI y accesibilidad:** Aplicar jerarquía visual clara, contraste suficiente (WCAG AA), estados `hover`, `focus-visible` y `active` en todos los elementos interactivos y objetivos táctiles de **mínimo 44 px**. Documentar en el `README.md` del proyecto **tres decisiones de UX/UI** y su justificación. El informe de accesibilidad de Lighthouse debe ser de **90 o más**.
-5. **Git y despliegue:** Repositorio público con **mínimo 4 commits descriptivos** hechos desde terminal, sin `node_modules`, y despliegue en Vercel con la URL pública funcional reflejando el último commit.
+* Crear una guía de estilo organizada dentro de un *frame* llamado **`Guía de estilo`**.
 
----
+* Incluir como mínimo:
+  * **Paleta de colores:** fondo, superficie, bordes, texto, texto secundario y color primario (además del color de texto sobre el color primario).
+  * **Tipografía:** familia tipográfica, escala de tamaños y pesos.
+  * **Escala de espaciados.**
+  * **Radios de borde.**
+  * **Sombras.**
+  * **Estados de interacción.**
 
-## Rúbrica de Evaluación (nota máxima: 5.0)
+* Exportar una captura en `docs/guia-de-estilo.png` y/o incluir el enlace público de Figma en el `README.md`.
+
+#### 2. Implementación de tokens CSS
+
+* Crear el archivo `src/styles/tokens.css`.
+
+* Convertir las decisiones visuales de Figma en variables CSS dentro de `:root`.
+
+* Los nombres de los tokens deben corresponder con los definidos en la guía de Figma.
+
+* Cada estudiante debe definir su propia identidad visual (los ejemplos de código son una base de referencia).
+
+#### 3. Organización con CSS Modules
+
+* Migrar los estilos de los componentes a archivos independientes:
+  * `Card.module.css`
+  * `Header.module.css`
+  * `SearchBar.module.css`
+  * `Footer.module.css`
+  * `App.module.css`
+
+* Cada componente debe importar su módulo mediante `styles`.
+
+* Los estilos globales (`src/styles/global.css`) deben limitarse a un *reset* y reglas base generales.
+
+* Fuera de `tokens.css`, los colores, tipografías, espaciados, radios y sombras deben consumirse mediante `var(--...)` (se permiten valores estructurales puntuales como grosores de borde o puntos de quiebre en *media queries*).
+
+#### 4. Diseño responsivo (*mobile-first*)
+
+* Escribir primero los estilos base para móvil y ampliar con `@media (min-width: ...)`.
+
+* Verificar el funcionamiento y adaptación de la cuadrícula, elementos y distribución en:
+  * **360 px:** móvil.
+  * **768 px:** tablet.
+  * **1280 px:** escritorio.
+
+* No debe existir desplazamiento horizontal involuntario en ninguno de los tamaños probados.
+
+#### 5. UX/UI y accesibilidad
+
+* Garantizar jerarquía visual clara y contraste suficiente según **WCAG AA**.
+
+* Implementar estados visibles de `hover`, `focus-visible` y `active` en elementos interactivos.
+
+* Asegurar objetivos táctiles de al menos **44 × 44 px** en botones y campos.
+
+* Verificar navegación completa mediante teclado (`Tab`, `Enter`, `Espacio`), textos alternativos (`alt`) en imágenes, mensajes comprensibles en estados vacíos y respeto por `prefers-reduced-motion`.
+
+* Obtener una puntuación de **accesibilidad de Lighthouse igual o superior a 90**.
+
+* Documentar en el `README.md` **tres decisiones de UX/UI** tomadas durante el rediseño, justificadas con principios vistos en clase.
+
+#### 6. GitHub y publicación en Vercel
+
+* Mantener un repositorio público en GitHub.
+
+* Registrar **mínimo 4 commits descriptivos** realizados desde la terminal.
+
+* No incluir `node_modules` en el repositorio.
+
+* Desplegar la aplicación en Vercel y comprobar que la URL pública refleje el último commit.
+
+### Entregables
+
+1. Enlace al repositorio público de GitHub.
+
+2. URL pública de la aplicación desplegada en Vercel.
+
+3. Enlace público de Figma y/o captura de la guía de estilo.
+
+4. Carpeta `docs/` con la evidencia del sistema de diseño (incluyendo `docs/guia-de-estilo.png`).
+
+5. `README.md` actualizado con la documentación de tokens, tres decisiones de UX/UI justificadas, resultados de accesibilidad y preguntas de reflexión final.
+
+6. Capturas de la interfaz en móvil (360 px), tablet (768 px) y escritorio (1280 px).
+
+7. Evidencia del resultado de Lighthouse (accesibilidad $\ge 90$).
+
+### Rúbrica de evaluación
+
+**Nota máxima: 5.0** (cada criterio equivale a 1.0 punto; el nivel no entregado corresponde a 0.0).
 
 | Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | No entrega (0.0) | Puntaje |
 | :--- | :--- | :--- | :--- | :--- | :---: |
-| **1. Sistema de diseño y tokens** | Guía de estilo en Figma adjunta y `tokens.css` completo (colores, tipografía, espaciado, radios, sombras) con nombres equivalentes a Figma. Sección "Sistema de diseño" documentada en el README. | Hay variables, pero están incompletas (por ejemplo solo colores) o no se ve la correspondencia con Figma ni la documentación. | Variables sueltas sin un sistema identificable y sin evidencia del diseño en Figma. | No define variables ni guía de estilo. | **/ 1.0** |
-| **2. Organización de estilos** | Todos los componentes usan `*.module.css`. Los estilos globales son solo reset y base. No hay colores hexadecimales ni medidas repetidas fuera de `tokens.css`. | Usa módulos en algunos componentes pero deja CSS global o varios valores sueltos. | Un único CSS global con valores repetidos, sin módulos ni variables. | No presenta estilos organizados. | **/ 1.0** |
-| **3. Diseño responsivo** | Enfoque mobile-first con `min-width`. Cuadrícula adaptable, imágenes y tipografía fluidas. Probado en 360, 768 y 1280 px sin scroll horizontal. | Se adapta, pero con desbordes puntuales o pensado para escritorio y "parchado" para móvil. | Se rompe en móvil o requiere scroll horizontal. | No es responsivo. | **/ 1.0** |
-| **4. UX/UI y accesibilidad** | Jerarquía visual clara, contraste AA, estados `hover`, `focus-visible` y `active`, objetivos táctiles de 44 px o más, Lighthouse de accesibilidad igual o mayor a 90 y tres decisiones de UX/UI justificadas en el README. | Cumple una parte (por ejemplo, define estados pero el contraste es bajo o no justifica sus decisiones). | Sin estados de interacción visibles, contraste deficiente o jerarquía confusa. | No aplica criterios de UX/UI. | **/ 1.0** |
-| **5. Git y Vercel** | Repositorio público limpio (sin `node_modules`), mínimo 4 commits semánticos y URL `*.vercel.app` que refleja el último commit. | Funciona, pero con commits genéricos (`subiendo tarea`), menos de 4 commits o una versión desactualizada en Vercel. | El build falla en Vercel, el proyecto es privado o los archivos se subieron manualmente desde la web de GitHub. | No entrega enlace al repositorio ni URL de despliegue. | **/ 1.0** |
+| **1. Sistema de diseño y tokens** | Guía de estilo en Figma completa y `tokens.css` organizado (colores, tipografía, espaciado, radios, sombras) con correspondencia clara y documentada en el `README.md`. | Define variables, pero están incompletas o falta correspondencia con Figma o documentación. | Variables sueltas sin sistema identificable ni evidencia en Figma. | No presenta guía ni tokens. | **/1.0** |
+| **2. Organización de estilos** | Todos los componentes usan `*.module.css`; `global.css` solo tiene reset y base; sin colores hexadecimales ni medidas repetidas fuera de `tokens.css`. | Usa CSS Modules parcialmente o deja reglas globales/valores repetidos en componentes. | Un único CSS global con valores repetidos, sin módulos ni tokens. | No presenta estilos organizados. | **/1.0** |
+| **3. Diseño responsivo** | Estrategia *mobile-first* con `min-width`, cuadrícula adaptable y pruebas en 360, 768 y 1280 px sin *scroll* horizontal. | Se adapta, pero presenta desbordes puntuales o enfoque pensado primero en escritorio. | Se rompe en móvil o genera desplazamiento horizontal. | No es responsivo. | **/1.0** |
+| **4. UX/UI y accesibilidad** | Jerarquía clara, contraste AA, estados `hover`/`focus-visible`/`active`, objetivos $\ge 44$ px, Lighthouse $\ge 90$ y 3 decisiones de UX/UI justificadas. | Cumple parcialmente los criterios o no justifica adecuadamente sus decisiones de UX/UI. | Sin estados visibles, contraste deficiente o jerarquía confusa. | No aplica criterios de UX/UI ni accesibilidad. | **/1.0** |
+| **5. Git y Vercel** | Repositorio público limpio (sin `node_modules`), mínimo 4 commits descriptivos desde terminal y URL de Vercel actualizada al último commit. | Funciona, pero con menos de 4 commits, mensajes genéricos o despliegue desactualizado. | Build fallido en Vercel, repo privado o subida manual sin historial adecuado. | No entrega enlaces. | **/1.0** |
+| **TOTAL** | | | | | **/5.0** |
 
----
+## 2. Objetivos de aprendizaje y competencia central
 
-## Dinámica de clase: "Del Estilo Suelto al Sistema de Diseño"
+Al finalizar esta clase, el estudiante estará en capacidad de:
 
-* **Duración sugerida:** 90 a 120 minutos
-* **Modalidad:** Auditoría guiada + práctica paso a paso + reto individual en aula
+1. Diferenciar CSS global, CSS por componente y CSS Modules.
 
-### Cronograma de la sesión
+2. Comprender qué es un sistema de diseño y cómo se relaciona con la construcción de interfaces.
 
-1. **Bloque 1: Auditoría y crítica UX/UI (15 min)**
-   * Abrir el catálogo de la Clase 03 en DevTools a 360 px y buscar problemas: desbordes, textos pequeños, botones difíciles de pulsar.
-   * Contar cuántos colores y medidas distintas hay en los CSS (buscar `#` y `px`). Esa repetición es el problema que resuelve un sistema de diseño.
-   * Crítica en parejas usando la lista de principios de UX/UI de esta clase.
-2. **Bloque 2: Laboratorio guiado, de Figma a `tokens.css` (25 min)**
-   * Construcción de la guía de estilo en Figma y traducción a variables CSS.
-   * Estilos globales mínimos (reset y tipografía base) y carga de la fuente.
-3. **Bloque 3: Reto práctico, CSS Modules y tokens (30 min)**
-   * Migración de `Card` a CSS Modules, reemplazando cada valor suelto por una variable.
-   * *Checkpoint en aula:* revisar que no queden colores hexadecimales fuera de `tokens.css` y que las clases del módulo se apliquen.
-4. **Bloque 4: Responsivo y estados de interacción (25 min)**
-   * Migración del resto de componentes, enfoque mobile-first y cuadrícula adaptable.
-   * Estados `hover`, `focus-visible` y `active`, y ajuste de objetivos táctiles.
-5. **Bloque 5: Revisión, Git, Vercel y cierre (20 min)**
-   * Medición con Lighthouse y verificación de contraste.
-   * Documentación del sistema de diseño, commits por etapas y despliegue.
+3. Crear y utilizar variables CSS como *design tokens*.
 
----
+4. Traducir decisiones visuales de Figma a código.
 
-## Fundamentos teóricos de la semana
+5. Organizar los estilos de una aplicación React mediante módulos.
 
-### Formas de aplicar estilos en React
+6. Aplicar diseño responsivo con una estrategia *mobile-first*.
 
-| Enfoque | Cómo se usa | Ventajas | Límites |
+7. Reconocer y aplicar principios básicos de UX/UI y accesibilidad.
+
+> **Competencia central:** construir interfaces React visualmente coherentes, escalables y accesibles a partir de un sistema de diseño definido previamente.
+
+## 3. Dinámica de clase: qué se construye en sesión y qué queda como trabajo autónomo
+
+* **Duración de sesión presencial:** 3 horas (180 minutos), con una cuarta hora opcional de profundización y acompañamiento.
+
+### Enfoque pedagógico de la sesión
+
+1. **Partir del problema antes de presentar la solución:** primero se audita el catálogo de la Clase 03 para detectar inconsistencias visuales, repeticiones y colisiones de nombres; luego se comprende el valor de los *design tokens* y CSS Modules.
+
+2. **Figma como origen real de las decisiones:** no es un paso decorativo. Cada variable creada en `tokens.css` debe responder a una decisión registrada en la guía de estilo.
+
+3. **Presentación sin alterar la lógica:** la búsqueda y los favoritos ya funcionan desde la Clase 03. En esta sesión el foco está en la arquitectura de estilos, diseño responsivo, UX/UI y accesibilidad.
+
+### Cronograma de la sesión (3 horas / 180 min)
+
+| Bloque | Actividad y alcance en clase | Tiempo |
+| :--- | :--- | :---: |
+| **01** | **Auditoría UX/UI:** revisar el catálogo de la Clase 03 a 360 px, detectar inconsistencias y contar repeticiones de colores/medidas. | 25 min |
+| **02** | **Diseño en Figma:** estructurar el *frame* `Guía de estilo` (colores, tipografía, espaciado, radios, sombras y estados) y definir nombres de tokens. | 35 min |
+| **03** | **Laboratorio React (base y `Card`):** crear `tokens.css` y `global.css`, configurar fuentes y migrar `Card` a `Card.module.css` usando variables. | 45 min |
+| **04** | **Diseño responsivo y módulos:** migrar `Header`, `SearchBar`, `Footer` y `App` a CSS Modules aplicando *mobile-first* y estados de interacción. | 35 min |
+| **05** | **Evaluación y Git:** revisar contraste, foco con teclado, Lighthouse y realizar los primeros commits descriptivos desde terminal. | 25 min |
+| **06** | **Cierre:** socializar hallazgos y organizar el plan de trabajo autónomo semanal. | 15 min |
+| **Total** | | **180 min** |
+
+### Cuarta hora opcional (profundización y acompañamiento)
+
+* Pruebas guiadas de accesibilidad con Lighthouse y corrección de hallazgos.
+
+* Revisión individual del código y resolución de desbordes en 360 px, 768 px y 1280 px.
+
+* Exploración de temas claro y oscuro mediante redefinición de tokens.
+
+### Separación: sesión en clase vs. trabajo autónomo
+
+* **Durante la clase (3–4 h):** se audita el punto de partida, se traza la base de la guía en Figma, se crean `tokens.css` y `global.css`, se migra al menos un componente clave (`Card`) y se prueban cuadrícula *mobile-first*, estados y accesibilidad inicial.
+
+* **Trabajo autónomo (3–4 h):** se completa la guía de estilo en Figma con verificación de contraste, se exporta `docs/guia-de-estilo.png`, se migran todos los módulos restantes sin valores sueltos, se auditan los anchos clave y Lighthouse ($\ge 90$), se documenta el sistema y las 3 decisiones de UX/UI en el `README.md`, se completan los commits en Git y se publica en Vercel.
+
+## 4. Introducción: ¿por qué necesitamos un sistema de diseño?
+
+En las clases anteriores construimos un catálogo con componentes, *props*, estados y eventos. Al crecer la interfaz, aparece un problema habitual: los estilos empiezan a repetirse y a volverse inconsistentes.
+
+Por ejemplo:
+
+* Una tarjeta usa un tono de color, un botón usa otro ligeramente distinto y el encabezado emplea un tercero.
+
+* Los espaciados no siguen una escala común.
+
+* Los bordes, radios y tamaños de botones varían sin criterio compartido.
+
+Un **sistema de diseño** establece reglas visuales compartidas para que todos los componentes mantengan coherencia, previsibilidad y escalabilidad.
+
+| Decisión en Figma | Implementación en React |
+| :--- | :--- |
+| Color primario / superficies / texto | Variables CSS (`--color-*`) |
+| Familia tipográfica y escala de tamaños | Variables CSS (`--fuente-*`, `--texto-*`, `--peso-*`) |
+| Escala de espaciado (*gap*, *padding*, *margin*) | Variables CSS (`--espacio-*`) |
+| Radio de esquinas y sombras | Variables CSS (`--radio-*`, `--sombra-*`) |
+| Componente y variantes de estado | Componente React + `*.module.css` (`styles.*`) |
+| Comportamiento adaptable | Estrategia *mobile-first* y *media queries* con `min-width` |
+
+> **Pregunta para iniciar la discusión:** ¿qué sucede cuando cinco personas construyen componentes diferentes sin compartir las mismas reglas visuales?
+
+## 5. Fundamentos teóricos
+
+### 5.1. Formas de aplicar estilos en React
+
+| Enfoque | Uso habitual | Ventajas | Limitaciones |
 | :--- | :--- | :--- | :--- |
-| **CSS global** | `import './global.css'` | Simple; ideal para reset y tipografía base | Los nombres de clase colisionan cuando el proyecto crece |
-| **CSS por componente** (Clases 02 y 03) | `import './Card.css'` | Un archivo por componente | Sigue siendo global: dos clases `.title` se pisan entre sí |
-| **CSS Modules** | `import styles from './Card.module.css'` | Las clases tienen alcance local, sin colisiones | Se usan como `styles.nombre`; conviene escribirlas en camelCase |
-| **Estilos en línea** | `style={{ color: 'red' }}` | Útiles para valores dinámicos puntuales | No permiten `:hover` ni `@media`; difíciles de mantener |
-| **Tailwind o CSS-in-JS** | Clases utilitarias o librerías | Productividad y ecosistema | Dependencia adicional; se verán como alternativa |
+| **CSS global** | `import './global.css'` | Sencillo; ideal para *reset* y tipografía base | Las clases pueden colisionar al crecer el proyecto |
+| **CSS por componente** | `import './Card.css'` | Separa archivos por componente | Sigue siendo global: clases como `.title` se pisan entre sí |
+| **CSS Modules** | `import styles from './Card.module.css'` | Alcance local por módulo; evita colisiones de nombres | Requiere usar el objeto `styles` (conviene *camelCase*) |
+| **Estilos en línea** | `style={{ ... }}` | Útiles para valores dinámicos puntuales | No admiten `:hover`, `:focus-visible` ni *media queries* |
+| **Tailwind / CSS-in-JS** | Clases utilitarias o librerías | Rapidez y ecosistema propio | Requieren herramientas o dependencias adicionales |
 
-### CSS Modules
+En esta clase trabajamos con **CSS Modules** y **variables CSS nativas**.
 
-Un archivo `*.module.css` convierte cada clase en un nombre único (Vite le agrega un identificador), de modo que `.title` en `Card.module.css` nunca choca con `.title` en `Header.module.css`.
+### 5.2. ¿Qué son los CSS Modules?
+
+Un archivo `*.module.css` genera nombres de clase con alcance local durante la compilación en Vite. Así, `.title` en `Card.module.css` no entra en conflicto con `.title` en `Header.module.css`.
 
 ```css
 /* Card.module.css */
-.card { background-color: var(--color-superficie); }
-.favActivo { background-color: var(--color-primario); }
+.card {
+  background-color: var(--color-superficie);
+  border-radius: var(--radio-md);
+}
+
+.cardTitle {
+  font-size: var(--texto-lg);
+}
 ```
 
 ```jsx
 import styles from './Card.module.css'
 
-<article className={styles.card}>
-  <button className={`${styles.fav} ${esFavorito ? styles.favActivo : ''}`}>
+function Card({ titulo }) {
+  return (
+    <article className={styles.card}>
+      <h3 className={styles.cardTitle}>{titulo}</h3>
+    </article>
+  )
+}
+
+export default Card
 ```
 
-* Se importa el módulo completo como objeto (`styles`) y se usa cada clase con `styles.nombre`.
-* Las clases con guion o BEM (`card__image`) obligan a escribir `styles['card__image']`. Por eso se recomienda camelCase (`styles.cardImage`).
-* Para combinar clases o aplicar una condicional se usa una plantilla de texto, como en el ejemplo.
-* Los estilos verdaderamente globales (reset, tipografía base, variables) siguen en un CSS normal.
+* Se importa el módulo como objeto (`styles`) y se accede a cada clase con `styles.nombreClase`.
 
-### Variables CSS (*custom properties*)
+* Usar *camelCase* (`.cardTitle`, `.favActivo`) evita acceder con notación de corchetes para nombres con guiones o BEM.
 
-Una variable se declara con `--nombre` y se consume con `var(--nombre)`. Si se define en `:root`, está disponible en todo el documento y cualquier cambio en un solo lugar se refleja en toda la interfaz.
+* Para combinar clases estáticas y condicionales se emplean *template literals*.
+
+### 5.3. Variables CSS y *design tokens*
+
+Las variables CSS se declaran con `--nombre` y se consumen con `var(--nombre)`. Definidas en `:root`, permiten centralizar decisiones y propagar cambios de forma consistente.
 
 ```css
 :root {
   --color-primario: #38bdf8;
+  --color-fondo: #0f172a;
 }
 
-.boton {
+.botonPrincipal {
   background-color: var(--color-primario);
 }
 ```
 
-* Las variables **cascadean**: se pueden redefinir dentro de un contenedor para cambiar su valor solo ahí (base para temas claro y oscuro).
-* Se pueden leer y modificar con CSS y JavaScript, a diferencia de las variables de Sass, que desaparecen al compilar.
-* **No se pueden usar dentro de la condición de una media query** (`@media (min-width: var(--bp))` no es válido). Los puntos de quiebre se escriben como valores directos y se documentan.
+* Un **design token** es una decisión visual con nombre compartida entre diseño y desarrollo.
 
-### Design tokens: de Figma al código
+* **Nombrar por función, no por apariencia:** `--color-primario` o `--color-texto-suave` resisten mejor un cambio de paleta que `--azul-claro` o `--gris-400`.
 
-Un **design token** es una decisión de diseño con nombre (un color, un tamaño, un espaciado) que se comparte entre diseño y código. La regla de oro es que **el nombre en Figma y el nombre en el código sean el mismo**, para que diseñadores y desarrolladores hablen el mismo idioma.
+* Las variables CSS **no pueden usarse dentro de la condición de una `@media`** (por ejemplo, `@media (min-width: var(--bp))` no es válido); los *breakpoints* se escriben directamente y se documentan.
 
-| En Figma | En CSS |
+### 5.4. Escalas y estrategia *mobile-first*
+
+* **Espaciado:** escalas consistentes basadas en múltiplos de 4 px o 8 px (`0.25rem`, `0.5rem`, `0.75rem`, `1rem`, `1.5rem`, `2rem`, `3rem`).
+
+* **Tipografía:** escala de tamaños acotada (`xs` a `2xl`), pocas familias y pesos necesarios, prefiriendo `rem` para respetar la configuración del navegador y `clamp()` para títulos adaptables, por ejemplo `clamp(1.75rem, 4vw + 1rem, 2.75rem)`.
+
+* **Mobile-first:** se definen primero los estilos para pantallas pequeñas y se amplían progresivamente con `@media (min-width: ...)`, evitando desbordamientos horizontales y priorizando el contenido.
+
+## 6. Fundamentos de UX/UI y accesibilidad
+
+Los estilos no son solo decoración: organizan la lectura, comunican el estado del sistema y facilitan las acciones.
+
+### Principios de UI y UX aplicados al catálogo
+
+| Principio / Criterio | Aplicación en el catálogo |
 | :--- | :--- |
-| Estilos de color o *Variables* de color | `--color-primario`, `--color-fondo`, `--color-texto` |
-| Estilos de texto | `--fuente-base`, `--texto-sm`, `--texto-lg`, `--peso-fuerte` |
-| Espaciado de Auto Layout (gap y padding) | `--espacio-2`, `--espacio-4`, `--espacio-8` |
-| Radio de esquina | `--radio-md`, `--radio-pill` |
-| Estilos de efecto (sombras) | `--sombra-card` |
-| Transiciones de prototipo | `--transicion` |
+| **Jerarquía visual** | El título principal y los títulos de tarjeta destacan claramente sobre metadatos y descripciones. |
+| **Visibilidad del estado** | El botón de favorito cambia de texto y apariencia; el contador se actualiza y anuncia con `aria-live="polite"`. |
+| **Feedback inmediato** | Transiciones breves en `hover` y `active` que responden a la interacción. |
+| **Ley de Fitts** | Botones y campos con altura/objetivo táctil de al menos **44 × 44 px** para facilitar su pulsación. |
+| **Ley de Hick y Jakob** | Una acción clara por tarjeta y patrones familiares de búsqueda y favoritos. |
+| **Estados vacíos** | Mensaje claro e informativo cuando la búsqueda no arroja coincidencias. |
 
-**Nombrar por función, no por apariencia.** `--color-primario` sobrevive a un rediseño; `--azul-claro` deja de tener sentido si el color cambia a verde. Usa nombres semánticos (`--color-superficie`, `--color-texto-suave`) para el código de los componentes.
+### Estados de interacción y accesibilidad (WCAG AA)
 
-### Escalas: la base de la coherencia
+* Todo elemento interactivo debe distinguir sus estados: **reposo**, **hover**, **foco (`:focus-visible`)**, **activo (`:active`)** y **deshabilitado** cuando aplique. Nunca elimines el foco sin ofrecer un indicador visible de alto contraste.
 
-* **Espaciado:** escala basada en múltiplos de 4 u 8 px (0.25, 0.5, 0.75, 1, 1.5, 2, 3 rem). Elegir siempre un valor de la escala evita decisiones arbitrarias y da ritmo visual.
-* **Tipografía:** una escala de tamaños limitada (xs, sm, base, lg, xl, 2xl) y máximo **dos familias** y dos o tres pesos. Cada peso adicional que se descarga cuesta rendimiento.
-* **Unidades:** usa `rem` para tipografía y espaciado, de modo que respeten el tamaño de fuente que el usuario configuró en su navegador. Reserva `px` para bordes finos y radios.
-* **Tipografía fluida:** `clamp(minimo, preferido, maximo)` permite que un título crezca con la pantalla sin saltos, por ejemplo `clamp(1.75rem, 4vw + 1rem, 2.75rem)`.
+* En pantallas táctiles no existe necesariamente `hover`: ninguna acción esencial debe depender solo de pasar el puntero.
 
-### Diseño responsivo y mobile-first
+* **Contraste:** mínimo **4.5:1** para texto normal y **3:1** para texto grande o componentes/bordes relevantes (nivel AA). No dependas únicamente del color para transmitir estado.
 
-**Mobile-first** significa escribir primero los estilos para la pantalla más pequeña y agregar mejoras al ensanchar la pantalla con `min-width`. Es más simple (el móvil necesita menos reglas), rinde mejor y obliga a priorizar el contenido.
+* **Móvil y teclado:** evita `font-size` menor a `16px` (`1rem`) en campos de texto para prevenir zooms indeseados en iOS, mantén `alt` descriptivo en imágenes, soporta navegación con `Tab`, `Enter` y `Espacio`, y respeta `@media (prefers-reduced-motion: reduce)`.
 
-```css
-/* Base: móvil, una columna */
-.grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--espacio-4);
-}
+* **Herramientas de verificación:** Chrome DevTools (modo dispositivo y panel de contraste), Lighthouse, WebAIM Contrast Checker y complementos de contraste en Figma (como Stark).
 
-/* Tablet: dos columnas */
-@media (min-width: 600px) {
-  .grid { grid-template-columns: repeat(2, 1fr); }
-}
+## 7. Laboratorio técnico: de Figma a React
 
-/* Escritorio: tres columnas */
-@media (min-width: 900px) {
-  .grid { grid-template-columns: repeat(3, 1fr); }
-}
-```
+### Paso 1. Preparar el proyecto a partir de la Clase 03
 
-* Los puntos de quiebre se eligen donde **el contenido se rompe**, no por modelos de dispositivos.
-* Imágenes fluidas: `max-width: 100%` y `aspect-ratio` para reservar el espacio y evitar saltos de diseño.
-* Evita anchos fijos en `px` en contenedores; prefiere `max-width`, porcentajes, `fr` y `minmax()`.
-* Prueba con el modo dispositivo de DevTools y también en un teléfono real.
-
----
-
-### Fundamentos de UX/UI
-
-**UX** (*User Experience*) es cómo funciona y se siente un producto: si el usuario encuentra lo que busca, entiende qué ocurre y completa su tarea sin fricción. **UI** (*User Interface*) es cómo se ve: color, tipografía, espaciado y componentes. Una buena interfaz necesita ambas cosas: un diseño atractivo que no se entiende falla igual que uno claro pero descuidado.
-
-#### Principios de UI
-
-* **Jerarquía visual:** el ojo debe saber qué leer primero. Se construye con tamaño, peso, color, contraste y espacio. En una tarjeta, el título domina; la categoría y el año acompañan.
-* **Contraste:** diferencia entre elementos y fondo. Guía la atención y garantiza la legibilidad.
-* **Consistencia y repetición:** lo mismo se ve y se comporta igual en toda la interfaz. Los tokens son la herramienta para lograrlo.
-* **Alineación y espacio en blanco:** el espacio no es "vacío desperdiciado"; separa grupos y da respiro. Usa la escala de espaciado, no valores al azar.
-* **Proximidad (Gestalt):** lo que está cerca se percibe como relacionado. El espacio entre tarjetas debe ser mayor que el espacio dentro de cada tarjeta.
-* **Regla 60-30-10 para el color:** un color dominante (fondo), uno secundario (superficies) y uno de acento (acciones y elementos clave).
-* **Legibilidad del texto:** cuerpo de texto de al menos 16 px (`1rem`), interlineado cercano a 1.5 y líneas de unos 45 a 75 caracteres.
-
-#### Principios de UX aplicados al catálogo
-
-| Principio | Qué significa | Cómo se ve en este catálogo |
-| :--- | :--- | :--- |
-| **Visibilidad del estado del sistema** | El usuario siempre sabe qué está pasando | El botón de favorito cambia de texto y color; el contador se anuncia con `aria-live` |
-| **Feedback inmediato** | Cada acción tiene una respuesta visible | Transiciones de 150 ms en `hover` y `active` |
-| **Consistencia y estándares** | Se respetan las convenciones conocidas | Buscador arriba, tarjetas en cuadrícula, foco visible estándar |
-| **Ley de Fitts** | Los objetivos grandes y cercanos son más fáciles de pulsar | Botones de al menos 44 px de alto |
-| **Ley de Hick** | Más opciones aumentan el tiempo de decisión | Una sola acción principal por tarjeta |
-| **Ley de Jakob** | Los usuarios esperan que funcione como lo que ya conocen | Nada de patrones "originales" para acciones básicas |
-| **Manejo de estados vacíos y errores** | Guiar al usuario cuando no hay datos | Mensaje claro cuando la búsqueda no da resultados |
-
-#### Estados de interacción
-
-Todo elemento interactivo tiene varios estados y cada uno debe ser distinguible:
-
-| Estado | Cuándo ocurre | Cómo se resuelve |
-| :--- | :--- | :--- |
-| **Reposo** | Sin interacción | Estilo base |
-| **Hover** | El puntero está encima | Cambio sutil de color o elevación |
-| **Foco** (`:focus-visible`) | Navegación con teclado | Contorno visible y con buen contraste; **nunca** `outline: none` sin reemplazo |
-| **Activo** (`:active`) | Mientras se pulsa | Ligera reducción de escala o color más oscuro |
-| **Deshabilitado** | No disponible | Menor opacidad y `cursor: not-allowed` |
-
-> En pantallas táctiles no existe `hover`: no escondas información ni acciones detrás de él.
-
-#### Accesibilidad básica (WCAG)
-
-* **Contraste de color:** relación mínima de **4.5:1** para texto normal y **3:1** para texto grande (desde 24 px, o 18.66 px en negrita) y para componentes de interfaz como bordes de campos e indicadores de foco (nivel AA).
-* **No depender solo del color:** el botón de favorito cambia de color **y** de texto. Quien no distingue colores recibe la misma información.
-* **Foco visible:** quien navega con teclado debe ver siempre dónde está.
-* **Objetivos táctiles:** mínimo recomendado de **44 x 44 px** para botones y campos.
-* **Texto alternativo y semántica:** `alt` descriptivo, `lang="es"` en el HTML y etiquetas `aria-label` en campos sin texto visible.
-* **Movimiento reducido:** respetar `prefers-reduced-motion` para usuarios sensibles a las animaciones.
-* **Campos de texto en móvil:** un `font-size` menor a 16 px hace que iOS amplíe la página al enfocar el campo.
-
-#### Herramientas de verificación
-
-* **Lighthouse** (pestaña en DevTools de Chrome): informe de accesibilidad, rendimiento y buenas prácticas.
-* **WebAIM Contrast Checker** o el panel de contraste de DevTools: comprueban la relación entre dos colores.
-* **Modo dispositivo de DevTools:** simulación de 360, 768 y 1280 px.
-* **Complementos de Figma para contraste y accesibilidad** (por ejemplo, Stark): permiten revisar el diseño antes de escribir código.
-
----
-
-## Guía paso a paso
-
-### Paso 1: Preparar el proyecto a partir de la Clase 03
-
-Crea una copia del proyecto de la Clase 03 con el nombre `clase04-react`, **sin** las carpetas `node_modules` ni `.git`, y repite el arranque:
+Crea una copia de tu proyecto de la Clase 03 con el nombre `clase04-react` (**no copies `node_modules` ni `.git`**) y verifica su funcionamiento inicial:
 
 ```bash
 cd clase04-react
@@ -236,26 +323,42 @@ npm run dev
 git init
 ```
 
----
+### Paso 2. Auditar la interfaz de la Clase 03
 
-### Paso 2: Definir el sistema de diseño en Figma
+Antes de editar estilos, abre el catálogo de la Clase 03 en DevTools (incluyendo 360 px) y revisa:
 
-Crea un frame llamado **Guía de estilo** con estas secciones y nómbralas exactamente como lo harás en el código:
+1. ¿Hay colores repetidos o tonos inconsistentes?
 
-| Sección | Qué definir |
-| :--- | :--- |
-| **Colores** | Fondo, superficie, borde, texto, texto suave, color primario y color sobre el primario (el del texto encima de un botón primario). Verifica el contraste de cada par texto y fondo |
-| **Tipografía** | Una familia (máximo dos), escala de tamaños (xs a 2xl) y los pesos a usar |
-| **Espaciado** | Escala de 4 u 8 px (4, 8, 12, 16, 24, 32, 48) |
-| **Radios y sombras** | Dos o tres radios y una sombra para tarjetas |
+2. ¿Existe jerarquía visual clara entre encabezado, tarjetas, metadatos y botones?
 
-Exporta una captura como `docs/guia-de-estilo.png`. Los valores de ejemplo de este README usan una paleta oscura: reemplázalos por **los de tu diseño** y verifica sus contrastes.
+3. ¿Las imágenes mantienen proporciones estables y los botones alcanzan al menos 44 px?
 
----
+4. ¿Los espaciados siguen una escala coherente?
 
-### Paso 3: Tokens de diseño (`src/styles/tokens.css`)
+5. ¿Existe desplazamiento horizontal en 360 px?
+
+6. ¿El foco de teclado es visible y lógico?
+
+### Paso 3. Crear la guía de estilo en Figma
+
+En Figma, crea un *frame* llamado **`Guía de estilo`** organizado con tus propias decisiones visuales:
+
+* **Colores:** fondo, superficie, bordes, texto principal, texto intermedio/secundario, color primario y texto sobre el color primario (verificando contrastes WCAG AA).
+
+* **Tipografía:** familia tipográfica, escala de tamaños, pesos y alturas de línea.
+
+* **Espaciado:** escala en múltiplos de 4/8 px.
+
+* **Radios y sombras:** radios de esquinas, sombras y transiciones/estados.
+
+Exporta una captura en `docs/guia-de-estilo.png` y guarda el enlace público del archivo para tu documentación.
+
+### Paso 4. Crear `src/styles/tokens.css` y `src/styles/global.css`
+
+Crea la carpeta `src/styles/` con `tokens.css` (adaptando los valores a tu guía de Figma) y `global.css`:
 
 ```css
+/* src/styles/tokens.css */
 :root {
   /* Colores */
   --color-fondo: #0f172a;
@@ -303,13 +406,8 @@ Exporta una captura como `docs/guia-de-estilo.png`. Los valores de ejemplo de es
 }
 ```
 
----
-
-### Paso 4: Estilos globales, fuente y punto de entrada
-
-**`src/styles/global.css`** (solo reset y base, nada de estilos de componentes):
-
 ```css
+/* src/styles/global.css */
 *,
 *::before,
 *::after {
@@ -336,13 +434,11 @@ input {
   font: inherit;
 }
 
-/* Foco visible para quienes navegan con teclado */
 :focus-visible {
   outline: 3px solid var(--color-primario);
   outline-offset: 3px;
 }
 
-/* Respeta a quienes prefieren menos movimiento */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -353,18 +449,9 @@ input {
 }
 ```
 
-**`index.html`**: agrega la fuente dentro del `<head>` (puedes usar otra familia de Google Fonts, y recuerda cambiar su nombre en `--fuente-base`):
+### Paso 5. Cargar tipografía e importar estilos en `src/main.jsx`
 
-```html
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link
-  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
-  rel="stylesheet"
-/>
-```
-
-**`src/main.jsx`**: importa tokens y estilos globales en lugar de `index.css`:
+Incluye la fuente elegida en `index.html` y en `src/main.jsx` importa primero `tokens.css` y luego `global.css` (retirando importaciones obsoletas de estilos globales anteriores):
 
 ```jsx
 import { StrictMode } from 'react'
@@ -380,21 +467,19 @@ createRoot(document.getElementById('root')).render(
 )
 ```
 
-Después elimina `src/index.css` y `src/App.css` (su contenido pasa a los archivos nuevos). El orden de importación importa: los tokens van primero.
+### Paso 6. Migrar `Card` a `Card.module.css`
 
----
-
-### Paso 5: Migrar `Card` a CSS Modules
-
-Renombra `Card.css` a `Card.module.css` y reescríbelo **mobile-first** y solo con variables:
+Renombra `Card.css` a `Card.module.css`, consume tokens mediante `var(--...)` y define estados de interacción:
 
 ```css
+/* src/components/Card.module.css */
 .card {
   display: flex;
   flex-direction: column;
   background-color: var(--color-superficie);
   border: 1px solid var(--color-borde);
   border-radius: var(--radio-md);
+  box-shadow: var(--sombra-card);
   overflow: hidden;
   transition: transform var(--transicion), border-color var(--transicion);
 }
@@ -466,7 +551,6 @@ Renombra `Card.css` a `Card.module.css` y reescríbelo **mobile-first** y solo c
   transform: scale(0.98);
 }
 
-/* Se repite :hover para que el estado activo no sea pisado por .fav:hover */
 .favActivo,
 .favActivo:hover {
   background-color: var(--color-primario);
@@ -475,9 +559,8 @@ Renombra `Card.css` a `Card.module.css` y reescríbelo **mobile-first** y solo c
 }
 ```
 
-Actualiza `Card.jsx` para usar el módulo (la lógica no cambia):
-
 ```jsx
+/* src/components/Card.jsx */
 import styles from './Card.module.css'
 
 function Card({
@@ -491,7 +574,11 @@ function Card({
 }) {
   return (
     <article className={styles.card}>
-      <img className={styles.image} src={imagen} alt={`Imagen de ${titulo}`} />
+      <img
+        className={styles.image}
+        src={imagen}
+        alt={`Imagen de ${titulo}`}
+      />
       <div className={styles.body}>
         <span className={styles.tag}>{categoria}</span>
         <h3 className={styles.title}>{titulo}</h3>
@@ -514,35 +601,12 @@ function Card({
 export default Card
 ```
 
----
+### Paso 7. Migrar `Header`, `SearchBar`, `Footer` y `App` (*mobile-first*)
 
-### Paso 6: Migrar `Header`, `SearchBar`, `Footer` y `App`
-
-Aplica el mismo patrón: renombra cada `.css` a `.module.css`, importa `styles` y usa `styles.nombre`.
-
-**`Header.jsx`** (el contador se anuncia a lectores de pantalla con `aria-live`):
-
-```jsx
-import styles from './Header.module.css'
-
-function Header({ titulo, subtitulo, totalFavoritos }) {
-  return (
-    <header className={styles.header}>
-      <h1 className={styles.title}>{titulo}</h1>
-      <p className={styles.subtitle}>{subtitulo}</p>
-      <p className={styles.counter} aria-live="polite">
-        Favoritos: {totalFavoritos}
-      </p>
-    </header>
-  )
-}
-
-export default Header
-```
-
-**`Header.module.css`**
+Migra el resto de componentes a su respectivo `*.module.css` manteniendo intacta la lógica de estado y eventos de la Clase 03:
 
 ```css
+/* src/components/Header.module.css */
 .header {
   padding: var(--espacio-8) var(--espacio-4) var(--espacio-4);
   text-align: center;
@@ -569,30 +633,8 @@ export default Header
 }
 ```
 
-**`SearchBar.jsx`** cambia solo el `import` y la clase:
-
-```jsx
-import styles from './SearchBar.module.css'
-
-function SearchBar({ valor, onCambio, placeholder }) {
-  return (
-    <input
-      className={styles.search}
-      type="search"
-      value={valor}
-      onChange={(evento) => onCambio(evento.target.value)}
-      placeholder={placeholder}
-      aria-label={placeholder}
-    />
-  )
-}
-
-export default SearchBar
-```
-
-**`SearchBar.module.css`** (con `font-size` de 16 px para evitar el zoom automático en iOS):
-
 ```css
+/* src/components/SearchBar.module.css */
 .search {
   display: block;
   width: 100%;
@@ -612,19 +654,8 @@ export default SearchBar
 }
 ```
 
-**`Footer.jsx`** y **`Footer.module.css`**
-
-```jsx
-import styles from './Footer.module.css'
-
-function Footer({ children }) {
-  return <footer className={styles.footer}>{children}</footer>
-}
-
-export default Footer
-```
-
 ```css
+/* src/components/Footer.module.css */
 .footer {
   margin-top: var(--espacio-8);
   padding: var(--espacio-6) var(--espacio-4);
@@ -635,9 +666,8 @@ export default Footer
 }
 ```
 
-**`App.module.css`** (cuadrícula mobile-first con tres puntos de quiebre):
-
 ```css
+/* src/App.module.css */
 .container {
   max-width: var(--ancho-max);
   margin: 0 auto;
@@ -681,142 +711,99 @@ export default Footer
 }
 ```
 
-**`App.jsx`**: la lógica de estado no cambia. Solo se reemplaza el import de CSS y las clases del JSX:
+### Paso 8. Verificación de UX/UI, accesibilidad y documentación en `README.md`
 
-```jsx
-import styles from './App.module.css'   // reemplaza a import './App.css'
+Antes de publicar, comprueba en DevTools los anchos **360 px**, **768 px** y **1280 px** (sin *scroll* horizontal), recorre la interfaz solo con `Tab`, `Enter` y `Espacio`, revisa contrastes WCAG AA y ejecuta **Lighthouse** en modo móvil apuntando a una puntuación de accesibilidad **$\ge 90$**.
 
-// ... estado y funciones sin cambios ...
+Documenta en `README.md` la sección **Sistema de diseño** (con `docs/guia-de-estilo.png` y/o enlace a Figma, tabla de tokens, tipografía, espaciado, radios y sombras, resultados de accesibilidad/Lighthouse y **tres decisiones de UX/UI** justificadas con principios de clase), además de responder las preguntas de reflexión final.
 
-<main className={styles.container}>
-  <SearchBar ... />
+### Paso 9. Git y despliegue en Vercel
 
-  {itemsFiltrados.length === 0 ? (
-    <p className={styles.empty}>No se encontraron resultados para: {busqueda}</p>
-  ) : (
-    <section className={styles.grid}>
-      {/* tarjetas */}
-    </section>
-  )}
-</main>
-```
-
----
-
-### Paso 7: Revisión de UX/UI y accesibilidad
-
-Antes de entregar, revisa tu proyecto con este recorrido:
-
-1. **Auditoría de valores sueltos:** busca `#` y `px` en los archivos `*.module.css`. Deben aparecer solo valores estructurales (por ejemplo bordes de `1px` o `3px` de foco); ningún color ni espaciado fuera de `tokens.css`.
-2. **Contraste:** verifica cada combinación de texto y fondo (texto, texto suave, texto sobre primario) con el panel de contraste de DevTools o WebAIM.
-3. **Teclado:** navega solo con `Tab`. ¿Se ve siempre dónde está el foco? ¿Se puede activar un favorito con `Enter` o `Espacio`?
-4. **Móvil:** en DevTools, modo dispositivo a 360, 768 y 1280 px. ¿Hay scroll horizontal? ¿El pulgar alcanza los botones?
-5. **Lighthouse:** ejecútalo en modo móvil y apunta a una puntuación de accesibilidad de 90 o más. Corrige lo que señale (contraste, `alt`, etiquetas).
-6. **Jerarquía:** entrecierra los ojos o desenfoca la pantalla. ¿Sigue siendo evidente qué es lo más importante en cada tarjeta?
-
----
-
-### Paso 8: Documentar el sistema de diseño en el `README.md` del proyecto
-
-Agrega una sección con esta estructura:
-
-```markdown
-## Sistema de diseño
-
-![Guía de estilo](docs/guia-de-estilo.png)
-
-### Colores
-| Token | Valor | Uso | Contraste |
-| :--- | :--- | :--- | :--- |
-| --color-fondo | #0f172a | Fondo de la página | No aplica |
-| --color-texto | #f8fafc | Texto principal sobre el fondo | (valor medido):1 |
-
-### Tipografía
-Familia, escala de tamaños y pesos usados.
-
-### Espaciado, radios y sombras
-Escala utilizada y dónde se aplica cada valor.
-
-### Decisiones de UX/UI
-1. **Decisión:** ... **Por qué:** ...
-2. **Decisión:** ... **Por qué:** ...
-3. **Decisión:** ... **Por qué:** ...
-```
-
-Cada decisión debe justificarse con un principio de la clase (por ejemplo: "el botón de favorito mide 44 px de alto por la Ley de Fitts, para que se pueda pulsar con el pulgar").
-
----
-
-### Paso 9: Git y Vercel
-
-Haz un commit por cada etapa:
+Registra commits descriptivos por etapa desde la terminal y sube a un repositorio público sin `node_modules`:
 
 ```bash
-# 1. Base copiada de la Clase 03
 git add .
 git commit -m "chore: copiar base del catalogo de la clase 03"
 
-# 2. Tokens y estilos globales
 git add .
 git commit -m "feat: definir tokens de diseno y estilos globales"
 
-# 3. Migración a CSS Modules
 git add .
 git commit -m "refactor: migrar componentes a CSS Modules con variables"
 
-# 4. Responsivo y estados de interacción
 git add .
 git commit -m "feat: hacer el catalogo responsivo y mejorar estados de interaccion"
 
-# 5. Documentación y subida
 git add .
-git commit -m "docs: documentar el sistema de diseno y las decisiones de UX/UI"
-git status    # node_modules NO debe aparecer
+git commit -m "docs: documentar sistema de diseno, ux/ui y accesibilidad"
+
+git status
 git branch -M main
 git remote add origin https://github.com/TU_USUARIO/NOMBRE_DE_TU_REPO.git
 git push -u origin main
 ```
 
-Luego importa el repositorio en [vercel.com](https://vercel.com/) (*Add New... > Project*), verifica que el *Framework Preset* diga **Vite** y despliega.
+Importa el repositorio en [Vercel](https://vercel.com/) (*Add New → Project*), verifica el *preset* de Vite y comprueba que la URL pública refleje el último commit.
 
----
+## 8. Errores frecuentes y solución rápida
 
-## Otras alternativas técnicas y retos opcionales
+| Problema / Error | Causa probable | Solución |
+| :--- | :--- | :--- |
+| `styles.card` es `undefined` | Archivo no nombrado `*.module.css` o ruta incorrecta | Renombrar a `*.module.css` e importar como `import styles from ...` |
+| Clases con guiones o BEM fallan | Acceso por punto con guiones en JS | Usar *camelCase* (`.cardImage`) y acceder con `styles.cardImage` |
+| `var(--token)` no aplica | Nombre mal escrito, falta importar `tokens.css` en `main.jsx` o fuera de `:root` | Verificar ortografía, orden de importación y declaración en `:root` |
+| `@media (min-width: var(--bp))` falla | Variables CSS no son válidas en condiciones de *media query* | Escribir el valor de ancho directamente (ej. `600px`) |
+| Desplazamiento horizontal en móvil | Ancho fijo en `px`, imagen sin `max-width: 100%` o `100vw` con *scrollbar* | Inspeccionar en DevTools qué elemento desborda y ajustar con *mobile-first* |
+| Estado activo pierde estilo en *hover* | `.fav:hover` supera o iguala especificidad sin estado activo | Declarar `.favActivo, .favActivo:hover` |
+| Zoom automático al enfocar en móvil | Tamaño de fuente menor a `16px` (`1rem`) en `<input>` | Usar al menos `1rem` (`16px`) en el campo de búsqueda |
+| Puntuación de Lighthouse menor a 90 | Bajo contraste, falta de `alt`, etiquetas ausentes o foco oculto | Corregir contrastes (AA), textos alternativos, `aria-label` y `:focus-visible` |
 
-1. **Tema claro y oscuro:** define un segundo conjunto de tokens bajo `[data-theme="claro"]` y un botón que alterne el tema con `useState` aplicando `data-theme` en el contenedor raíz de `App`. Cuida que el fondo del `body` también cambie.
-2. **Respetar la preferencia del sistema:** `@media (prefers-color-scheme: light)` redefine los tokens sin intervención del usuario.
-3. **Tokens en dos capas:** valores primitivos (`--azul-400`) y tokens semánticos que los referencian (`--color-primario: var(--azul-400)`). Es la estructura de los sistemas de diseño profesionales.
-4. **Container queries:** `@container` permite que un componente se adapte al ancho de su contenedor y no al de la ventana.
-5. **Sass, Tailwind CSS o styled-components:** alternativas al enfoque de esta clase, con otras ventajas y costos. Conviene entender primero CSS Modules y variables, porque los conceptos se transfieren.
-6. **Fuente instalada con npm:** paquetes como `@fontsource` evitan depender de un servicio externo.
+## 9. Retos opcionales
 
----
+1. **Tema claro y oscuro:** redefinir tokens bajo `[data-theme="claro"]` y alternar con estado en React.
 
-## Checklist de verificación y solución rápida de errores
+2. **Preferencia del sistema:** aplicar `@media (prefers-color-scheme: light)` para adaptar el tema automáticamente.
 
-### Checklist antes de entregar
+3. **Tokens en dos capas:** separar primitivos (`--color-azul-400`) de tokens semánticos (`--color-primario: var(--color-azul-400)`).
 
-- [ ] Guía de estilo de Figma incluida (captura en `docs/` o enlace) y sección "Sistema de diseño" en el README.
-- [ ] `src/styles/tokens.css` con colores, tipografía, espaciado, radios y sombras.
-- [ ] Todos los componentes usan `*.module.css`; no quedan `Card.css`, `App.css` ni `index.css`.
-- [ ] No hay colores hexadecimales ni espaciados sueltos fuera de `tokens.css`.
-- [ ] Mobile-first: se ve bien a 360, 768 y 1280 px, sin scroll horizontal.
-- [ ] Estados `hover`, `focus-visible` y `active` en botones y campos.
-- [ ] Contraste AA en todos los textos y botones de 44 px de alto como mínimo.
-- [ ] Lighthouse de accesibilidad de 90 o más.
-- [ ] Tres decisiones de UX/UI justificadas en el README.
-- [ ] Repositorio público con mínimo 4 commits desde terminal y sin `node_modules`.
-- [ ] URL de Vercel activa reflejando el último commit.
+4. **Container queries:** usar `@container` para adaptar componentes según el ancho de su contenedor.
 
-### Errores frecuentes
+5. **Otras herramientas:** comparar CSS Modules + variables nativas frente a Tailwind CSS, Sass o CSS-in-JS.
 
-* **`styles.card` es `undefined` y no se aplican estilos:** el archivo no se llama `*.module.css` (por ejemplo, quedó `Card.css`), la ruta del import es incorrecta o el nombre de la clase tiene un error de tipeo. Revisa en DevTools qué clases recibió el elemento.
-* **`styles['card__image']` o clases con guion no funcionan:** en CSS Modules usa camelCase (`.cardImage`) y accede con `styles.cardImage`.
-* **Un `var(--color-primario)` no hace nada:** el nombre de la variable está mal escrito (una variable inexistente invalida la propiedad sin avisar), `tokens.css` no se importó en `main.jsx` o la variable se declaró fuera de `:root`. Inspecciona el elemento y revisa la pestaña *Computed*.
-* **`@media (min-width: var(--bp))` no funciona:** las variables no se pueden usar en las condiciones de una media query. Escribe el valor directamente (`600px`).
-* **Scroll horizontal en móvil:** hay un elemento con ancho fijo en `px`, una imagen sin `max-width: 100%` o un `100vw` que incluye la barra de desplazamiento. Usa DevTools para encontrar el elemento que desborda.
-* **El estado activo del favorito se pierde al pasar el puntero:** `.fav:hover` tiene mayor especificidad que `.favActivo`. Declara también `.favActivo:hover`, como en el ejemplo.
-* **La página se amplía sola al tocar el buscador en iPhone:** el `font-size` del campo es menor a 16 px.
-* **Los estilos del módulo "se mezclan" con otros:** estás importando el archivo como CSS normal (`import './Card.module.css'`, sin `styles`). Importa siempre `import styles from ...`.
-* **La fuente no carga:** el enlace está fuera del `<head>`, el nombre en `--fuente-base` no coincide con el de la familia o faltan los pesos en la URL. Siempre deja una fuente de respaldo (`system-ui, sans-serif`).
-* **Texto ilegible sobre el color primario:** falta el token `--color-sobre-primario` o su contraste es insuficiente. Verifica el par con una herramienta de contraste.
+6. **Fuentes locales:** instalar una tipografía vía `npm` (por ejemplo con `@fontsource`) para reducir dependencias externas.
+
+## 10. Checklist de verificación y reflexión final
+
+### Checklist de entrega
+
+* [ ] Conserva las funcionalidades del catálogo interactivo de la Clase 03.
+
+* [ ] *Frame* `Guía de estilo` creado en Figma, exportado en `docs/guia-de-estilo.png` y/o enlazado en `README.md`.
+
+* [ ] `src/styles/tokens.css` y `src/styles/global.css` creados e importados en `src/main.jsx`.
+
+* [ ] Todos los componentes migran a `*.module.css` usando `styles` y consumen variables CSS sin valores sueltos de color o espaciado.
+
+* [ ] Diseño *mobile-first* verificado a 360 px, 768 px y 1280 px sin *scroll* horizontal.
+
+* [ ] Estados `hover`, `focus-visible` y `active` implementados, con objetivos táctiles $\ge 44$ px y contraste WCAG AA.
+
+* [ ] Accesibilidad en Lighthouse $\ge 90$.
+
+* [ ] `README.md` actualizado con sistema de diseño, tres decisiones de UX/UI justificadas y reflexión final.
+
+* [ ] Repositorio público con mínimo 4 commits descriptivos desde terminal, sin `node_modules`, y desplegado en Vercel al día.
+
+### Preguntas de reflexión final (para responder en el `README.md`)
+
+1. ¿Qué diferencia existe entre definir un color directamente en un componente y utilizar un *token*?
+
+2. ¿Qué ventajas tiene CSS Modules frente a un archivo CSS global?
+
+3. ¿Qué problema de experiencia de usuario identificaste al revisar tu catálogo en móvil?
+
+4. ¿Qué decisión de diseño tuvo mayor impacto en la claridad de la interfaz?
+
+5. ¿Cómo facilita un sistema de diseño el trabajo entre diseñadores y desarrolladores?
+
+> **Cierre:** un sistema de diseño permite transformar decisiones visuales individuales en reglas compartidas. En React, esas reglas se convierten en piezas reutilizables y accesibles que preparan la interfaz para incorporar listas de datos, filtros avanzados y formularios en la **Clase 05**.
