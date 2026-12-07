@@ -1,147 +1,412 @@
-# Clase 03: Estado y Eventos con `useState`
+# Clase 03 — Estado y eventos: interfaces interactivas con `useState`
 
-## Objetivo
+## 1. TAREA SEMANAL: Transformar el catálogo en una experiencia interactiva
 
-Aprender a gestionar el **estado** de una aplicación con `useState` y a manejar **eventos** (`onClick`, `onChange`) para que la interfaz reaccione al usuario. Sobre el catálogo construido en la Clase 02 se añaden tres elementos interactivos: un botón de favorito, un contador y un buscador por texto.
+> **Entrega individual · Trabajo autónomo fuera de clase**
+>
+> **Objetivo:** convertir el catálogo desarrollado en la clase 2 en una interfaz interactiva utilizando `useState`, eventos y comunicación entre componentes mediante `props`.
+>
+> **Tiempo estimado:** 2 a 3 horas de trabajo autónomo.
 
-Esta clase marca la diferencia con el JavaScript que manipula el DOM a mano: en lugar de buscar nodos y cambiarlos uno por uno, en React se **cambia el estado** y la interfaz se actualiza como consecuencia.
+### ¿Qué vas a desarrollar?
 
----
+Partiendo del catálogo de la clase 2 y conservando la misma temática, construirás una experiencia en la que el usuario pueda:
 
-## Tarea: Catálogo Interactivo con Favoritos y Búsqueda
+- Marcar elementos como favoritos.
+- Quitar elementos de favoritos.
+- Consultar el total de favoritos seleccionados.
+- Buscar elementos por su título.
+- Ver los resultados de búsqueda en tiempo real.
+- Recibir retroalimentación visual cuando interactúa con la interfaz.
 
-Para esta entrega semanal, partirás del **catálogo de la Clase 02 (misma temática)** y lo convertirás en una interfaz interactiva: el usuario podrá marcar elementos como favoritos, ver cuántos lleva y filtrar el catálogo escribiendo en el buscador.
+La finalidad no es solamente agregar botones y campos de texto. Debes lograr que la interfaz responda de manera clara y consistente a las acciones del usuario.
 
-### Requisitos obligatorios del entregable
+### Antes de programar: piensa en la experiencia
 
-1. **Estado con `useState`:** Declarar como mínimo dos estados en `App.jsx`: uno para el texto de búsqueda y otro para los favoritos. No se permite manipular el DOM con `document.querySelector`, `getElementById` ni similares.
-2. **Favoritos y contador:** Cada `Card` debe tener un botón que agregue o quite el elemento de favoritos, con un cambio visual claro (texto y estilo) que indique si está marcado. En el `Header` debe verse un **contador con el total de favoritos**, siempre sincronizado.
-3. **Buscador por texto:** `SearchBar` debe ser un campo **controlado** (`value` + `onChange`) que filtre las tarjetas en tiempo real, sin distinguir mayúsculas de minúsculas, y que muestre un mensaje cuando no haya resultados.
-4. **Organización del estado y props:** El estado vive en `App.jsx`. `Card` y `SearchBar` reciben los valores y las funciones por props (por ejemplo `esFavorito`, `onToggleFavorito`, `valor`, `onCambio`). La lista filtrada se calcula durante el render y no se guarda en otro estado.
-5. **Git y despliegue:** Repositorio público con **mínimo 3 commits descriptivos** hechos desde terminal, sin `node_modules`, y despliegue en Vercel con la URL pública funcional reflejando el último commit.
+Responde estas preguntas y registra tus decisiones:
 
----
+1. ¿Cómo sabrá el usuario que un elemento fue agregado a favoritos?
+2. ¿Cómo podrá identificar cuáles elementos ya están marcados?
+3. ¿Dónde debería aparecer el contador de favoritos?
+4. ¿Qué debería suceder cuando el usuario escribe en el buscador?
+5. ¿Qué debería mostrar la interfaz cuando no encuentra resultados?
+6. ¿Cómo evitarás que el contador y las tarjetas muestren información diferente?
 
-## Rúbrica de Evaluación (nota máxima: 5.0)
+### Requisitos obligatorios
+
+#### A. Estado con `useState`
+- Declarar como mínimo dos estados en `App.jsx`.
+- Crear un estado para almacenar el texto de búsqueda.
+- Crear un estado para almacenar los identificadores de los favoritos.
+- Utilizar las funciones actualizadoras para modificar el estado.
+- No utilizar `document.querySelector`, `getElementById` ni manipulación manual del DOM.
+
+#### B. Favoritos y contador
+- Incorporar un botón de favorito en cada `Card`.
+- Permitir agregar y quitar elementos de favoritos.
+- Cambiar el texto y el estilo del botón según su estado.
+- Mostrar el total de favoritos en el `Header`.
+- Mantener sincronizado el contador con los elementos marcados.
+- Utilizar el identificador de cada elemento para reconocerlo.
+
+#### C. Buscador controlado
+- Convertir `SearchBar` en un campo controlado.
+- Utilizar `value` y `onChange`.
+- Filtrar los elementos en tiempo real por título.
+- Ignorar diferencias entre mayúsculas y minúsculas.
+- Mostrar un mensaje cuando no existan resultados.
+- Permitir borrar el texto de búsqueda para recuperar el catálogo completo.
+
+#### D. Organización del estado y comunicación entre componentes
+- Mantener el estado compartido en `App.jsx`.
+- Enviar los valores y las funciones mediante `props`.
+- `Card` debe recibir `esFavorito` y `onToggleFavorito`.
+- `SearchBar` debe recibir `valor` y `onCambio`.
+- `Header` debe recibir `totalFavoritos`.
+- Calcular la lista filtrada durante el renderizado.
+- No guardar la lista filtrada en otro `useState`.
+
+#### E. Diseño y experiencia de usuario
+- Mantener la identidad visual del catálogo de la clase anterior.
+- Diferenciar claramente los estados activo e inactivo del favorito.
+- Utilizar mensajes comprensibles.
+- Garantizar que los botones tengan etiquetas claras.
+- Mantener la legibilidad y adaptación responsive.
+- Proporcionar retroalimentación visual ante cada interacción.
+
+#### F. Git y publicación
+- Utilizar un repositorio público en GitHub.
+- Registrar mínimo tres commits descriptivos desde la terminal.
+- No subir `node_modules`.
+- Mantener organizado el proyecto.
+- Publicar la aplicación en Vercel.
+- Comprobar que la URL pública corresponda al último commit.
+
+> **Alcance de esta actividad:** los favoritos se mantienen mientras la aplicación está abierta. No se requiere conservarlos después de recargar la página. La persistencia con `localStorage` se abordará posteriormente.
+
+### Entregables
+
+1. Enlace al repositorio público de GitHub.
+2. Enlace a la aplicación publicada en Vercel.
+3. Captura del catálogo con elementos marcados como favoritos.
+4. Captura del buscador mostrando resultados.
+5. Captura del mensaje cuando no existen resultados.
+6. Breve explicación de cómo utilizaste `useState` y cómo se comunican los componentes mediante `props`.
+
+### Rúbrica de evaluación
+
+**Nota máxima: 5.0**
 
 | Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | No entrega (0.0) | Puntaje |
 | :--- | :--- | :--- | :--- | :--- | :---: |
-| **1. Uso de `useState`** | Mínimo 2 estados declarados con `useState`, setters usados correctamente, sin mutar arreglos (usa `filter` o *spread*) y sin manipulación manual del DOM. | Funciona, pero muta el estado directamente (`push`) o mezcla alguna manipulación manual del DOM. | Usa variables normales o `querySelector` y la interfaz no reacciona de forma confiable. | No presenta código modificado. | **/ 1.0** |
-| **2. Eventos y favoritos** | El botón alterna agregar y quitar favorito con cambio visual claro. El contador del `Header` se actualiza y siempre coincide con las tarjetas marcadas. | El favorito funciona, pero no hay contador, el cambio visual es poco distinguible o el contador se desincroniza. | El botón existe pero no cambia nada, o marca todas las tarjetas a la vez. | No incluye botón de favorito. | **/ 1.0** |
-| **3. Buscador controlado** | Campo controlado (`value` + `onChange`) que filtra en tiempo real sin distinguir mayúsculas y muestra un mensaje cuando no hay resultados. | Filtra, pero distingue mayúsculas o no muestra mensaje de resultados vacíos. | El campo no filtra o no permite escribir (`value` sin `onChange`). | No incluye buscador funcional. | **/ 1.0** |
-| **4. Organización del estado y props** | El estado vive en `App.jsx`. `Card` recibe `esFavorito` y `onToggleFavorito` por props, sin estado duplicado. La lista filtrada se calcula en el render. | Funciona, pero duplica estado (guarda la lista filtrada en otro `useState`) o la tarjeta maneja su favorito de forma local e impide el contador global. | La lógica está desordenada o repetida y los componentes no se comunican por props. | No presenta organización de estado. | **/ 1.0** |
-| **5. Git y Vercel** | Repositorio público limpio (sin `node_modules`), mínimo 3 commits semánticos y URL `*.vercel.app` que refleja el último commit. | Funciona, pero con commits genéricos (`subiendo tarea`), menos de 3 commits o una versión desactualizada en Vercel. | El build falla en Vercel, el proyecto es privado o los archivos se subieron manualmente desde la web de GitHub. | No entrega enlace al repositorio ni URL de despliegue. | **/ 1.0** |
+| **1. Uso de `useState`** | Utiliza mínimo dos estados, actualiza correctamente los valores y evita mutaciones o manipulación manual del DOM. | Funciona, pero presenta algún problema en la actualización del estado. | Utiliza variables normales o manipulación manual del DOM. | No presenta implementación. | **/1.0** |
+| **2. Eventos y favoritos** | Permite agregar y quitar favoritos individualmente, muestra cambios visuales y mantiene sincronizado el contador. | Los favoritos funcionan, pero presenta inconsistencias visuales o en el contador. | El botón existe, pero no funciona correctamente. | No incluye favoritos. | **/1.0** |
+| **3. Buscador controlado** | Utiliza `value` y `onChange`, filtra en tiempo real sin distinguir mayúsculas y muestra el estado sin resultados. | Filtra, pero presenta limitaciones o no informa cuando no encuentra resultados. | El campo no filtra o no actualiza correctamente su valor. | No incluye buscador funcional. | **/1.0** |
+| **4. Organización del estado y props** | Mantiene el estado compartido en `App.jsx`, transmite valores y funciones mediante `props` y calcula la lista filtrada durante el render. | Funciona, pero duplica estados o distribuye incorrectamente la lógica. | Presenta una organización desordenada y los componentes no se comunican correctamente. | No presenta organización del estado. | **/1.0** |
+| **5. Git y Vercel** | Repositorio público, mínimo tres commits descriptivos y publicación funcional actualizada. | Publicación funcional con problemas menores en el historial o actualización. | El despliegue falla o el repositorio está incompleto. | No entrega enlaces. | **/1.0** |
+| **TOTAL** | | | | | **/5.0** |
+
+> **Importante:** no se evaluará únicamente que los botones funcionen. También se evaluará que la información esté sincronizada y que el usuario comprenda visualmente el resultado de sus acciones.
 
 ---
 
-## Dinámica de clase: "Una Interfaz que Responde"
+## 2. Objetivos de aprendizaje
 
-* **Duración sugerida:** 90 a 120 minutos
-* **Modalidad:** Demostración guiada + práctica paso a paso + reto individual en aula
+Al finalizar esta clase, el estudiante estará en capacidad de:
 
-### Cronograma de la sesión
-
-1. **Bloque 1: Calentamiento, ¿por qué el estado? (15 min)**
-   * Demostración: un contador hecho con una variable normal (`let`) no actualiza la pantalla. Comparación con el enfoque de JS puro (`querySelector`, `textContent`).
-   * Idea central: **el estado cambia, React vuelve a dibujar la interfaz**.
-2. **Bloque 2: Laboratorio guiado, `useState` y `onClick` (20 min)**
-   * Preparación del proyecto a partir de la Clase 02.
-   * Contador aislado con `useState` para entender la sintaxis, el re-render y la función actualizadora.
-3. **Bloque 3: Reto práctico, favoritos (30 min)**
-   * Estado `favoritos` en `App.jsx`, función para alternar y paso de funciones por props a `Card`.
-   * *Checkpoint en aula:* verificar que cada tarjeta responde solo a su propio botón y que no hay mutaciones del arreglo.
-4. **Bloque 4: Buscador controlado y filtrado (25 min)**
-   * Campo controlado con `onChange`, filtrado en el render y mensaje de resultados vacíos.
-5. **Bloque 5: Contador, Git, Vercel y cierre (20 min)**
-   * Contador de favoritos en el `Header`, commits por etapas, `git push` y comprobación del despliegue automático.
+1. Comprender el concepto de estado en React.
+2. Utilizar el hook `useState` para almacenar y actualizar información.
+3. Manejar eventos mediante `onClick` y `onChange`.
+4. Comprender la diferencia entre una variable de JavaScript y el estado de React.
+5. Actualizar arreglos y objetos sin modificar directamente su contenido.
+6. Compartir información entre componentes mediante `props`.
+7. Comprender el concepto de *lifting state up*.
+8. Implementar campos controlados y renderizado condicional.
+9. Relacionar las interacciones de una interfaz con la retroalimentación y experiencia de usuario.
 
 ---
 
-## Fundamentos teóricos de la semana
+## 3. Desarrollo de la sesión presencial
 
-### ¿Por qué necesitamos estado?
+- **Duración:** 3 a 4 horas.
 
-Una variable normal dentro de un componente se reinicia en cada renderizado y, aunque cambie, **React no se entera** y no actualiza la pantalla. El **estado** es la memoria de un componente: cuando cambia, React vuelve a ejecutar el componente y dibuja la interfaz con los valores nuevos.
+| Bloque | Actividad | Tiempo |
+| :---: | :--- | :---: |
+| **01** | ¿Por qué necesitamos estado? Demostración comparativa | 25 min |
+| **02** | Laboratorio: `useState` y eventos | 35 min |
+| **03** | Reto guiado: favoritos y actualización del contador | 45 min |
+| **04** | Buscador controlado y filtrado de información | 35 min |
+| **05** | Pruebas de experiencia de usuario y corrección de errores | 25 min |
+| **06** | Git, publicación y cierre | 15 min |
+| **Total** | | **180 min** |
 
-| Aspecto | JavaScript puro | React con `useState` |
-| :--- | :--- | :--- |
-| **Actualizar la vista** | Buscar el nodo y modificarlo (`textContent`, `classList`) | Cambiar el estado; React vuelve a renderizar |
-| **Fuente de verdad** | El propio DOM guarda los valores | El estado guarda los valores y la interfaz es su consecuencia |
-| **Eventos** | `addEventListener` sobre un nodo | `onClick`, `onChange` directamente en el JSX |
-| **Sincronizar varias partes** (lista y contador) | Actualizar cada nodo a mano | Todas las partes leen el mismo estado |
+> La hora adicional, cuando esté disponible, se utilizará para realizar pruebas entre estudiantes, mejorar los mensajes de retroalimentación y resolver problemas de implementación.
 
-### `useState` paso a paso
+### Resultado esperado de la sesión
+
+Al terminar, cada estudiante tendrá un catálogo en el que podrá buscar elementos, marcar favoritos y consultar el total de selecciones sin recargar la página.
+
+---
+
+## 4. Introducción: de interfaces estáticas a interfaces interactivas
+
+En las clases anteriores construimos una interfaz y aprendimos a organizarla mediante componentes reutilizables. Sin embargo, hasta ahora la aplicación presentaba información principalmente estática.
+
+Una aplicación interactiva debe responder a las acciones del usuario. Por ejemplo:
+
+- Cuando una persona pulsa un botón, la interfaz debe responder.
+- Cuando escribe en un campo, los resultados deben actualizarse.
+- Cuando marca un favorito, debe existir una señal visual.
+- Cuando cambia una selección, la información relacionada debe mantenerse sincronizada.
+
+### ¿Qué es el estado?
+
+El **estado** es información que una aplicación necesita conservar durante su funcionamiento y que puede cambiar como consecuencia de una interacción o de un proceso.
+
+En React, cuando cambia el estado, React vuelve a ejecutar el componente correspondiente y actualiza la interfaz cuando es necesario. Podemos entenderlo mediante esta relación:
+
+```text
+Acción del usuario → Evento → Actualización del estado → Nueva representación de la interfaz
+```
+
+### JavaScript tradicional frente a React
+
+| JavaScript tradicional | React |
+| :--- | :--- |
+| Se selecciona un elemento del DOM. | Se actualiza el estado. |
+| Se modifica el contenido manualmente. | React actualiza la interfaz. |
+| Se utilizan `addEventListener`. | Se utilizan eventos en JSX. |
+| Se actualizan diferentes elementos manualmente. | Los componentes reciben información desde un estado compartido. |
+
+En React buscamos que la interfaz sea una consecuencia del estado, en lugar de modificar manualmente cada elemento de la página.
+
+---
+
+## 5. Fundamentos: `useState` y eventos
+
+### ¿Qué es `useState`?
+
+`useState` es un *hook* de React que permite declarar una variable de estado dentro de un componente funcional. Primero debemos importarlo:
+
+```jsx
+import { useState } from 'react'
+```
+
+Su estructura es:
+
+```jsx
+const [valor, setValor] = useState(valorInicial)
+```
+
+Donde:
+
+- `valor`: contiene el estado actual.
+- `setValor`: función que permite solicitar una actualización.
+- `valorInicial`: valor con el que comienza el estado.
+
+### Ejemplo 1. Contador básico
 
 ```jsx
 import { useState } from 'react'
 
 function Contador() {
-  const [cuenta, setCuenta] = useState(0)   // [valor actual, función para cambiarlo]
+  const [cuenta, setCuenta] = useState(0)
 
   return (
-    <button onClick={() => setCuenta(cuenta + 1)}>
+    <button
+      onClick={() => setCuenta(cuenta + 1)}
+    >
+      Clics: {cuenta}
+    </button>
+  )
+}
+
+export default Contador
+```
+
+Cada vez que se pulsa el botón:
+
+1. Se ejecuta el evento `onClick`.
+2. Se llama a `setCuenta`.
+3. React actualiza el estado.
+4. React vuelve a ejecutar el componente.
+5. La interfaz presenta el nuevo valor.
+
+### Ejemplo 2. Comparación con una variable normal
+
+```jsx
+function Contador() {
+  let cuenta = 0
+
+  return (
+    <button onClick={() => cuenta++}>
       Clics: {cuenta}
     </button>
   )
 }
 ```
 
-* `useState(0)` crea el estado con un valor inicial y devuelve un par: **el valor** y **la función que lo modifica**.
-* Para cambiar el estado siempre se usa la función (`setCuenta`), nunca se asigna directamente.
-* Cada vez que se llama al setter, React vuelve a ejecutar el componente con el valor nuevo.
-* Los hooks (`useState` y los que vendrán) se llaman **siempre en el nivel superior del componente**, nunca dentro de `if`, bucles o funciones anidadas.
-* Si el nuevo valor depende del anterior, conviene la forma con función: `setCuenta((anterior) => anterior + 1)`.
+Este ejemplo no funciona como esperamos. La variable puede cambiar, pero React no recibe una solicitud de actualización de estado y no vuelve a representar el componente por ese cambio.
 
-### Eventos en React
+La diferencia fundamental no es que JavaScript no pueda modificar variables. La diferencia es que React necesita conocer qué información debe provocar una actualización de la interfaz.
 
-* Se escriben en camelCase y reciben una **función**: `onClick`, `onChange`, `onSubmit`.
-* Se pasa la función, no su resultado: `onClick={alternar}` o `onClick={() => alternar(id)}`, **no** `onClick={alternar(id)}`, que se ejecutaría durante el render.
-* En `onChange` de un campo de texto, el valor escrito está en `evento.target.value`.
+### Actualización basada en el estado anterior
 
-### Inmutabilidad: no se modifica el estado, se reemplaza
-
-Con arreglos y objetos nunca se usan métodos que los modifiquen en el lugar (`push`, `splice`, asignar a una propiedad). Se crea una copia nueva:
+Cuando el nuevo valor depende del valor anterior, es recomendable utilizar una función:
 
 ```jsx
-// Agregar un elemento
-setFavoritos([...favoritos, id])
-
-// Quitar un elemento
-setFavoritos(favoritos.filter((favId) => favId !== id))
+setCuenta((anterior) => anterior + 1)
 ```
 
-React detecta el cambio porque recibe un arreglo **nuevo**; si modificas el original, la pantalla no se actualiza.
+Esta forma permite trabajar con el valor anterior más reciente.
 
-### Campos controlados
+### Reglas importantes de `useState`
 
-Un campo es **controlado** cuando su valor lo gobierna el estado: `value` muestra el estado y `onChange` lo actualiza. Así, el estado y lo que ve el usuario nunca se desincronizan.
-
-```jsx
-<input value={busqueda} onChange={(e) => setBusqueda(e.target.value)} />
-```
-
-### Estado derivado: no guardes lo que puedes calcular
-
-Si un dato se puede calcular a partir de otro estado, **no lo guardes en un estado aparte**. Por ejemplo, la lista filtrada se calcula en cada render a partir de `items` y `busqueda`, y el total de favoritos es simplemente `favoritos.length`. Duplicar información en dos estados es la causa más común de datos desincronizados.
-
-### Levantar el estado (*lifting state up*)
-
-El buscador y el `Header` necesitan datos que dependen de las tarjetas. Cuando varios componentes comparten información, el estado se coloca en su **ancestro común** (aquí, `App`) y se reparte hacia abajo:
-
-* **Los datos bajan por props** (`esFavorito`, `valor`, `totalFavoritos`).
-* **Los eventos suben mediante funciones recibidas por props** (`onToggleFavorito`, `onCambio`).
-
-### Renderizado condicional
-
-Con un ternario (`condicion ? A : B`) o con `&&` se decide qué mostrar según el estado. Lo usamos para el mensaje de "sin resultados" y para el texto del botón de favorito.
+- Los *hooks* deben utilizarse en el nivel superior del componente.
+- No deben declararse dentro de condiciones, bucles o funciones anidadas.
+- No debemos modificar directamente el valor del estado.
+- Para solicitar una actualización debemos utilizar su función correspondiente.
 
 ---
 
-## Guía paso a paso
+## 6. Eventos en React
 
-### Paso 1: Preparar el proyecto a partir de la Clase 02
+Los eventos permiten que una interfaz responda a las acciones del usuario. Los más importantes para esta clase son:
 
-Crea una copia del proyecto de la Clase 02 con el nombre `clase03-react`, **sin** las carpetas `node_modules` ni `.git`, y repite el arranque:
+| Evento | Función |
+| :--- | :--- |
+| `onClick` | Detecta un clic. |
+| `onChange` | Detecta un cambio en un campo de entrada. |
+| `onSubmit` | Detecta el envío de un formulario. |
+| `onMouseEnter` | Detecta cuando el puntero entra en un elemento. |
+| `onMouseLeave` | Detecta cuando el puntero sale de un elemento. |
+
+### Ejemplo: botón interactivo
+
+```jsx
+function Boton() {
+  function mostrarMensaje() {
+    alert('Has pulsado el botón')
+  }
+
+  return (
+    <button onClick={mostrarMensaje}>
+      Presionar
+    </button>
+  )
+}
+```
+
+### Pasar una función correctamente
+
+Cuando necesitamos enviar información a una función, podemos utilizar una función flecha:
+
+```jsx
+<button onClick={() => mostrarMensaje(10)}>
+  Presionar
+</button>
+```
+
+No debemos escribir:
+
+```jsx
+<button onClick={mostrarMensaje(10)}>
+  Presionar
+</button>
+```
+
+La segunda forma ejecuta la función durante el renderizado, en lugar de esperar a que el usuario pulse el botón.
+
+### El evento `onChange`
+
+En un campo de texto podemos obtener el valor que escribe el usuario mediante `evento.target.value`:
+
+```jsx
+function CampoTexto() {
+  const [texto, setTexto] = useState('')
+
+  return (
+    <input
+      value={texto}
+      onChange={(evento) => setTexto(evento.target.value)}
+    />
+  )
+}
+```
+
+---
+
+## 7. Inmutabilidad: cómo actualizar arreglos y objetos
+
+En React no debemos modificar directamente los arreglos u objetos que representan el estado. Debemos construir una nueva versión de la información y entregarla al *setter*.
+
+### Agregar un elemento a un arreglo
+
+```jsx
+setFavoritos([...favoritos, nuevoId])
+```
+
+El operador *spread* (`...`) permite copiar los elementos existentes y agregar uno nuevo.
+
+### Quitar un elemento
+
+```jsx
+setFavoritos(
+  favoritos.filter((id) => id !== idEliminar)
+)
+```
+
+`filter()` genera un nuevo arreglo con los elementos que cumplen una condición.
+
+### Ejemplo de actualización incorrecta
+
+```jsx
+favoritos.push(nuevoId)
+setFavoritos(favoritos)
+```
+
+Este patrón modifica el arreglo original y debe evitarse.
+
+### ¿Por qué es importante?
+
+La inmutabilidad facilita que React detecte los cambios y permite mantener una lógica de actualización más predecible.
+
+---
+
+## 8. Estado compartido: *lifting state up*
+
+En nuestro catálogo tenemos diferentes componentes:
+
+- `Header` necesita conocer el total de favoritos.
+- `Card` necesita saber si un elemento está marcado.
+- `SearchBar` necesita conocer el texto que se está escribiendo.
+- `App` necesita coordinar todas estas operaciones.
+
+Si cada componente maneja su propio estado de manera independiente, podemos terminar con información duplicada o desincronizada. Por eso utilizamos el concepto de **lifting state up** (elevar el estado). Consiste en mover el estado hacia un componente padre común que pueda compartirlo con sus componentes hijos.
+
+```text
+App
+├── Header
+│   └── totalFavoritos
+├── Main
+│   ├── SearchBar
+│   │   └── valor / onCambio
+│   └── Catalog
+│       └── Card
+│           ├── esFavorito
+│           └── onToggleFavorito
+└── Footer
+```
+
+La información fluye desde el componente padre hacia los hijos mediante `props`. Las funciones que permiten actualizar la información también se transmiten mediante `props`. Datos y funciones bajan; las acciones de los componentes hijos comunican al padre qué debe actualizarse.
+
+---
+
+## 9. Laboratorio técnico: construyendo el catálogo interactivo
+
+### Paso 1. Preparar el proyecto de la clase 2
+
+Vamos a continuar el proyecto anterior, pero creando una copia para no modificar la entrega de la clase 2. Copia el proyecto `clase02-react` con el nombre `clase03-react` (**no copies las carpetas `node_modules` ni `.git`**). Después, abre la terminal:
 
 ```bash
 cd clase03-react
@@ -150,13 +415,11 @@ npm run dev
 git init
 ```
 
-Así la entrega de la Clase 02 queda intacta en su propio repositorio y su URL de Vercel no cambia.
+Comprueba que el catálogo original funciona correctamente antes de comenzar.
 
----
+### Paso 2. Crear un contador aislado
 
-### Paso 2: Calentamiento con un contador aislado
-
-Para entender el re-render, prueba primero esto en `App.jsx` (después lo borras):
+Antes de modificar todo el catálogo, vamos a comprender el estado mediante un ejercicio sencillo. Reemplaza temporalmente el contenido de `App.jsx`:
 
 ```jsx
 import { useState } from 'react'
@@ -165,53 +428,83 @@ function App() {
   const [cuenta, setCuenta] = useState(0)
 
   return (
-    <button onClick={() => setCuenta((anterior) => anterior + 1)}>
-      Clics: {cuenta}
-    </button>
+    <main>
+      <h1>Mi primer estado en React</h1>
+
+      <button
+        onClick={() => setCuenta((anterior) => anterior + 1)}
+      >
+        Clics: {cuenta}
+      </button>
+    </main>
   )
 }
 
 export default App
 ```
 
-Luego cambia `useState` por `let cuenta = 0` y `cuenta++` dentro del `onClick`, y comprueba que el valor cambia en memoria pero **la pantalla no se actualiza**. Restaura la versión con estado y borra la prueba antes de continuar.
+Realiza las siguientes pruebas:
 
----
+1. Pulsa el botón varias veces.
+2. Observa cómo cambia el número.
+3. Reemplaza temporalmente `useState` por una variable normal.
+4. Comprueba qué sucede.
+5. Restaura la versión con estado.
 
-### Paso 3: Estado y funciones en `App.jsx`
+> **Pregunta:** ¿por qué React actualiza la interfaz cuando utilizamos `useState`, pero no cuando cambiamos una variable normal?
 
-El estado vive en el ancestro común de todo lo que lo necesita. Guardamos solo los **ids** de los favoritos, no copias de los elementos.
+Cuando termines, restaura el catálogo de la clase 2 para continuar.
+
+### Paso 3. Declarar los estados en `App.jsx`
+
+Vamos a utilizar dos estados:
+
+- `busqueda`: almacena el texto que escribe el usuario.
+- `favoritos`: almacena los identificadores de los elementos seleccionados.
 
 ```jsx
 import { useState } from 'react'
-import { items } from './data/items'
 
 function App() {
   const [busqueda, setBusqueda] = useState('')
-  const [favoritos, setFavoritos] = useState([])   // arreglo de ids
+  const [favoritos, setFavoritos] = useState([])
 
-  function alternarFavorito(id) {
-    setFavoritos((actuales) =>
-      actuales.includes(id)
-        ? actuales.filter((favId) => favId !== id)   // quitar
-        : [...actuales, id]                          // agregar
-    )
-  }
-
-  // Estado derivado: se calcula en cada render, no se guarda
-  const itemsFiltrados = items.filter((item) =>
-    item.titulo.toLowerCase().includes(busqueda.trim().toLowerCase())
+  return (
+    <main>
+      {/* Aquí construiremos la interfaz */}
+    </main>
   )
-
-  // ... el return se completa en el Paso 7
 }
 ```
 
----
+Observa que `busqueda` comienza como una cadena vacía y `favoritos` como un arreglo vacío. No estamos guardando las tarjetas completas en `favoritos`: guardamos sus identificadores. Esto permite reconocer cada elemento de forma sencilla.
 
-### Paso 4: Botón de favorito en `Card`
+### Paso 4. Crear la función para agregar y quitar favoritos
 
-`Card` no guarda nada: recibe si es favorito y qué hacer al pulsar el botón.
+Dentro de `App.jsx`, después de declarar los estados, agrega:
+
+```jsx
+function alternarFavorito(id) {
+  setFavoritos((actuales) =>
+    actuales.includes(id)
+      ? actuales.filter((favId) => favId !== id)
+      : [...actuales, id]
+  )
+}
+```
+
+¿Qué sucede?
+
+1. Recibimos el identificador del elemento.
+2. Revisamos si ya existe en el arreglo.
+3. Si existe, lo quitamos.
+4. Si no existe, lo agregamos.
+
+La función permite que un mismo botón pueda agregar y quitar un favorito.
+
+### Paso 5. Incorporar el botón en `Card`
+
+Abre `src/components/Card.jsx` y amplía el componente para que reciba dos nuevas props: `esFavorito` y `onToggleFavorito`:
 
 ```jsx
 import './Card.css'
@@ -223,24 +516,36 @@ function Card({
   imagen,
   descripcion,
   esFavorito,
-  onToggleFavorito,
+  onToggleFavorito
 }) {
   return (
     <article className="card">
-      <img className="card__image" src={imagen} alt={`Imagen de ${titulo}`} />
+      <img
+        className="card__image"
+        src={imagen}
+        alt={`Imagen de ${titulo}`}
+      />
+
       <div className="card__body">
         <span className="card__tag">{categoria}</span>
+
         <h3 className="card__title">{titulo}</h3>
+
         <p className="card__meta">{anio}</p>
+
         <p className="card__text">{descripcion}</p>
 
         <button
           type="button"
-          className={`card__fav ${esFavorito ? 'card__fav--activo' : ''}`}
+          className={`card__fav ${
+            esFavorito ? 'card__fav--activo' : ''
+          }`}
           onClick={onToggleFavorito}
           aria-pressed={esFavorito}
         >
-          {esFavorito ? 'Quitar de favoritos' : 'Agregar a favoritos'}
+          {esFavorito
+            ? 'Quitar de favoritos'
+            : 'Agregar a favoritos'}
         </button>
       </div>
     </article>
@@ -250,9 +555,16 @@ function Card({
 export default Card
 ```
 
----
+Ahora la tarjeta puede mostrar dos estados visuales:
 
-### Paso 5: Buscador controlado en `SearchBar`
+- No está marcada: botón `"Agregar a favoritos"`.
+- Está marcada: botón `"Quitar de favoritos"`.
+
+El atributo `aria-pressed` comunica el estado del botón a tecnologías de asistencia.
+
+### Paso 6. Convertir `SearchBar` en un campo controlado
+
+Abre `src/components/SearchBar.jsx` y reemplaza su contenido por:
 
 ```jsx
 import './SearchBar.css'
@@ -273,9 +585,16 @@ function SearchBar({ valor, onCambio, placeholder }) {
 export default SearchBar
 ```
 
----
+Un campo controlado tiene dos características:
 
-### Paso 6: Contador de favoritos en `Header`
+- `value`: muestra el valor que está almacenado en el estado.
+- `onChange`: comunica los cambios realizados por el usuario.
+
+De esta manera, React controla el valor del campo.
+
+### Paso 7. Mostrar el contador en `Header`
+
+Abre `src/components/Header.jsx`:
 
 ```jsx
 import './Header.css'
@@ -284,8 +603,12 @@ function Header({ titulo, subtitulo, totalFavoritos }) {
   return (
     <header className="header">
       <h1>{titulo}</h1>
+
       <p>{subtitulo}</p>
-      <p className="header__counter">Favoritos: {totalFavoritos}</p>
+
+      <p className="header__counter">
+        Favoritos: {totalFavoritos}
+      </p>
     </header>
   )
 }
@@ -293,17 +616,22 @@ function Header({ titulo, subtitulo, totalFavoritos }) {
 export default Header
 ```
 
----
+El contador no necesita tener un estado propio. Su valor se calcula utilizando la cantidad de elementos del arreglo de favoritos (`favoritos.length`). Así evitamos que el contador y las tarjetas puedan mostrar cantidades diferentes.
 
-### Paso 7: Completar `App.jsx`
+### Paso 8. Completar `App.jsx`
+
+Conecta todos los componentes reemplazando el contenido de `src/App.jsx`:
 
 ```jsx
 import './App.css'
+
 import { useState } from 'react'
+
 import Header from './components/Header'
 import SearchBar from './components/SearchBar'
 import Card from './components/Card'
 import Footer from './components/Footer'
+
 import { items } from './data/items'
 
 function App() {
@@ -319,14 +647,16 @@ function App() {
   }
 
   const itemsFiltrados = items.filter((item) =>
-    item.titulo.toLowerCase().includes(busqueda.trim().toLowerCase())
+    item.titulo
+      .toLowerCase()
+      .includes(busqueda.trim().toLowerCase())
   )
 
   return (
     <>
       <Header
-        titulo="Título de tu catálogo"
-        subtitulo="Frase corta sobre la temática"
+        titulo="Mi catálogo digital"
+        subtitulo="Explora y descubre nuestra colección"
         totalFavoritos={favoritos.length}
       />
 
@@ -338,9 +668,14 @@ function App() {
         />
 
         {itemsFiltrados.length === 0 ? (
-          <p className="empty">No se encontraron resultados para: {busqueda}</p>
+          <p className="empty" role="status">
+            No se encontraron resultados para: {busqueda}
+          </p>
         ) : (
-          <section className="grid">
+          <section
+            className="grid"
+            aria-label="Catálogo de elementos"
+          >
             {itemsFiltrados.map((item) => (
               <Card
                 key={item.id}
@@ -350,7 +685,9 @@ function App() {
                 imagen={item.imagen}
                 descripcion={item.descripcion}
                 esFavorito={favoritos.includes(item.id)}
-                onToggleFavorito={() => alternarFavorito(item.id)}
+                onToggleFavorito={() =>
+                  alternarFavorito(item.id)
+                }
               />
             ))}
           </section>
@@ -358,7 +695,7 @@ function App() {
       </main>
 
       <Footer>
-        <p>Clase 03 - Estado y eventos | Tu nombre</p>
+        <p>Clase 03 - Estado y eventos | Nombre del estudiante</p>
       </Footer>
     </>
   )
@@ -367,13 +704,18 @@ function App() {
 export default App
 ```
 
-> **¿Por qué `onToggleFavorito={() => alternarFavorito(item.id)}`?** Porque necesitamos pasar el `id` al llamar la función. La flecha crea una función que se ejecuta solo cuando se hace clic. Escribir `onToggleFavorito={alternarFavorito(item.id)}` la ejecutaría durante el render.
+¿Qué está sucediendo en este código?
 
----
+1. **El estado de búsqueda (`const [busqueda, setBusqueda] = useState('')`):** almacena el texto que escribe el usuario.
+2. **El estado de favoritos (`const [favoritos, setFavoritos] = useState([])`):** almacena los identificadores de los elementos marcados.
+3. **El filtrado (`itemsFiltrados`):** compara el título de cada elemento con el texto escrito. `toLowerCase()` ignora diferencias entre mayúsculas y minúsculas, y `trim()` elimina espacios al inicio y al final.
+4. **El total de favoritos (`totalFavoritos={favoritos.length}`):** el contador utiliza el tamaño del arreglo de favoritos.
+5. **El estado individual de cada tarjeta (`esFavorito={favoritos.includes(item.id)}`):** comprueba si el identificador de esa tarjeta está dentro del arreglo.
+6. **La función para cada tarjeta (`onToggleFavorito={() => alternarFavorito(item.id)}`):** envía el identificador correspondiente cuando el usuario pulsa el botón.
 
-### Paso 8: Estilos nuevos
+### Paso 9. Incorporar los estilos
 
-Agrega estas reglas a los archivos CSS existentes.
+Agrega las siguientes reglas a los archivos existentes:
 
 **`src/components/Card.css`**
 
@@ -399,6 +741,11 @@ Agrega estas reglas a los archivos CSS existentes.
   color: #0f172a;
   font-weight: 700;
 }
+
+.card__fav:focus-visible {
+  outline: 3px solid #facc15;
+  outline-offset: 3px;
+}
 ```
 
 **`src/components/Header.css`**
@@ -423,74 +770,174 @@ Agrega estas reglas a los archivos CSS existentes.
   margin-top: 2rem;
   text-align: center;
   color: #94a3b8;
+  padding: 2rem;
 }
 ```
 
+Adapta estos estilos a la identidad visual que hayas construido en las clases anteriores.
+
 ---
 
-### Paso 9: Git y Vercel
+## 10. Diseño UX: retroalimentación y estados de interfaz
 
-Haz un commit por cada etapa:
+Una interfaz interactiva no debe limitarse a ejecutar acciones. También debe comunicar qué está sucediendo. En UX trabajamos con diferentes estados de una interfaz:
+
+| Estado | Ejemplo en el catálogo | Respuesta visual |
+| :--- | :--- | :--- |
+| **Inicial** | No hay favoritos seleccionados. | Contador en cero. |
+| **Activo** | Un elemento está marcado. | Botón cambia de texto y estilo. |
+| **Actualizado** | Se agrega o elimina un favorito. | Contador refleja el cambio. |
+| **Búsqueda** | El usuario escribe un término. | Se actualizan las tarjetas. |
+| **Sin resultados** | No existe coincidencia. | Aparece un mensaje informativo. |
+
+### Actividad de evaluación entre compañeros
+
+Intercambia tu catálogo con otro estudiante y pídele que realice estas acciones sin recibir instrucciones:
+
+1. Encuentra un elemento específico.
+2. Agrégalo a favoritos.
+3. Marca otros dos elementos.
+4. Quita uno de los favoritos.
+5. Busca un elemento que no exista.
+6. Borra la búsqueda y recupera el catálogo.
+
+Observa:
+
+- ¿Comprendió cómo marcar favoritos?
+- ¿Identificó el contador?
+- ¿Entendió que podía quitar un favorito?
+- ¿Comprendió el mensaje de resultados vacíos?
+- ¿Encontró dificultades al utilizar la interfaz?
+
+Registra al menos dos observaciones y una mejora que implementarías.
+
+---
+
+## 11. Git y publicación
+
+Para mantener un historial claro, registra los avances mediante commits:
 
 ```bash
-# 1. Base copiada de la Clase 02
+# 1. Base del catálogo de la clase 2
 git add .
-git commit -m "chore: copiar base del catalogo de la clase 02"
+git commit -m "chore: preparar base del catalogo interactivo"
 
 # 2. Después de implementar los favoritos
 git add .
-git commit -m "feat: agregar favoritos con useState y contador"
+git commit -m "feat: implementar favoritos con useState"
 
 # 3. Después de implementar el buscador
 git add .
-git commit -m "feat: agregar buscador controlado y mensaje sin resultados"
+git commit -m "feat: agregar buscador controlado y filtrado"
 
-# 4. Conectar con el repositorio remoto y subir
-git status    # node_modules NO debe aparecer
+# 4. Verificar y subir
+git status
 git branch -M main
 git remote add origin https://github.com/TU_USUARIO/NOMBRE_DE_TU_REPO.git
 git push -u origin main
 ```
 
-Luego importa el repositorio en [vercel.com](https://vercel.com/) (*Add New... > Project*), verifica que el *Framework Preset* diga **Vite** y despliega.
+> Si el repositorio remoto ya existe, no repitas el comando `git remote add origin`.
+
+Después:
+
+1. Ingresa a [Vercel](https://vercel.com/).
+2. Selecciona **Add New → Project**.
+3. Importa el repositorio.
+4. Verifica la configuración de Vite.
+5. Despliega y comprueba que favoritos, contador y búsqueda funcionen en producción.
 
 ---
 
-## Otras alternativas técnicas y retos opcionales
+## 12. Errores frecuentes y solución
 
-1. **Buscar sin distinguir tildes:** normaliza el texto antes de comparar, para que "cafe" encuentre "Café":
-   ```js
-   const normalizar = (texto) =>
-     texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-   ```
-2. **Buscar en más campos:** filtra por `titulo` y también por `categoria`.
-3. **Botón "Solo favoritos":** un tercer estado booleano que limita la lista a los elementos marcados.
-4. **Guardar en un `Set`:** en lugar de un arreglo, se puede usar un `Set` de ids (recordando que también se reemplaza, no se muta).
-5. **Estado local en `Card`:** un favorito guardado dentro de cada tarjeta funciona para un caso aislado, pero impide el contador global. Compáralo con el estado levantado a `App`.
-6. **Persistencia:** que los favoritos sobrevivan al recargar la página requiere `localStorage` y el hook `useEffect`, que se verá más adelante.
+| Error | Causa probable | Solución |
+| :--- | :--- | :--- |
+| `useState is not defined` | Falta importar el *hook*. | Agregar `import { useState } from 'react'`. |
+| La interfaz no cambia | Se utiliza una variable normal o se muta el estado. | Actualizar mediante el *setter* y crear un nuevo arreglo. |
+| `Too many re-renders` | Se ejecuta el *setter* durante el render. | Pasar una función al evento. |
+| El favorito marca todas las tarjetas | No se identifica cada elemento individualmente. | Utilizar `item.id`. |
+| El contador no coincide | Se guarda el contador en otro estado. | Calcularlo con `favoritos.length`. |
+| No puedo escribir en el buscador | Existe `value`, pero no se actualiza mediante `onChange`. | Conectar el evento con `setBusqueda`. |
+| No aparecen resultados | Los nombres de las propiedades no coinciden. | Revisar `items.js` y la propiedad `titulo`. |
+| El botón se ejecuta automáticamente | Se invoca la función durante el render. | Utilizar `onClick={() => alternarFavorito(item.id)}`. |
+| El estado no se comparte | Cada componente tiene su propio estado independiente. | Elevar el estado a `App.jsx`. |
 
 ---
 
-## Checklist de verificación y solución rápida de errores
+## 13. Retos opcionales
 
-### Checklist antes de entregar
+Estos ejercicios permiten profundizar sin modificar los requisitos obligatorios:
 
-- [ ] Hay mínimo dos estados declarados con `useState` en `App.jsx`.
-- [ ] Cada botón de favorito alterna solo su propia tarjeta y cambia su texto y estilo.
-- [ ] El contador del `Header` coincide siempre con las tarjetas marcadas.
-- [ ] El buscador filtra en tiempo real, sin distinguir mayúsculas, y muestra un mensaje cuando no hay resultados.
-- [ ] La lista filtrada se calcula en el render (no hay un `useState` para ella).
-- [ ] No se usa `document.querySelector` ni manipulación manual del DOM.
-- [ ] Repositorio público con mínimo 3 commits desde terminal y sin `node_modules`.
-- [ ] URL de Vercel activa reflejando el último commit.
+- **Reto 1. Buscar por categoría:** modificar el filtrado para que también encuentre coincidencias en la categoría.
+- **Reto 2. Ignorar tildes:** hacer que una búsqueda como `cafe` también encuentre `Café`:
+  ```js
+  const normalizar = (texto) =>
+    texto
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+  ```
+- **Reto 3. Mostrar solamente favoritos:** agregar un tercer estado booleano para permitir que el usuario consulte únicamente sus elementos favoritos.
+- **Reto 4. Contador de resultados:** mostrar cuántos elementos coinciden con la búsqueda.
+- **Reto 5. Estado vacío personalizado:** diseñar un mensaje más elaborado para cuando no existan resultados, incluyendo una recomendación para borrar el texto de búsqueda.
+- **Reto 6. Persistencia:** investigar cómo conservar los favoritos después de recargar la página mediante `localStorage`. Este ejercicio requiere conocimientos adicionales de `useEffect`, que se estudiarán más adelante.
 
-### Errores frecuentes
+---
 
-* **`Too many re-renders`:** llamaste a un setter durante el render (por ejemplo `onClick={setCuenta(1)}`). Pasa una función: `onClick={() => setCuenta(1)}`.
-* **El botón se ejecuta al cargar la página:** escribiste `onClick={alternarFavorito(item.id)}`. Falta la flecha: `onClick={() => alternarFavorito(item.id)}`.
-* **El estado cambia pero la pantalla no:** estás mutando el arreglo (`favoritos.push(id)`). Crea uno nuevo con `[...favoritos, id]` o `filter`.
-* **No puedo escribir en el buscador:** el input tiene `value` pero falta `onChange`, o `onChange` no actualiza el estado.
-* **`useState is not defined`:** falta `import { useState } from 'react'` al inicio del archivo.
-* **`Invalid hook call`:** `useState` está dentro de un `if`, un bucle, una función anidada o fuera de un componente. Debe ir en el nivel superior del componente.
-* **`Cannot read properties of undefined (reading 'toLowerCase')`:** algún elemento de `items` no tiene la propiedad `titulo`. Revisa los nombres en `src/data/items.js`.
-* **El contador no coincide con las tarjetas:** probablemente guardaste el total en un estado aparte. Calcúlalo con `favoritos.length`.
+## 14. Checklist de verificación
+
+### Desarrollo
+- [ ] Declaré dos estados con `useState` en `App.jsx`.
+- [ ] Comprendo la diferencia entre estado y variable normal.
+- [ ] Los botones utilizan `onClick`.
+- [ ] El buscador utiliza `onChange`.
+- [ ] No modifico directamente el arreglo de favoritos.
+- [ ] Cada tarjeta responde de forma independiente.
+- [ ] El contador se actualiza correctamente.
+- [ ] La búsqueda funciona en tiempo real.
+- [ ] El mensaje sin resultados aparece correctamente.
+- [ ] La lista filtrada se calcula durante el render.
+- [ ] No utilizo manipulación manual del DOM.
+
+### Diseño y experiencia de usuario
+- [ ] Los estados activo e inactivo son visualmente diferentes.
+- [ ] El contador es fácil de identificar.
+- [ ] El buscador tiene una etiqueta accesible.
+- [ ] Los mensajes son comprensibles.
+- [ ] Los botones permiten identificar su acción.
+- [ ] La interfaz mantiene su adaptación responsive.
+- [ ] Realicé una prueba con otro usuario.
+
+### Publicación
+- [ ] Tengo un repositorio público.
+- [ ] Registré mínimo tres commits descriptivos.
+- [ ] No subí `node_modules`.
+- [ ] La aplicación está publicada en Vercel.
+- [ ] La versión publicada funciona correctamente.
+
+### Entrega
+- [ ] Enlace a GitHub.
+- [ ] Enlace a Vercel.
+- [ ] Captura de favoritos.
+- [ ] Captura de búsqueda.
+- [ ] Captura de resultados vacíos.
+- [ ] Explicación del funcionamiento del estado.
+
+---
+
+## 15. Reflexión final
+
+Responde:
+
+1. ¿Qué diferencia existe entre una variable normal y un estado de React?
+2. ¿Por qué el estado de favoritos debe estar en `App.jsx` y no en cada `Card`?
+3. ¿Qué ventajas tiene calcular el contador a partir del arreglo de favoritos?
+4. ¿Qué problemas pueden aparecer cuando modificamos directamente un arreglo?
+5. ¿Cómo influye la retroalimentación visual en la experiencia de usuario?
+
+> **Pregunta de cierre:**
+>
+> ¿Una interfaz es realmente interactiva cuando ejecuta una acción, pero no comunica al usuario que esa acción ocurrió?
+>
+> Esta reflexión nos permitirá avanzar hacia la siguiente etapa: construir interfaces con formularios, validación, datos y estructuras de información más complejas.

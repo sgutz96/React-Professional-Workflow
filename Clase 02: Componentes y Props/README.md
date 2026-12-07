@@ -1,129 +1,373 @@
-# Clase 02: Componentes y Props
+# Clase 02 — Componentes y Props: del diseño de Figma a React
 
-## Objetivo
+## 1. TAREA SEMANAL: Construcción de un catálogo con componentes reutilizables
 
-Comprender la idea central de React: **construir interfaces a partir de componentes**. Se trabaja la creación de componentes funcionales, la composición entre ellos y el paso de datos mediante `props`. A partir de un diseño hecho en Figma, el estudiante aprende a descomponer una interfaz en piezas reutilizables (encabezado, barra de búsqueda, tarjeta y pie de página) y a alimentarlas con datos estáticos.
+> **Entrega individual · Trabajo autónomo fuera de clase**
+>
+> **Objetivo:** construir un catálogo digital en React mediante componentes reutilizables, utilizando `props` para presentar diferentes contenidos a partir de una estructura común.
+>
+> **Tiempo estimado:** 2 a 3 horas de trabajo autónomo.
 
-Esta clase conecta lo que ya sabes de diseño y Figma con la forma de pensar en React: un componente de Figma y un componente de React comparten la misma lógica de reutilización.
+### ¿Qué vas a desarrollar?
+
+Construirás un catálogo digital basado en la temática que seleccionaste en la clase anterior o en una nueva propuesta:
+
+- Cartelera de películas o series.
+- Fichas de personajes de videojuegos o anime.
+- Catálogo de una cafetería de especialidad.
+- Discografía de un artista o agrupación musical.
+- Portafolio de proyectos creativos.
+- Catálogo de productos o servicios.
+
+La interfaz debe presentar varios elementos con una estructura visual consistente. En lugar de construir cada tarjeta por separado, desarrollarás un componente que pueda recibir diferentes datos y representar cada elemento del catálogo.
+
+### Antes de programar: piensa en la experiencia
+
+Responde estas preguntas y registra tus decisiones antes de comenzar:
+
+1. ¿Qué información necesita encontrar el usuario en este catálogo?
+2. ¿Qué elementos visuales se repiten?
+3. ¿Qué información cambia entre una tarjeta y otra?
+4. ¿Qué partes de la interfaz permanecen iguales?
+5. ¿Cómo organizarías el contenido para facilitar su exploración?
+6. ¿Qué información debería tener mayor jerarquía visual?
+
+### Requisitos de desarrollo
+
+#### A. Diseño y descomposición en Figma
+- Diseñar o adaptar una pantalla de catálogo.
+- Identificar visualmente las partes que componen la interfaz.
+- Marcar qué elementos se repiten y cuáles son únicos.
+- Elaborar un árbol de componentes antes de programar.
+- Incluir una captura del diseño en la carpeta `docs/` o un enlace público en el `README.md` del proyecto.
+
+#### B. Componentes funcionales
+Crear como mínimo cuatro componentes, cada uno en su propio archivo dentro de `src/components/`:
+- `Header.jsx`
+- `SearchBar.jsx`
+- `Card.jsx`
+- `Footer.jsx`
+
+Condiciones:
+- Utilizar nombres en `PascalCase`.
+- Exportar cada componente con `export default`.
+- Mantener los estilos organizados por componente.
+- Utilizar `App.jsx` principalmente para componer la interfaz.
+
+#### C. Uso de Props
+El componente `Card` debe recibir como mínimo cuatro propiedades:
+- `titulo`
+- `categoria`
+- `imagen`
+- `descripcion`
+
+Puedes incorporar otras propiedades, como `anio`, `autor`, `precio` o `etiqueta`, según la temática.
+
+Condiciones:
+- Recibir las propiedades mediante desestructuración.
+- No escribir manualmente el contenido particular de cada tarjeta dentro de `Card`.
+- Hacer que `Header` y `Footer` también reciban contenido mediante `props` o `children`.
+
+#### D. Datos estáticos y renderizado de listas
+- Crear un archivo de datos dentro de `src/data/`.
+- Definir un arreglo con mínimo seis elementos.
+- Cada elemento debe tener un `id` único.
+- Renderizar las tarjetas utilizando `.map()`.
+- Utilizar `key={item.id}` en el componente que se genera dentro de la lista.
+
+#### E. Diseño y experiencia de usuario
+- Mantener una jerarquía visual clara.
+- Utilizar una composición consistente entre tarjetas.
+- Garantizar legibilidad y contraste.
+- Adaptar la cuadrícula a escritorio y dispositivos móviles.
+- Incorporar imágenes pertinentes y textos alternativos descriptivos.
+- Evitar que los textos largos o las imágenes desorganicen las tarjetas.
+
+#### F. Git y publicación
+- Crear un repositorio público en GitHub.
+- Realizar mínimo tres commits descriptivos desde la terminal.
+- Mantener el archivo `.gitignore`.
+- No subir la carpeta `node_modules`.
+- Publicar el proyecto en Vercel.
+- Comprobar que la versión publicada refleje el último commit.
+
+> **Alcance de esta clase:** la barra de búsqueda es únicamente visual. No debe filtrar los elementos todavía. La interacción y el filtrado mediante estado se trabajarán en la **Clase 03** con `useState`.
+
+### Entregables
+
+Al finalizar debes presentar:
+
+1. Enlace al repositorio público de GitHub.
+2. Enlace a la aplicación publicada en Vercel.
+3. Captura del diseño de Figma con los componentes identificados.
+4. Captura de la aplicación en escritorio.
+5. Captura de la aplicación en móvil.
+6. Breve explicación del árbol de componentes y de las `props` utilizadas.
+
+### Rúbrica de evaluación
+
+**Nota máxima: 5.0**
+
+| Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | Puntaje |
+| :--- | :--- | :--- | :--- | :---: |
+| **1. Diseño y descomposición** | Diseño de Figma adjunto, componentes identificados y árbol de componentes coherente con la implementación. | Adjunta el diseño, pero la descomposición es incompleta. | No hay evidencia clara del diseño o no coincide con el código. | **/1.0** |
+| **2. Componentes y composición** | Mínimo cuatro componentes en archivos propios, organizados en `src/components/`, con estilos separados. `App.jsx` compone la interfaz. | Los componentes existen, pero algunos están dentro de `App.jsx` o los estilos están mezclados. | La interfaz está construida casi completamente dentro de `App.jsx`. | **/1.0** |
+| **3. Uso de Props** | `Card` recibe su contenido mediante props desestructuradas, sin textos fijos. `Header` y `Footer` también reciben contenido mediante props o `children`. | Utiliza props, pero conserva contenido fijo que debería ser parametrizado. | Repite componentes con información escrita manualmente o no utiliza props. | **/1.0** |
+| **4. Datos y listas** | Datos organizados en `src/data/`, mínimo seis elementos, `.map()` y `key` única basada en `id`. | Tiene datos y listas, pero presenta problemas de organización o uso de `key`. | Las tarjetas están construidas una por una, sin `.map()`. | **/1.0** |
+| **5. Git y publicación** | Repositorio público organizado, mínimo tres commits descriptivos y despliegue funcional en Vercel. | Publicación funcional, pero con historial limitado o desactualizado. | El despliegue falla o no presenta los enlaces solicitados. | **/1.0** |
+| **TOTAL** | | | | **/5.0** |
+
+> **Importante:** se evaluará que comprendas por qué una interfaz se divide en componentes, qué información recibe cada uno y cómo esa organización facilita mantener y ampliar el proyecto.
 
 ---
 
-## Tarea: Catálogo con Componentes y Props
+## 2. Objetivos de aprendizaje
 
-Para esta entrega semanal, construirás un **catálogo con datos estáticos** en React, basado en la **temática seleccionada durante la clase** (por ejemplo: *cartelera de películas o series, fichas de personajes de videojuego o anime, carta de una cafetería de especialidad, discos de un artista o proyectos de un portafolio*). El catálogo debe estar construido con componentes que reciben `props`.
+Al finalizar esta clase, el estudiante estará en capacidad de:
 
-### Requisitos obligatorios del entregable
-
-1. **Diseño y descomposición en Figma:** Partir del diseño trabajado en clase (o de una adaptación propia) e identificar sobre el frame los componentes que lo forman. Adjuntar el diseño como captura dentro de la carpeta `docs/` del repositorio o como enlace público en el `README.md` del proyecto.
-2. **Componentes funcionales y composición:** Crear como mínimo cuatro componentes, cada uno en su propio archivo dentro de `src/components/`: `Header`, `SearchBar`, `Card` y `Footer`. Los nombres van en PascalCase, cada componente se exporta con `export default` y `App.jsx` se limita a componerlos. Cada componente tiene su propio archivo de estilos.
-3. **Uso de `props`:** El componente `Card` debe recibir al menos cuatro props (por ejemplo `titulo`, `categoria`, `imagen`, `descripcion`) usando desestructuración. Ningún texto de contenido puede quedar escrito a mano dentro de `Card`. `Header` y `Footer` también deben recibir su contenido por props o por `children`.
-4. **Datos estáticos y renderizado de listas:** Guardar los datos en un archivo `src/data/` con un arreglo de **mínimo 6 elementos**, cada uno con un `id` único, y renderizarlos con `.map()` usando `key`.
-5. **Git y despliegue:** Repositorio público con **mínimo 3 commits descriptivos** hechos desde terminal, sin `node_modules`, y despliegue en Vercel con la URL pública funcional reflejando el último commit.
-
-> **Alcance:** la barra de búsqueda es solo visual en esta clase. Que filtre los resultados requiere estado (`useState`) y se trabajará más adelante.
-
----
-
-## Rúbrica de Evaluación (nota máxima: 5.0)
-
-| Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | No entrega (0.0) | Puntaje |
-| :--- | :--- | :--- | :--- | :--- | :---: |
-| **1. Diseño y descomposición** | Diseño de Figma adjunto con los componentes identificados y nombrados. El árbol de componentes del código coincide con el diseño. | Adjunta el diseño, pero la descomposición es incompleta o los nombres no coinciden con el código. | No hay evidencia clara del diseño o el código no refleja ninguna descomposición. | No adjunta diseño. | **/ 1.0** |
-| **2. Componentes y composición** | Mínimo 4 componentes en archivos propios dentro de `src/components/`, en PascalCase y con `export default`. `App.jsx` solo compone. Estilos separados y cuadrícula adaptable. | Los componentes existen, pero alguno vive dentro de `App.jsx` o los estilos están mezclados en un solo archivo. | Todo el catálogo está en `App.jsx` o hay un solo componente. | No presenta código modificado. | **/ 1.0** |
-| **3. Uso de props** | `Card` recibe todos sus datos por props desestructuradas, sin textos fijos. `Header` y `Footer` también reciben su contenido por props o `children`. | Usa props, pero deja textos o datos fijos dentro de componentes que deberían ser reutilizables. | Repite el componente con datos escritos a mano en lugar de pasar props. | No usa props. | **/ 1.0** |
-| **4. Datos y listas** | Archivo en `src/data/` con mínimo 6 elementos, renderizados con `.map()` y `key` única basada en `id`. | Datos correctos, pero declarados dentro de `App.jsx`, o `key` basada en el índice, o advertencia de `key` en consola. | Las tarjetas están escritas una por una (copiar y pegar) sin `.map()`. | No presenta datos ni lista. | **/ 1.0** |
-| **5. Git y Vercel** | Repositorio público limpio (sin `node_modules`), mínimo 3 commits semánticos y URL `*.vercel.app` que refleja el último commit. | Funciona, pero con commits genéricos (`subiendo tarea`), menos de 3 commits o una versión desactualizada en Vercel. | El build falla en Vercel, el proyecto es privado o los archivos se subieron manualmente desde la web de GitHub. | No entrega enlace al repositorio ni URL de despliegue. | **/ 1.0** |
+1. Comprender el concepto de componente funcional en React.
+2. Identificar oportunidades de reutilización al analizar una interfaz.
+3. Descomponer un diseño de Figma en un árbol de componentes.
+4. Crear componentes que reciben información mediante `props`.
+5. Comprender el uso de `children` para insertar contenido dentro de otros componentes.
+6. Organizar información estática en arreglos de objetos.
+7. Renderizar colecciones de elementos mediante `.map()` y utilizar `key`.
+8. Comprender la relación entre componentes de diseño y componentes de desarrollo.
 
 ---
 
-## Dinámica de clase: "Del Frame de Figma al Árbol de Componentes"
+## 3. Desarrollo de la sesión presencial
 
-* **Duración sugerida:** 90 a 120 minutos
-* **Modalidad:** Análisis guiado de un diseño + práctica paso a paso + reto individual en aula
+- **Duración:** 3 a 4 horas.
 
-### Cronograma de la sesión
+| Bloque | Actividad | Tiempo |
+| :---: | :--- | :---: |
+| **01** | Lectura del diseño y arquitectura de componentes | 30 min |
+| **02** | Creación de componentes funcionales y uso de props | 40 min |
+| **03** | Datos estáticos, `.map()` y `key` | 50 min |
+| **04** | Composición de la interfaz y organización de estilos | 35 min |
+| **05** | Git, revisión y retroalimentación | 25 min |
+| **Total** | | **180 min** |
 
-1. **Bloque 1: Lectura del diseño y elección de temática (20 min)**
-   * Selección de la temática del catálogo.
-   * Sobre el frame de Figma, dibujar rectángulos y nombrar cada pieza: qué se repite, qué cambia y qué es fijo. Esa lectura define los componentes y las props.
-2. **Bloque 2: Laboratorio guiado, primer componente y props (25 min)**
-   * Preparación del proyecto con Vite (el mismo flujo de la Clase 01).
-   * Creación del componente `Card` y paso de datos con `props` y desestructuración.
-3. **Bloque 3: Reto práctico, datos y listas (30 min)**
-   * Creación del archivo de datos y renderizado con `.map()` y `key`.
-   * Estilos de la tarjeta y de la cuadrícula.
-   * *Checkpoint en aula:* revisión de pantallas para validar rutas de imágenes, nombres de props y advertencias de `key` en consola.
-4. **Bloque 4: Resto de componentes y composición (20 min)**
-   * `Header`, `SearchBar` y `Footer` (este último con `children`).
-   * Composición final en `App.jsx`.
-5. **Bloque 5: Git, Vercel y cierre (15 min)**
-   * Commits por etapas, `git push` y comprobación del despliegue automático.
+> La hora adicional, cuando esté disponible, se utilizará para revisar los proyectos, resolver errores, mejorar la estructura visual y realizar pruebas de usabilidad.
+
+### Resultado esperado de la sesión
+
+Al terminar la clase, cada estudiante debe tener una primera versión funcional de un catálogo construido con componentes reutilizables y datos estáticos.
 
 ---
 
-## Fundamentos teóricos de la semana
+## 4. Introducción: ¿por qué trabajar con componentes?
+
+En la clase anterior construimos nuestra primera interfaz con React. Ahora vamos a cambiar la manera de pensar el desarrollo.
+
+Una interfaz no tiene que construirse como un único bloque de código. Puede dividirse en piezas independientes que cumplen responsabilidades específicas. Por ejemplo, una página de catálogo puede tener:
+
+- Un encabezado.
+- Una barra de búsqueda.
+- Una colección de tarjetas.
+- Un pie de página.
+
+Cada una de estas partes puede convertirse en un componente.
 
 ### ¿Qué es un componente?
 
-Un **componente** es una función de JavaScript que devuelve JSX y representa una pieza de la interfaz. Su nombre empieza siempre con mayúscula, porque así React distingue `<Card />` (componente propio) de `<div>` (etiqueta HTML).
-
-> **Regla práctica:** si una pieza de la interfaz se repite o podría repetirse, es un componente.
-
-### ¿Qué son las props?
-
-Las **props** (*properties*) son los datos que un componente padre le entrega a un componente hijo, igual que los atributos de una etiqueta HTML.
-
-* **Fluyen en una sola dirección:** del padre al hijo.
-* **Son de solo lectura:** el componente que las recibe no debe modificarlas.
-* **Hacen reutilizable al componente:** el mismo `Card` muestra contenido distinto según las props que reciba.
+Un componente es una función de JavaScript que devuelve JSX y representa una parte de la interfaz. Su nombre debe empezar siempre con mayúscula (`PascalCase`) para que React lo distinga de las etiquetas HTML nativas.
 
 ```jsx
-// El componente recibe un objeto de props y lo desestructura en los parámetros
-function Saludo({ nombre }) {
-  return <p>Hola, {nombre}</p>
+function Saludo() {
+  return <h1>Bienvenido a mi aplicación</h1>
 }
 
-// Uso: el mismo componente con datos distintos
-<Saludo nombre="Ana" />
-<Saludo nombre="Luis" />
+export default Saludo
 ```
 
-### Composición y `children`
+Podemos utilizarlo dentro de otro componente:
 
-**Componer** es armar componentes grandes a partir de componentes pequeños. Además de props con nombre, un componente puede recibir contenido anidado a través de la prop especial `children`:
+```jsx
+import Saludo from './components/Saludo'
+
+function App() {
+  return (
+    <main>
+      <Saludo />
+    </main>
+  )
+}
+
+export default App
+```
+
+Observa que el componente se utiliza como si fuera una etiqueta HTML, pero su contenido y comportamiento están definidos en una función de JavaScript.
+
+### ¿Cuándo debemos crear un componente?
+
+Podemos identificar oportunidades de crear componentes cuando:
+
+- Una sección de la interfaz se repite.
+- Una parte tiene una responsabilidad específica.
+- Queremos mantener una estructura visual consistente.
+- Necesitamos modificar una sección sin afectar toda la aplicación.
+- Queremos utilizar la misma estructura con información diferente.
+
+> **Regla práctica:** si una pieza de la interfaz se repite o tiene una responsabilidad claramente diferenciada, evalúa convertirla en un componente.
+
+---
+
+## 5. Fundamentos: Props y composición
+
+### ¿Qué son las Props?
+
+Las **props** (*properties*) permiten que un componente reciba información desde otro componente. Podemos entenderlas como los datos que un componente padre entrega a un componente hijo.
+
+```jsx
+function Saludo({ nombre }) {
+  return <h2>Hola, {nombre}</h2>
+}
+
+function App() {
+  return (
+    <main>
+      <Saludo nombre="Ana" />
+      <Saludo nombre="Luis" />
+      <Saludo nombre="María" />
+    </main>
+  )
+}
+
+export default App
+```
+
+El componente `Saludo` mantiene su estructura, pero cambia su contenido según la información que recibe.
+
+### Características de las Props
+
+1. **Flujo unidireccional:** la información pasa del componente padre al componente hijo.
+2. **Solo lectura:** el componente que recibe las props no debe modificarlas.
+3. **Reutilización:** una misma estructura puede representar diferentes contenidos.
+4. **Personalización:** cada instancia puede recibir información diferente.
+
+### Desestructuración de Props
+
+En lugar de recibir un objeto completo y acceder a sus propiedades:
+
+```jsx
+function Card(props) {
+  return <h2>{props.titulo}</h2>
+}
+```
+
+Podemos utilizar desestructuración directamente en los parámetros de la función:
+
+```jsx
+function Card({ titulo, categoria }) {
+  return (
+    <article>
+      <h2>{titulo}</h2>
+      <span>{categoria}</span>
+    </article>
+  )
+}
+```
+
+Esta segunda forma hace explícito desde la primera línea qué información necesita el componente.
+
+### Composición de componentes
+
+Componer significa construir una interfaz más grande utilizando componentes pequeños:
+
+```text
+App
+├── Header
+├── Main
+│   ├── SearchBar
+│   └── Catalog
+│       ├── Card
+│       ├── Card
+│       └── Card
+└── Footer
+```
+
+Cada componente cumple una responsabilidad clara dentro de la interfaz.
+
+### ¿Qué es `children`?
+
+Además de recibir propiedades con nombre, un componente puede recibir contenido anidado mediante la prop especial `children`:
 
 ```jsx
 function Footer({ children }) {
-  return <footer>{children}</footer>
+  return (
+    <footer>
+      {children}
+    </footer>
+  )
 }
+```
 
+Podemos utilizarlo así:
+
+```jsx
 <Footer>
-  <p>Contenido que decide quien lo usa</p>
+  <p>Desarrollado para la clase de React</p>
 </Footer>
 ```
 
-### Listas con `.map()` y `key`
+Todo el contenido escrito entre las etiquetas de apertura y cierre se recibe automáticamente mediante `children`.
 
-Para mostrar varios elementos de un arreglo, se transforma cada dato en un componente con `.map()`. React exige una prop `key` única y estable en cada elemento de la lista para identificar cuál cambió. Usa el `id` del dato, no el índice del arreglo.
+---
 
-### De Figma a React: un mismo modo de pensar
+## 6. De Figma a React: pensar en componentes
+
+Una de las habilidades clave de un diseñador que trabaja con desarrollo frontend es identificar cómo se construye técnicamente una interfaz. En Figma trabajamos con frames, componentes, instancias, propiedades y capas; en React encontramos equivalencias directas:
 
 | En Figma | En React |
 | :--- | :--- |
 | Componente principal | Función componente (`Card.jsx`) |
-| Instancia del componente | Uso del componente (`<Card ... />`) |
-| Propiedades del componente (texto, imagen, variante) | `props` |
-| Frame con Auto Layout | Contenedor con `flexbox` o `grid` en CSS |
-| Estilos de texto y color | Clases CSS (o variables CSS) |
-| Capas anidadas | Componentes hijos dentro de componentes padre |
+| Instancia de componente | Uso del componente (`<Card />`) |
+| Propiedades del componente | `props` |
+| Contenido anidado | `children` |
+| Frame con Auto Layout | Contenedor con Flexbox o Grid |
+| Estilos de texto y color | Clases CSS y variables |
+| Capas anidadas | Componentes padre e hijo |
+
+### Ejercicio de análisis
+
+Selecciona un diseño de catálogo en Figma y responde:
+
+1. ¿Qué elementos aparecen una sola vez?
+2. ¿Qué elementos se repiten?
+3. ¿Qué información cambia en cada repetición?
+4. ¿Qué elementos podrían convertirse en componentes independientes?
+5. ¿Qué información debería recibirse mediante `props`?
+
+### Ejemplo de descomposición
+
+| Zona de la interfaz | Componente | Información que recibe |
+| :--- | :--- | :--- |
+| Encabezado | `Header` | Título y subtítulo |
+| Barra de búsqueda | `SearchBar` | Placeholder |
+| Tarjeta de contenido | `Card` | Título, categoría, imagen, descripción y año |
+| Pie de página | `Footer` | Contenido mediante `children` |
+
+**Árbol de componentes esperado:**
+
+```text
+App
+├── Header
+├── Main
+│   ├── SearchBar
+│   └── Section
+│       └── Card (se repite)
+└── Footer
+```
 
 ---
 
-## Guía paso a paso
+## 7. Laboratorio técnico: construyendo el catálogo
 
-### Paso 1: Crear y limpiar el proyecto
+### Paso 1. Crear el proyecto
 
-Repite el flujo de la Clase 01:
+Repite el flujo de la clase anterior:
 
 ```bash
 npm create vite@latest clase02-react -- --template react
@@ -132,46 +376,22 @@ npm install
 npm run dev
 ```
 
-Limpia la plantilla de Vite: deja `src/index.css` completamente vacío, borra el contenido de `src/App.css` y reemplaza `App.jsx` por una estructura mínima. Actualiza también el `<title>` y el favicon en `index.html`.
+> Si continúas sobre el proyecto de la clase anterior, crea una nueva rama o una copia de trabajo para mantener organizada la evolución de cada entrega.
 
----
+### Paso 2. Organizar la estructura de carpetas
 
-### Paso 2: Descomponer el diseño en componentes
-
-Observa el frame de Figma y responde tres preguntas: **¿qué se repite?**, **¿qué cambia entre repeticiones?** y **¿qué se mantiene fijo?** Lo que cambia se convierte en `props`.
-
-| Zona del diseño | Componente | Props |
-| :--- | :--- | :--- |
-| Encabezado de la página | `Header` | `titulo`, `subtitulo` |
-| Barra de búsqueda | `SearchBar` | `placeholder` |
-| Tarjeta que se repite | `Card` | `titulo`, `categoria`, `anio`, `imagen`, `descripcion` |
-| Pie de página | `Footer` | `children` |
-
-Árbol de componentes resultante:
-
-```text
-App
-├── Header
-├── main
-│   ├── SearchBar
-│   └── sección de tarjetas
-│       └── Card  (se repite una vez por cada dato)
-└── Footer
-```
-
----
-
-### Paso 3: Estructura de carpetas
+La organización del proyecto debe facilitar encontrar los componentes, los datos y los recursos:
 
 ```text
 clase02-react/
 ├── docs/
-│   └── diseno-figma.png        # Captura del frame con los componentes marcados
+│   └── diseno-figma.png
 ├── public/
 │   ├── favicon.png
-│   └── img/                    # Imágenes del catálogo
+│   └── img/
 │       ├── item-1.jpg
-│       └── item-2.jpg
+│       ├── item-2.jpg
+│       └── item-3.jpg
 ├── src/
 │   ├── components/
 │   │   ├── Card.jsx
@@ -183,49 +403,90 @@ clase02-react/
 │   │   ├── Footer.jsx
 │   │   └── Footer.css
 │   ├── data/
-│   │   └── items.js            # Datos estáticos del catálogo
+│   │   └── items.js
 │   ├── App.jsx
 │   ├── App.css
-│   ├── index.css               # Vacío
+│   ├── index.css
 │   └── main.jsx
 ├── .gitignore
 ├── index.html
 └── package.json
 ```
 
-> **¿Por qué las imágenes van en `public/img/`?** Los datos viven en un archivo `.js` y guardan la ruta como texto (`"/img/item-1.jpg"`). Las rutas en texto se resuelven desde `public/`, sin `import`. Cuando se escribe la ruta, no se incluye la palabra `public`.
+**Responsabilidad de cada carpeta:**
 
----
+- `components/`: componentes reutilizables de la interfaz y sus estilos específicos.
+- `data/`: información estructurada que consume la aplicación.
+- `assets/`: recursos que se importan desde archivos JavaScript.
+- `public/`: recursos estáticos que se referencian mediante rutas públicas (como `/img/item-1.jpg`).
+- `docs/`: evidencias y documentación del proyecto (captura de Figma).
 
-### Paso 4: Datos estáticos (`src/data/items.js`)
+Conserva `index.css` para los estilos globales (`box-sizing`, reset básico, tipografía y colores base del documento) y utiliza los archivos `.css` de cada componente para sus estilos específicos.
 
-Cada elemento lleva un `id` único. Adapta los campos y el contenido a tu temática y llega a un mínimo de 6 elementos.
+### Paso 3. Crear los datos estáticos
+
+Antes de construir las tarjetas, vamos a separar la información de la presentación. Crea el archivo `src/data/items.js`:
 
 ```js
 export const items = [
   {
     id: 1,
-    titulo: "Nombre del elemento 1",
-    categoria: "Categoría",
+    titulo: "Elemento 1",
+    categoria: "Categoría A",
     anio: 2024,
     imagen: "/img/item-1.jpg",
-    descripcion: "Descripción corta y coherente con la temática de la clase.",
+    descripcion: "Descripción del primer elemento."
   },
   {
     id: 2,
-    titulo: "Nombre del elemento 2",
-    categoria: "Categoría",
+    titulo: "Elemento 2",
+    categoria: "Categoría B",
     anio: 2023,
     imagen: "/img/item-2.jpg",
-    descripcion: "Descripción corta y coherente con la temática de la clase.",
+    descripcion: "Descripción del segundo elemento."
   },
-  // ... hasta completar mínimo 6 elementos
+  {
+    id: 3,
+    titulo: "Elemento 3",
+    categoria: "Categoría A",
+    anio: 2022,
+    imagen: "/img/item-3.jpg",
+    descripcion: "Descripción del tercer elemento."
+  },
+  {
+    id: 4,
+    titulo: "Elemento 4",
+    categoria: "Categoría C",
+    anio: 2024,
+    imagen: "/img/item-4.jpg",
+    descripcion: "Descripción del cuarto elemento."
+  },
+  {
+    id: 5,
+    titulo: "Elemento 5",
+    categoria: "Categoría B",
+    anio: 2021,
+    imagen: "/img/item-5.jpg",
+    descripcion: "Descripción del quinto elemento."
+  },
+  {
+    id: 6,
+    titulo: "Elemento 6",
+    categoria: "Categoría A",
+    anio: 2020,
+    imagen: "/img/item-6.jpg",
+    descripcion: "Descripción del sexto elemento."
+  }
 ]
 ```
 
----
+Adapta los títulos, categorías, imágenes y descripciones a tu temática.
 
-### Paso 5: El componente `Card` (`src/components/Card.jsx`)
+> **¿Por qué separar los datos?** Porque el contenido y la presentación cumplen funciones diferentes: los datos describen *qué* información queremos mostrar, mientras que los componentes determinan *cómo* se presenta. Esto permite modificar el catálogo sin reconstruir la interfaz.
+
+### Paso 4. Crear el componente `Card`
+
+Crea `src/components/Card.jsx`:
 
 ```jsx
 import './Card.css'
@@ -238,10 +499,14 @@ function Card({ titulo, categoria, anio, imagen, descripcion }) {
         src={imagen}
         alt={`Imagen de ${titulo}`}
       />
+
       <div className="card__body">
         <span className="card__tag">{categoria}</span>
+
         <h3 className="card__title">{titulo}</h3>
+
         <p className="card__meta">{anio}</p>
+
         <p className="card__text">{descripcion}</p>
       </div>
     </article>
@@ -251,11 +516,11 @@ function Card({ titulo, categoria, anio, imagen, descripcion }) {
 export default Card
 ```
 
-Observa que `Card` no contiene ningún dato propio: todo llega por props.
+Observa que el componente no tiene información particular de ningún elemento: todo su contenido llega mediante `props`.
 
----
+> **Pregunta para comprobar el aprendizaje:** ¿qué pasaría si utilizamos este mismo componente para mostrar seis películas diferentes? La estructura no necesita cambiar; solamente cambian los datos que recibe.
 
-### Paso 6: `Header`, `SearchBar` y `Footer`
+### Paso 5. Crear los demás componentes
 
 **`src/components/Header.jsx`**
 
@@ -293,42 +558,50 @@ function SearchBar({ placeholder }) {
 export default SearchBar
 ```
 
-**`src/components/Footer.jsx`** (recibe su contenido por `children`)
+> Por ahora, el campo es solamente visual: no realiza búsquedas ni filtra el catálogo.
+
+**`src/components/Footer.jsx`**
 
 ```jsx
 import './Footer.css'
 
 function Footer({ children }) {
-  return <footer className="footer">{children}</footer>
+  return (
+    <footer className="footer">
+      {children}
+    </footer>
+  )
 }
 
 export default Footer
 ```
 
----
+### Paso 6. Componer la aplicación en `App.jsx`
 
-### Paso 7: Componer todo en `App.jsx`
+Reúne los componentes y los datos en `src/App.jsx`:
 
 ```jsx
 import './App.css'
+
 import Header from './components/Header'
 import SearchBar from './components/SearchBar'
 import Card from './components/Card'
 import Footer from './components/Footer'
+
 import { items } from './data/items'
 
 function App() {
   return (
     <>
       <Header
-        titulo="Título de tu catálogo"
-        subtitulo="Frase corta sobre la temática"
+        titulo="Mi catálogo digital"
+        subtitulo="Explora y descubre nuestra colección"
       />
 
       <main className="container">
         <SearchBar placeholder="Buscar en el catálogo..." />
 
-        <section className="grid">
+        <section className="grid" aria-label="Catálogo de elementos">
           {items.map((item) => (
             <Card
               key={item.id}
@@ -343,7 +616,7 @@ function App() {
       </main>
 
       <Footer>
-        <p>Clase 02 - React + Vite | Tu nombre</p>
+        <p>Clase 02 - React + Vite | Nombre del estudiante</p>
       </Footer>
     </>
   )
@@ -352,29 +625,53 @@ function App() {
 export default App
 ```
 
-> Los símbolos `<>` y `</>` son un *Fragment*: permiten devolver varios elementos hermanos sin agregar un `div` extra al DOM.
+### Paso 7. Comprender `.map()` y `key`
 
----
+En JavaScript, `.map()` recorre un arreglo y construye un nuevo arreglo a partir de sus elementos. En React lo utilizamos para transformar un arreglo de datos en una colección de componentes:
 
-### Paso 8: Estilos
+```jsx
+{items.map((item) => (
+  <Card
+    key={item.id}
+    titulo={item.titulo}
+    categoria={item.categoria}
+    anio={item.anio}
+    imagen={item.imagen}
+    descripcion={item.descripcion}
+  />
+))}
+```
 
-**`src/App.css`**
+**¿Para qué sirve `key`?** React necesita identificar cada elemento de una lista para reconocer cuáles se agregaron, eliminaron o modificaron sin tener que volver a renderizar toda la colección. Por eso utilizamos una clave única y estable (`key={item.id}`), evitando usar el índice del arreglo cuando los datos cuentan con un identificador propio.
+
+### Paso 8. Estilizar la interfaz
+
+Los estilos deben mantener coherencia visual entre componentes y responder al diseño elaborado en Figma.
+
+**`src/index.css` (estilos globales)**
 
 ```css
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
 body {
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   background-color: #0f172a;
   color: #f8fafc;
+  line-height: 1.5;
 }
+```
 
+**`src/App.css` (layout general y cuadrícula)**
+
+```css
 .container {
-  max-width: 1100px;
+  width: min(1100px, 100%);
   margin: 0 auto;
   padding: 1.5rem;
 }
@@ -391,10 +688,10 @@ body {
 
 ```css
 .card {
-  background-color: #1e293b;
+  overflow: hidden;
   border: 1px solid #334155;
   border-radius: 12px;
-  overflow: hidden;
+  background: #1e293b;
 }
 
 .card__image {
@@ -410,24 +707,24 @@ body {
 
 .card__tag {
   display: inline-block;
-  background-color: #38bdf8;
-  color: #0f172a;
-  font-size: 0.7rem;
-  font-weight: 700;
+  margin-bottom: 0.6rem;
   padding: 0.2rem 0.6rem;
   border-radius: 999px;
-  margin-bottom: 0.6rem;
+  background: #38bdf8;
+  color: #0f172a;
+  font-size: 0.75rem;
+  font-weight: 700;
 }
 
 .card__title {
+  margin-bottom: 0.3rem;
   font-size: 1.1rem;
-  margin-bottom: 0.2rem;
 }
 
 .card__meta {
+  margin-bottom: 0.6rem;
   color: #94a3b8;
   font-size: 0.85rem;
-  margin-bottom: 0.6rem;
 }
 
 .card__text {
@@ -441,13 +738,13 @@ body {
 
 ```css
 .header {
-  text-align: center;
   padding: 2.5rem 1.5rem 1rem;
+  text-align: center;
 }
 
 .header p {
-  color: #94a3b8;
   margin-top: 0.4rem;
+  color: #94a3b8;
 }
 ```
 
@@ -460,10 +757,10 @@ body {
   max-width: 480px;
   margin: 0 auto;
   padding: 0.8rem 1.1rem;
-  background-color: #1e293b;
-  color: #f8fafc;
   border: 1px solid #334155;
   border-radius: 999px;
+  background: #1e293b;
+  color: #f8fafc;
   font-size: 1rem;
 }
 
@@ -476,72 +773,172 @@ body {
 
 ```css
 .footer {
-  text-align: center;
-  padding: 1.5rem;
   margin-top: 2rem;
-  color: #94a3b8;
+  padding: 1.5rem;
   border-top: 1px solid #334155;
+  color: #94a3b8;
+  text-align: center;
 }
 ```
 
----
+### Paso 9. Git y Vercel
 
-### Paso 9: Git y Vercel
-
-Haz un commit por cada etapa del trabajo para que el historial cuente cómo construiste el proyecto:
+Registra el avance del proyecto mediante commits que reflejen las etapas reales de construcción:
 
 ```bash
-# 1. Inicializar Git y subir la base limpia
+# 1. Crear el repositorio local
 git init
+git status
 git add .
 git commit -m "chore: inicializar proyecto base con Vite y React"
 
 # 2. Después de crear los datos y el componente Card
 git add .
-git commit -m "feat: agregar datos estaticos y componente Card con props"
+git commit -m "feat: agregar datos y componente Card con props"
 
-# 3. Después de crear el resto de componentes y componer App
+# 3. Después de crear los demás componentes y componer App
 git add .
-git commit -m "feat: agregar Header, SearchBar y Footer y componer en App"
+git commit -m "feat: componer catalogo con componentes reutilizables"
+```
 
-# 4. Conectar con el repositorio remoto y subir
-git status    # node_modules NO debe aparecer
+Conecta el repositorio remoto en GitHub y súbelo:
+
+```bash
+git status
 git branch -M main
 git remote add origin https://github.com/TU_USUARIO/NOMBRE_DE_TU_REPO.git
 git push -u origin main
 ```
 
-Luego importa el repositorio en [vercel.com](https://vercel.com/) (*Add New... > Project*), verifica que el *Framework Preset* diga **Vite** y despliega. Cada `git push` posterior actualiza la URL pública automáticamente.
+Importa el repositorio en Vercel:
+
+1. Ingresa a [vercel.com](https://vercel.com/).
+2. Selecciona **Add New... > Project**.
+3. Importa el repositorio de GitHub.
+4. Verifica que el framework detectado sea **Vite**.
+5. Ejecuta el despliegue y comprueba en la URL pública que las imágenes y los componentes carguen sin errores.
 
 ---
 
-## Otras alternativas técnicas
+## 8. Conceptos complementarios
 
-1. **Pasar el objeto completo con *spread*:** si los nombres de las props coinciden con las claves del dato, se puede escribir `<Card key={item.id} {...item} />`. Es más corto, pero conviene dominar primero la versión explícita para entender qué recibe cada componente.
-2. **Acceder a las props sin desestructurar:** `function Card(props)` y usar `props.titulo`. Funciona igual, pero se vuelve repetitivo.
-3. **Valores por defecto:** `function Card({ titulo, categoria = "Sin categoría" })` evita que aparezca un texto vacío cuando falta un dato.
-4. **Estilos por componente:** además de un `.css` por componente, existen los **CSS Modules** (`Card.module.css`), que evitan colisiones de nombres de clases.
+### Organización y responsabilidad de componentes
+
+Una buena arquitectura no consiste en crear tantos componentes como sea posible, sino en identificar responsabilidades claras y evitar duplicaciones innecesarias:
+
+- **`Header`:** presenta la identidad y el título de la página.
+- **`SearchBar`:** representa el campo de búsqueda.
+- **`Card`:** presenta un elemento individual del catálogo.
+- **`Footer`:** contiene información complementaria.
+
+### Introducción a Atomic Design
+
+**Atomic Design** es una metodología que permite pensar las interfaces mediante niveles de composición:
+
+- **Átomos:** elementos básicos, como botones, etiquetas e inputs.
+- **Moléculas:** combinaciones de elementos, como un campo de búsqueda con su etiqueta.
+- **Organismos:** secciones más completas, como un encabezado o una cuadrícula de tarjetas.
+- **Plantillas:** estructuras generales de una página.
+- **Páginas:** implementaciones concretas con contenido real.
+
+No es necesario implementar toda la metodología en esta clase, pero sirve como marco mental para entender cómo escalan los componentes.
+
+### Otras formas de trabajar con Props
+
+Además de la desestructuración explícita, existen otras alternativas en React:
+
+- **Recibir el objeto completo:**
+  ```jsx
+  function Card(props) {
+    return <h2>{props.titulo}</h2>
+  }
+  ```
+- **Utilizar valores por defecto:**
+  ```jsx
+  function Card({ titulo, categoria = "Sin categoría" }) {
+    return (
+      <article>
+        <h2>{titulo}</h2>
+        <span>{categoria}</span>
+      </article>
+    )
+  }
+  ```
+- **Pasar propiedades mediante *spread*:**
+  ```jsx
+  <Card key={item.id} {...item} />
+  ```
+
+Estas variantes son útiles en proyectos reales, pero primero conviene dominar el paso explícito de cada prop.
 
 ---
 
-## Checklist de verificación y solución rápida de errores
+## 9. Checklist de verificación
 
-### Checklist antes de entregar
+### Diseño y experiencia de usuario
+- [ ] Tengo un diseño de Figma.
+- [ ] Identifiqué los componentes de la interfaz.
+- [ ] Elaboré un árbol de componentes.
+- [ ] La información tiene una jerarquía visual clara.
+- [ ] Las tarjetas mantienen una composición consistente.
+- [ ] La interfaz se adapta a escritorio y móvil.
 
-- [ ] Captura o enlace del diseño de Figma incluido (carpeta `docs/` o `README.md` del proyecto).
-- [ ] Mínimo 4 componentes, cada uno en su archivo dentro de `src/components/`.
-- [ ] `Card` recibe todo su contenido por props, sin textos fijos.
-- [ ] Datos en `src/data/` con mínimo 6 elementos y `id` único.
-- [ ] Lista renderizada con `.map()` y `key={item.id}`, sin advertencias en la consola.
-- [ ] Imágenes cargando correctamente, con `alt` descriptivo.
-- [ ] Repositorio público con mínimo 3 commits desde terminal y sin `node_modules`.
-- [ ] URL de Vercel activa reflejando el último commit.
+### Desarrollo
+- [ ] Tengo los cuatro componentes solicitados (`Header`, `SearchBar`, `Card`, `Footer`).
+- [ ] Cada componente está en su propio archivo dentro de `src/components/`.
+- [ ] `Card` recibe sus datos mediante `props`.
+- [ ] `Header` recibe `titulo` y `subtitulo`.
+- [ ] `Footer` utiliza `children`.
+- [ ] Los datos están separados en `src/data/`.
+- [ ] Tengo mínimo seis elementos.
+- [ ] Utilizo `.map()` para construir la lista.
+- [ ] Cada elemento tiene una `key` basada en su `id`.
+- [ ] Las imágenes tienen textos alternativos descriptivos.
+- [ ] No tengo advertencias importantes en la consola.
 
-### Errores frecuentes
+### Publicación
+- [ ] Tengo un repositorio público en GitHub.
+- [ ] Tengo mínimo tres commits descriptivos.
+- [ ] No subí `node_modules`.
+- [ ] Tengo una URL funcional en Vercel.
+- [ ] La versión publicada corresponde al último commit.
 
-* **`Each child in a list should have a unique "key" prop`:** falta `key` en el elemento que devuelve `.map()`. Agrega `key={item.id}` directamente en `<Card />`.
-* **El componente no se ve o aparece como etiqueta desconocida:** el nombre del componente empieza con minúscula (`<card />`). Los componentes siempre van en PascalCase.
-* **`Element type is invalid: expected a string... but got: undefined`:** no coincide la exportación con la importación. Si el archivo usa `export default Card`, se importa como `import Card from './components/Card'` (sin llaves).
-* **El texto aparece vacío o `undefined`:** el nombre de la prop al usar el componente no coincide con el nombre que recibe en la función (`titulo` vs `title`), o se olvidaron las llaves de la desestructuración.
-* **`Adjacent JSX elements must be wrapped in an enclosing tag`:** un componente devuelve dos elementos hermanos sin contenedor. Envuélvelos en un `<div>` o en un Fragment (`<>...</>`).
-* **Imagen rota en Vercel pero visible en local:** revisa que la ruta sea `/img/archivo.jpg` (sin `public` y con la barra inicial) y que mayúsculas y extensión coincidan exactamente. Lo mismo aplica a los archivos de componentes: `Card.jsx` y `card.jsx` son distintos en Linux/Vercel.
+### Entrega
+- [ ] Enlace a GitHub.
+- [ ] Enlace a Vercel.
+- [ ] Captura del diseño de Figma.
+- [ ] Captura de escritorio.
+- [ ] Captura móvil.
+- [ ] Explicación del árbol de componentes y las `props`.
+
+---
+
+## 10. Errores frecuentes y solución
+
+| Error | Posible causa | Solución |
+| :--- | :--- | :--- |
+| El componente no aparece en pantalla | El nombre comienza con minúscula (`<card />`) | Utilizar `PascalCase`, por ejemplo `<Card />`. |
+| `Element type is invalid` | La exportación y la importación no coinciden | Revisar `export default` y que el `import` no lleve llaves. |
+| Aparece `undefined` en la tarjeta | El nombre de la prop enviada no coincide con la recibida | Verificar la desestructuración y el nombre exacto de cada prop. |
+| Advertencia de `key` en consola | Falta una clave única en la lista | Agregar `key={item.id}` directamente en el `<Card />` dentro de `.map()`. |
+| Imagen rota en producción | La ruta no coincide con el archivo en `public/` | Verificar ubicación (`/img/archivo.jpg`), extensión y mayúsculas. |
+| `Adjacent JSX elements must be wrapped...` | Hay elementos hermanos sin un contenedor padre | Envolver el retorno en un elemento contenedor o Fragment (`<>...</>`). |
+| El contenido de las tarjetas no cambia | Los textos están escritos manualmente en el componente | Eliminar textos fijos y pasar la información mediante `props`. |
+
+---
+
+## 11. Reflexión final
+
+Antes de finalizar, responde:
+
+1. ¿Qué diferencias encuentras entre construir una interfaz en un solo archivo y dividirla en componentes?
+2. ¿Qué ventajas tiene separar los datos de la presentación?
+3. ¿Qué información necesita recibir el componente `Card` para ser reutilizable?
+4. ¿Cómo se relaciona un componente de Figma con uno de React?
+5. ¿Qué parte de tu interfaz podría reutilizarse en otro proyecto?
+
+> **Pregunta de cierre:**
+>
+> Si mañana tuvieras que cambiar el diseño de todas las tarjetas del catálogo, ¿preferirías modificar seis elementos por separado o actualizar un único componente?
+>
+> En la siguiente clase trabajaremos con estado y eventos mediante `useState`. El catálogo dejará de ser una interfaz estática y comenzará a responder a las acciones del usuario, incluyendo la búsqueda y el filtrado de información.
